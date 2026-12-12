@@ -232,12 +232,6 @@ img {
   align-items: center;
 }
 
-.loader-logo {
-  width: 180px;
-  height: auto;
-  max-width: 60vw;
-}
-
 .logo-path {
   fill: transparent;
   stroke: var(--color-white);

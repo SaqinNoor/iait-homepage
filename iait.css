@@ -205,38 +205,30 @@
   background: var(--color-ink);
 }
 
-.loader-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
+.loader-emblem {
+  width: clamp(230px, 30vw, 380px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 22px rgba(230, 57, 70, 0.26));
 }
 
-.loader-logo-img {
-  width: 132px;
-  height: 132px;
-  object-fit: contain;
-  border-radius: 22px;
-  opacity: 0;
-  transform: scale(0.82);
-  box-shadow: 0 0 70px rgba(230, 57, 70, 0.28);
-}
-
-.loader-wordmark {
-  font-size: 1.6rem;
-  font-weight: 800;
-  letter-spacing: 0.55em;
-  text-indent: 0.55em;
+.loader-emblem__type {
+  fill: var(--color-red);
   opacity: 0;
 }
 
-.loader-sub {
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  opacity: 0;
-  color: rgba(255, 255, 255, 0.55);
+.loader-path {
+  fill: none;
+  stroke: var(--color-red);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+
+.loader-emblem__fill {
+  fill: var(--color-red);
+  fill-opacity: 0;
 }
 
 /* --------------------------------------------------------------------------

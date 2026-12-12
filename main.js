@@ -81,6 +81,14 @@ if (window.matchMedia('(hover: hover)').matches && !prefersReducedMotion) {
         mouseY = e.clientY;
     });
 
+    // Keep the cursor out of the first frame until the pointer actually moves.
+    if (cursor) cursor.style.opacity = '0';
+    if (follower) follower.style.opacity = '0';
+    document.addEventListener('mousemove', () => {
+        if (cursor) cursor.style.opacity = '1';
+        if (follower) follower.style.opacity = '1';
+    }, { once: true });
+
     const addCursorActive = () => {
         if (cursor) cursor.classList.add('active');
         if (follower) follower.classList.add('active');
@@ -171,27 +179,27 @@ window.addEventListener('load', () => {
 
     const tl = gsap.timeline();
     if (hasLoader) {
-        tl.to('.loader-logo-img', {
-            opacity: 1,
-            scale: 1,
-            duration: 0.8,
-            ease: 'power3.out',
+        tl.to('.loader-path', {
+            attr: { 'stroke-dashoffset': 0 },
+            duration: 1.5,
+            ease: 'power2.inOut',
+            stagger: 0.12,
         })
-            .to('.loader-wordmark', {
+            .to('.loader-emblem__type', {
                 opacity: 1,
-                letterSpacing: '0.28em',
-                duration: 0.7,
-                ease: 'power2.out',
-            }, '-=0.45')
-            .to('.loader-sub', {
-                opacity: 1,
-                duration: 0.45,
+                duration: 0.9,
+                ease: 'power2.inOut',
             }, '-=0.35')
+            .to('.loader-emblem__fill', {
+                fillOpacity: 1,
+                duration: 0.7,
+                ease: 'power2.inOut',
+            }, '-=0.25')
             .to('.loader', {
                 y: '-100%',
-                duration: 1,
+                duration: 1.05,
                 ease: 'power4.inOut',
-                delay: 0.15,
+                delay: 0.2,
             });
     }
 

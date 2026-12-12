@@ -14,6 +14,7 @@ export default defineConfig({
         'former-executives': resolve(__dirname, 'former-executives.html'),
         contact: resolve(__dirname, 'contact.html'),
         join: resolve(__dirname, 'join.html'),
+        notfound: resolve(__dirname, '404.html'),
       },
     },
   },

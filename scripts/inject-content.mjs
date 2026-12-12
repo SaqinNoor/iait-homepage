@@ -16,6 +16,7 @@ const read = (name) => JSON.parse(readFileSync(resolve(site, 'data', name), 'utf
 const events = read('events.json');
 const albums = read('gallery.json');
 const { current, former } = read('executives.json');
+const disciplines = read('disciplines.json');
 
 const esc = (value = '') =>
   String(value)
@@ -67,6 +68,42 @@ const socialLink = (rawHref, label = 'Profile') => {
   else if (/^https?:\/\//.test(href)) kind = 'web';
   return `<a href="${esc(href)}" class="ec-social-link" aria-label="${esc(label)}"${kind === 'email' ? '' : ' target="_blank" rel="noreferrer"'}>${socialIcon(kind)}</a>`;
 };
+
+const disciplineCard = (item) => `            <article class="discipline-card reveal-up" role="button" tabindex="0" aria-expanded="false" aria-label="${esc(item.title)}: show details">
+              <div class="discipline-card__inner">
+                <div class="discipline-card__face discipline-card__face--front">
+                  <div class="discipline-card__row">
+                    <span class="discipline-card__num">${esc(item.num)}</span>
+                    <span class="discipline-card__arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <div class="discipline-card__copy">
+                    <h3>${esc(item.title)}</h3>
+                    <p>${esc(item.blurb)}</p>
+                  </div>
+                  <span class="discipline-card__hint">Tap for more</span>
+                </div>
+                <div class="discipline-card__face discipline-card__face--back" aria-hidden="true">
+                  <div class="discipline-card__row">
+                    <span class="discipline-card__num">${esc(item.num)}</span>
+                    <span class="discipline-card__arrow discipline-card__arrow--back" aria-hidden="true">↺</span>
+                  </div>
+                  <span class="discipline-card__back-title">${esc(item.title)}</span>
+                  <p class="discipline-card__long">${esc(item.long)}</p>
+                  <ul class="discipline-card__list">
+${item.tags.map((tag) => `                    <li>${esc(tag)}</li>`).join('\n')}
+                  </ul>
+                  <div class="discipline-card__meta">
+                    <span>Weekly sessions</span>
+                    <span>Beginner friendly</span>
+                  </div>
+                  <span class="discipline-card__hint">Tap to close</span>
+                </div>
+              </div>
+            </article>`;
+
+const disciplineCards = disciplines.map(disciplineCard).join('\n');
+inject('about.html', 'DISCIPLINES_GRID', disciplineCards);
+inject('index.html', 'DISCIPLINES_GRID', disciplineCards);
 
 /* -------------------------------------------------------------------------- */
 /* Events                                                                      */

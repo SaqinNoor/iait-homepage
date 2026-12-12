@@ -1,0 +1,58 @@
+[
+  {
+    "num": "01",
+    "title": "Graphics Designing",
+    "blurb": "Identity, posters, and visual systems that make an idea legible.",
+    "long": "Learn to build a visual identity from scratch: typography, colour, layout, and the small decisions that make a poster feel intentional. You’ll work on real club briefs, present your choices, and leave with a portfolio-ready set of designs.",
+    "tags": ["Brand identity", "Poster design", "Social kits", "Figma"]
+  },
+  {
+    "num": "02",
+    "title": "Website Development",
+    "blurb": "Fast, responsive sites built with modern front-end tools.",
+    "long": "Go from a blank file to a deployed site. Members cover HTML, CSS, and JavaScript, then move into responsive layout, accessibility, performance, and the component thinking that keeps a codebase sane as it grows.",
+    "tags": ["HTML & CSS", "JavaScript", "Responsive", "Deployment"]
+  },
+  {
+    "num": "03",
+    "title": "Programming",
+    "blurb": "Problem solving, competitive programming, and clean code.",
+    "long": "Weekly sessions start with fundamentals and build toward algorithms, data structures, and contest-style problems. You’ll pair up, review each other’s code, and learn to explain a solution as clearly as you write it.",
+    "tags": ["C / C++", "Python", "Algorithms", "Contests"]
+  },
+  {
+    "num": "04",
+    "title": "Robotics",
+    "blurb": "Sensors, circuits, and machines that respond to the world.",
+    "long": "Wire sensors, write firmware, and debug a machine until it behaves. Teams build line followers, remote-controlled cars, and competition robots, picking up electronics, mechanical assembly, and 3D printing along the way.",
+    "tags": ["Arduino", "Sensors", "3D printing", "Competition"]
+  },
+  {
+    "num": "05",
+    "title": "Video Editing",
+    "blurb": "Story-first edits, motion, and post-production.",
+    "long": "Shape raw footage into something people finish watching. You’ll cut for rhythm, design titles and simple motion graphics, clean up sound, and learn export settings that survive every platform.",
+    "tags": ["Premiere Pro", "After Effects", "Sound", "Colour"]
+  },
+  {
+    "num": "06",
+    "title": "Game Development",
+    "blurb": "Playable worlds, interaction design, and game logic.",
+    "long": "Prototype small playable ideas and find out what makes them feel good. Sessions cover game loops, physics, level flow, UI, and playtesting, with engines that get a rough build running in a single afternoon.",
+    "tags": ["Unity", "C#", "Level design", "Playtesting"]
+  },
+  {
+    "num": "07",
+    "title": "Content Writing",
+    "blurb": "Clear writing, documentation, and narrative for technology.",
+    "long": "Write the words that make a project make sense — captions, scripts, documentation, and longer features. The focus is structure, clarity, research, and ruthless editing until the message lands.",
+    "tags": ["Copywriting", "Scripts", "Docs", "Editing"]
+  },
+  {
+    "num": "08",
+    "title": "Presentation Design",
+    "blurb": "Decks that turn dense information into a story people follow.",
+    "long": "Turn dense material into a deck an audience can follow. Learn narrative order, slide hierarchy, data storytelling, and delivery, then rebuild a real presentation from the ground up.",
+    "tags": ["Storytelling", "Slide design", "Data viz", "Speaking"]
+  }
+]

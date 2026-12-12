@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "3rd-national-it-festival-2026",
+    "title": "3rd IAIT National IT Festival",
+    "date": "16th October 2026",
+    "year": "2026",
+    "kind": "national",
+    "image": "/events/3rd-national-it-festival-2026.webp"
+  },
+  {
+    "slug": "the-untold-algorithm-2025",
+    "title": "The Untold Algorithm",
+    "date": "15th February 2025",
+    "year": "2025",
+    "kind": "workshop",
+    "image": "/events/the-untold-algorithm-2025.webp"
+  },
+  {
+    "slug": "2nd-national-it-festival-2024",
+    "title": "2nd IAIT National IT Festival",
+    "date": "20 September 2024",
+    "year": "2024",
+    "kind": "national",
+    "image": "/events/2nd-national-it-festival-2024.webp"
+  },
+  {
+    "slug": "into-the-animeverse-2023",
+    "title": "Into The Animeverse",
+    "date": "13 May 2023",
+    "year": "2023",
+    "kind": "event",
+    "image": "/events/into-the-animeverse-2023.webp"
+  },
+  {
+    "slug": "technology-behind-superheroes-2022",
+    "title": "Workshop on Technology Behind Superheroes",
+    "date": "01 April 2022",
+    "year": "2022",
+    "kind": "workshop",
+    "image": "/events/technology-behind-superheroes-2022.webp"
+  },
+  {
+    "slug": "international-virtual-tech-showdown-2021",
+    "title": "Gharowa presents 1st International Virtual Tech Showdown",
+    "date": "27 August 2021",
+    "year": "2021",
+    "kind": "event",
+    "image": "/events/international-virtual-tech-showdown-2021.webp"
+  },
+  {
+    "slug": "technophilia-2020",
+    "title": "IAIT Presents TECHNOPHILIA 1.0",
+    "date": "08 May 2020",
+    "year": "2020",
+    "kind": "event",
+    "image": "/events/technophilia-2020.webp"
+  },
+  {
+    "slug": "intra-school-pubg-freefire-2020",
+    "title": "IAIT Intra School PUBG Mobile & Free Fire Championship",
+    "date": "06 March 2020",
+    "year": "2020",
+    "kind": "tournament",
+    "image": "/events/intra-school-pubg-freefire-2020.webp"
+  },
+  {
+    "slug": "inter-institution-pubg-2019",
+    "title": "IAIT Inter Institution PUBG Mobile Championship 2019",
+    "date": "27 April 2019",
+    "year": "2019",
+    "kind": "tournament",
+    "image": "/events/inter-institution-pubg-2019.webp"
+  },
+  {
+    "slug": "1st-national-it-festival-2019",
+    "title": "First Security Islami Bank 1st IAIT National IT Festival 2019",
+    "date": "27 April 2019",
+    "year": "2019",
+    "kind": "national",
+    "image": "/events/1st-national-it-festival-2019.webp"
+  }
+]

@@ -1085,6 +1085,8 @@
 }
 
 .gallery-tile img {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: auto;
@@ -1095,6 +1097,36 @@
 
 .gallery-tile img.loaded {
   opacity: 1;
+}
+
+.gallery-tile__skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, #141414 20%, #262626 42%, #141414 64%);
+  background-size: 240% 100%;
+  animation: gallery-skeleton 1.6s linear infinite;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.gallery-tile.is-loaded .gallery-tile__skeleton {
+  opacity: 0;
+}
+
+@keyframes gallery-skeleton {
+  from {
+    background-position: 130% 0;
+  }
+
+  to {
+    background-position: -130% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-tile__skeleton {
+    animation: none;
+  }
 }
 
 .gallery-tile:hover img {
@@ -1334,22 +1366,29 @@
   padding: 1.25rem 1.3rem 1.4rem;
 }
 
-.ec-dept {
-  margin-bottom: 0.55rem;
-  font-size: 0.6rem;
-}
-
 .ec-name {
   font-size: clamp(1.05rem, 1.45vw, 1.35rem);
   line-height: 1.18;
 }
 
 .ec-position {
-  margin-top: 0.35rem;
-  font-size: 0.72rem;
-  line-height: 1.3;
-  letter-spacing: 0.02em;
-  opacity: 0.72;
+  margin-bottom: 0.3rem;
+  color: #ff7b84;
+  font-size: clamp(0.9rem, 1.05vw, 1rem);
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 1;
+}
+
+.ec-position + .ec-name {
+  color: var(--color-white);
+  font-size: clamp(1.08rem, 1.35vw, 1.24rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.005em;
 }
 
 .ec-social {
@@ -1385,11 +1424,13 @@
 }
 
 .ec-grid--compact .ec-name {
-  font-size: 0.92rem;
+  font-size: 0.88rem;
 }
 
 .ec-grid--compact .ec-position {
-  font-size: 0.62rem;
+  margin-bottom: 0.12rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
 }
 
 .ec-grid--compact .ec-social {
@@ -2299,7 +2340,7 @@
   text-align: left;
   font-size: 0.7rem;
   letter-spacing: 0.04em;
-  opacity: 0.78;
+  color: rgba(0, 0, 0, 0.62);
 }
 
 .footer-bottom p {
@@ -2309,6 +2350,33 @@
 .footer-bottom a {
   color: var(--color-red);
   border-bottom: 1px solid currentColor;
+}
+
+.footer-credit {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.footer-credit span {
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.footer-credit a {
+  color: var(--color-black);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.18);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.footer-credit a:hover {
+  color: var(--color-red);
+  border-color: var(--color-red);
 }
 
 .footer-top-link {

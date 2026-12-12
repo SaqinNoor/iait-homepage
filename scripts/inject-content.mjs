@@ -18,6 +18,15 @@ const albums = read('gallery.json');
 const { current, former } = read('executives.json');
 const disciplines = read('disciplines.json');
 
+// Intrinsic sizes keep the masonry stable while photos stream in. Generated
+// from public/gallery by measuring each file (see README).
+let galleryDimensions = {};
+try {
+  galleryDimensions = read('gallery-dimensions.json');
+} catch {
+  // Optional: fall back to a uniform ratio if the map is missing.
+}
+
 const esc = (value = '') =>
   String(value)
     .replace(/&/g, '&amp;')
@@ -198,8 +207,10 @@ const galleryTiles = albums.flatMap((album) =>
   album.images.map((image, index) => {
     const number = String(index + 1).padStart(2, '0');
     const caption = `${album.name} · ${number}`;
+    const [width, height] = galleryDimensions[image] || [800, 600];
     return `            <button class="gallery-tile" type="button" data-lightbox data-album="${esc(album.slug)}" data-full="${esc(image)}" data-caption="${esc(caption)}" aria-label="Open image: ${esc(caption)}">
-              <img decoding="async" src="${esc(image)}" alt="${esc(caption)}" loading="lazy" />
+              <span class="gallery-tile__skeleton" aria-hidden="true"></span>
+              <img decoding="async" data-src="${esc(image)}" alt="${esc(caption)}" loading="lazy" width="${width}" height="${height}" />
               <span class="gallery-tile__label">${esc(album.short)} · ${number}</span>
             </button>`;
   }),
@@ -229,7 +240,7 @@ function categoryOf(title) {
   return 'leadership';
 }
 
-const execCard = (member, { compact = false, dept = '' } = {}) => {
+const execCard = (member, { compact = false } = {}) => {
   const initials = member.name
     .replace(/[^A-Za-z .]/g, '')
     .split(/\s+/)
@@ -247,9 +258,8 @@ const execCard = (member, { compact = false, dept = '' } = {}) => {
                 ${image}
               </div>
               <div class="ec-content">
-                ${dept ? `<p class="ec-dept">${esc(dept)}</p>` : ''}
-                <h3 class="ec-name">${esc(member.name)}</h3>
                 <p class="ec-position">${esc(member.title)}</p>
+                <h3 class="ec-name">${esc(member.name)}</h3>
                 ${links ? `<div class="ec-social">${links}</div>` : ''}
               </div>
             </article>`;
@@ -267,7 +277,7 @@ const currentHtml = currentGroups
     (group) => `            <div class="ec-group reveal-up">
               <h2 class="ec-role-title">${esc(group.label)}</h2>
               <div class="ec-grid">
-${group.members.map((member) => execCard(member, { dept: `7th Committee · ${group.label}` })).join('\n')}
+${group.members.map((member) => execCard(member)).join('\n')}
               </div>
             </div>`,
   )

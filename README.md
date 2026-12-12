@@ -20,8 +20,10 @@ npm run preview   # preview the build
 - `iait.css`: IAIT-specific design system and layout (on top of `style.css`)
 - `main.js`: loader, cursor, page transitions, filters, lightbox, forms
 - `data/`: events, gallery albums, and executive committees
+- `data/gallery-dimensions.json`: intrinsic sizes for the gallery photos, so the masonry keeps its layout while images stream in. Regenerate with `python3 scripts/measure_gallery.py` after the photos change.
 - `scripts/inject-content.mjs`: injects content into the HTML marker sections
 - `scripts/prepare_assets.py`: rebuilds optimized images and data from source assets
+- `scripts/measure_gallery.py`: records gallery photo sizes for stable layout
 - `scripts/make_thumbs.py`: generates thumbnails for the homepage mosaics
 - `public/`: images, fonts, favicons, and generated thumbnails
 

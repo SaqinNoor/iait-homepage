@@ -659,6 +659,8 @@ if (lightbox) {
 
     let items = [];
     let current = 0;
+    let navToken = 0;
+    let isOpen = false;
 
     const isVisible = (el) => {
         if (!el) return false;
@@ -667,37 +669,124 @@ if (lightbox) {
         return true;
     };
 
-    const render = () => {
-        const item = items[current];
-        if (!item) return;
+    const render = (item) => {
         image.src = item.getAttribute('data-full') || item.getAttribute('href');
         image.alt = item.getAttribute('data-caption') || '';
         caption.textContent = item.getAttribute('data-caption') || '';
         counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
     };
 
+    const preload = (src) =>
+        new Promise((resolve) => {
+            const preloaded = new Image();
+            const done = () => {
+                if (preloaded.decode) {
+                    preloaded.decode().catch(() => {}).then(resolve);
+                } else {
+                    resolve();
+                }
+            };
+            preloaded.onload = done;
+            preloaded.onerror = resolve;
+            preloaded.src = src;
+        });
+
     const open = (element) => {
         items = Array.from(document.querySelectorAll('[data-lightbox]')).filter(isVisible);
         const index = items.indexOf(element);
         if (index === -1) return;
         current = index;
-        render();
+        isOpen = true;
+        navToken += 1;
+        gsap.killTweensOf([lightbox, image, caption, counter, closeButton, prevButton, nextButton]);
+        render(items[current]);
         lightbox.hidden = false;
         document.body.style.overflow = 'hidden';
         lenis.stop();
         closeButton.focus({ preventScroll: true });
+
+        if (prefersReducedMotion) {
+            gsap.set([lightbox, image, caption, counter, closeButton, prevButton, nextButton], {
+                clearProps: 'opacity,transform',
+            });
+            return;
+        }
+
+        gsap.timeline({ defaults: { ease: 'power3.out' } })
+            .fromTo(lightbox, { opacity: 0 }, { opacity: 1, duration: 0.4 })
+            .fromTo(
+                image,
+                { opacity: 0, scale: 0.93, y: 26 },
+                { opacity: 1, scale: 1, y: 0, duration: 0.65, clearProps: 'opacity,transform' },
+                0.06,
+            )
+            .fromTo(
+                [caption, counter],
+                { opacity: 0, y: 10 },
+                { opacity: 1, y: 0, duration: 0.45, stagger: 0.05, clearProps: 'opacity,transform' },
+                0.26,
+            )
+            .fromTo(
+                [closeButton, prevButton, nextButton],
+                { opacity: 0 },
+                { opacity: 1, duration: 0.4, stagger: 0.05, clearProps: 'opacity' },
+                0.18,
+            );
     };
 
-    const close = () => {
+    const hide = () => {
         lightbox.hidden = true;
         document.body.style.overflow = '';
         lenis.start();
+        gsap.set([lightbox, image, caption, counter, closeButton, prevButton, nextButton], {
+            clearProps: 'opacity,transform',
+        });
     };
 
-    const step = (direction) => {
-        if (!items.length) return;
-        current = (current + direction + items.length) % items.length;
-        render();
+    const close = () => {
+        if (!isOpen) return;
+        isOpen = false;
+        navToken += 1;
+
+        if (prefersReducedMotion) {
+            hide();
+            return;
+        }
+
+        gsap.killTweensOf([image, caption, counter]);
+        gsap.timeline({ onComplete: hide })
+            .to(lightbox, { opacity: 0, duration: 0.32, ease: 'power2.in' }, 0)
+            .to(image, { opacity: 0, scale: 0.96, y: 12, duration: 0.3, ease: 'power2.in' }, 0);
+    };
+
+    const step = async (direction) => {
+        if (!items.length || !isOpen) return;
+
+        const token = ++navToken;
+        const nextIndex = (current + direction + items.length) % items.length;
+        const item = items[nextIndex];
+        const src = item.getAttribute('data-full') || item.getAttribute('href');
+
+        if (prefersReducedMotion) {
+            current = nextIndex;
+            render(item);
+            return;
+        }
+
+        await preload(src);
+        if (token !== navToken || !isOpen) return;
+        current = nextIndex;
+
+        const shift = direction * 54;
+        gsap.killTweensOf([image, caption, counter]);
+        gsap.timeline({ defaults: { ease: 'power2.out' } })
+            .to(image, { opacity: 0, x: -shift * 0.55, duration: 0.2, ease: 'power2.in' }, 0)
+            .to(caption, { opacity: 0, y: -6, duration: 0.18, ease: 'power2.in' }, 0)
+            .add(() => render(item))
+            .fromTo(image, { opacity: 0, x: shift }, { opacity: 1, x: 0, duration: 0.45 }, 0.18)
+            .fromTo(caption, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35 }, 0.28)
+            .fromTo(counter, { opacity: 0.2 }, { opacity: 1, duration: 0.35 }, 0.2)
+            .set([image, caption], { clearProps: 'transform,opacity' });
     };
 
     document.querySelectorAll('[data-lightbox]').forEach((item) => {
@@ -715,7 +804,7 @@ if (lightbox) {
     });
 
     window.addEventListener('keydown', (e) => {
-        if (lightbox.hidden) return;
+        if (!isOpen) return;
         if (e.key === 'Escape') close();
         if (e.key === 'ArrowLeft') step(-1);
         if (e.key === 'ArrowRight') step(1);
@@ -873,9 +962,76 @@ if (mapSection && mapOverlay && mapIframe) {
    Image fade-in
    -------------------------------------------------------------------------- */
 
+function initGalleryProgressiveLoad() {
+    const images = Array.from(document.querySelectorAll('.gallery-masonry img[data-src]'));
+    if (!images.length) return;
+
+    const MAX_PARALLEL = 4;
+    const queue = [];
+    let active = 0;
+
+    const pump = () => {
+        while (active < MAX_PARALLEL && queue.length) {
+            const img = queue.shift();
+            const tile = img.closest('.gallery-tile');
+            active += 1;
+
+            const finish = () => {
+                active -= 1;
+                pump();
+            };
+            const reveal = () => {
+                tile?.classList.add('is-loaded');
+                finish();
+            };
+
+            img.addEventListener(
+                'load',
+                () => {
+                    if (img.decode) {
+                        img.decode().catch(() => {}).then(reveal);
+                    } else {
+                        reveal();
+                    }
+                },
+                { once: true },
+            );
+            img.addEventListener('error', reveal, { once: true });
+
+            img.src = img.dataset.src;
+            img.removeAttribute('data-src');
+        }
+    };
+
+    const enqueue = (img) => {
+        if (img.dataset.queued) return;
+        img.dataset.queued = 'true';
+        queue.push(img);
+        pump();
+    };
+
+    if (!('IntersectionObserver' in window)) {
+        images.forEach(enqueue);
+        return;
+    }
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                observer.unobserve(entry.target);
+                enqueue(entry.target);
+            });
+        },
+        { rootMargin: '600px 0px' },
+    );
+
+    images.forEach((img) => observer.observe(img));
+}
+
 function initImageFadeIn() {
     document.querySelectorAll('img').forEach((img) => {
-        if (img.complete) img.classList.add('loaded');
+        if (img.complete && !img.hasAttribute('data-src')) img.classList.add('loaded');
     });
 
     document.addEventListener('load', (e) => {
@@ -883,4 +1039,5 @@ function initImageFadeIn() {
     }, true);
 }
 
+initGalleryProgressiveLoad();
 initImageFadeIn();

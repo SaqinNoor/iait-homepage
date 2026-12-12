@@ -521,14 +521,104 @@ document.querySelectorAll('[data-filter-group]').forEach((group) => {
     const buttons = group.querySelectorAll('[data-filter]');
     const targetSelector = group.getAttribute('data-filter-target');
     const items = document.querySelectorAll(targetSelector);
+    let run = 0;
 
     buttons.forEach((button) => {
         button.addEventListener('click', () => {
             const filter = button.getAttribute('data-filter');
+            const matches = (item) =>
+                filter === 'all' ||
+                item.getAttribute('data-album') === filter ||
+                item.getAttribute('data-category') === filter;
+
             buttons.forEach((b) => b.classList.toggle('active', b === button));
-            items.forEach((item) => {
-                item.hidden = filter !== 'all' && item.getAttribute('data-album') !== filter && item.getAttribute('data-category') !== filter;
-            });
+
+            // Events: fade the old set out, then bring the new set in with a
+            // short stagger so the grid reflow is never a hard snap.
+            if (targetSelector === '.event-card' && !prefersReducedMotion) {
+                const current = ++run;
+                const visible = Array.from(items).filter((item) => !item.hidden);
+
+                gsap.killTweensOf(items);
+                gsap.to(visible, {
+                    opacity: 0,
+                    y: 10,
+                    duration: 0.16,
+                    ease: 'power2.in',
+                    stagger: 0.012,
+                    overwrite: true,
+                    onComplete: () => {
+                        if (current !== run) return;
+
+                        items.forEach((item) => {
+                            item.hidden = !matches(item);
+                        });
+
+                        const shown = Array.from(items).filter((item) => !item.hidden);
+                        gsap.set(items, { clearProps: 'opacity,transform' });
+                        gsap.fromTo(
+                            shown,
+                            { opacity: 0, y: 14, scale: 0.985 },
+                            {
+                                opacity: 1,
+                                y: 0,
+                                scale: 1,
+                                duration: 0.4,
+                                ease: 'power3.out',
+                                stagger: 0.045,
+                                overwrite: true,
+                                clearProps: 'opacity,transform',
+                            },
+                        );
+                    },
+                });
+            } else if (targetSelector === '.gallery-tile' && !prefersReducedMotion) {
+                // Gallery: fade the masonry as one block, swap the set while it
+                // is invisible, then ease it back in. Animating individual
+                // column items makes the masonry jump, so the container moves.
+                const current = ++run;
+                const grid = items[0]?.closest('.gallery-masonry');
+
+                if (grid) {
+                    gsap.killTweensOf(grid);
+                    gsap.to(grid, {
+                        opacity: 0,
+                        y: 8,
+                        duration: 0.18,
+                        ease: 'power2.in',
+                        overwrite: true,
+                        onComplete: () => {
+                            if (current !== run) return;
+
+                            items.forEach((item) => {
+                                item.hidden = !matches(item);
+                            });
+
+                            gsap.fromTo(
+                                grid,
+                                { opacity: 0, y: 12 },
+                                {
+                                    opacity: 1,
+                                    y: 0,
+                                    duration: 0.45,
+                                    ease: 'power3.out',
+                                    overwrite: true,
+                                    clearProps: 'opacity,transform',
+                                },
+                            );
+                        },
+                    });
+                } else {
+                    items.forEach((item) => {
+                        item.hidden = !matches(item);
+                    });
+                }
+            } else {
+                items.forEach((item) => {
+                    item.hidden = !matches(item);
+                });
+            }
+
             if (targetSelector === '.gallery-tile') {
                 lenis.scrollTo(group, { offset: -20, duration: 0.8 });
             }
@@ -657,7 +747,7 @@ document.querySelectorAll('[data-mailto-form]').forEach((form) => {
         const body = `${lines.join('\n')}\n\nSent from the IAIT website.`;
         const mailto = `mailto:iaitorg80@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-        if (status) status.textContent = 'Opening your email app — press send there to deliver the message.';
+        if (status) status.textContent = 'Opening your email app. Press send there to deliver the message.';
         window.location.href = mailto;
     });
 });

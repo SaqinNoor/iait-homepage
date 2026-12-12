@@ -119,6 +119,7 @@ const kindLabel = {
 const eventCard = (event, { index = 0 } = {}) => {
   const loading = index < 3 ? 'eager' : 'lazy';
   return `            <article class="event-card magnetic" data-category="${esc(event.kind)}">
+              <a class="event-card__link" href="${esc(event.link)}" target="_blank" rel="noreferrer" aria-label="Open ${esc(event.title)} on Facebook"></a>
               <div class="event-image">
                 <img decoding="async" src="${esc(event.image)}" alt="${esc(event.title)}" loading="${loading}" width="900" height="563" />
               </div>
@@ -196,7 +197,7 @@ inject(
 const galleryTiles = albums.flatMap((album) =>
   album.images.map((image, index) => {
     const number = String(index + 1).padStart(2, '0');
-    const caption = `${album.name} — ${number}`;
+    const caption = `${album.name} · ${number}`;
     return `            <button class="gallery-tile" type="button" data-lightbox data-album="${esc(album.slug)}" data-full="${esc(image)}" data-caption="${esc(caption)}" aria-label="Open image: ${esc(caption)}">
               <img decoding="async" src="${esc(image)}" alt="${esc(caption)}" loading="lazy" />
               <span class="gallery-tile__label">${esc(album.short)} · ${number}</span>

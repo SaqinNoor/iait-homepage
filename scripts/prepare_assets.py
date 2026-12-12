@@ -32,7 +32,7 @@ GALLERY_ALBUMS = [
         "name": "1st National IT Festival",
         "short": "1st INIF",
         "year": "2019",
-        "description": "The festival that started it all — three days of competitions, showcases and firsts.",
+        "description": "The festival that started it all: three days of competitions, showcases and firsts.",
     },
     {
         "slug": "2nd-inif",

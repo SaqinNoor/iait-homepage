@@ -1664,9 +1664,8 @@ footer {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  will-change: opacity, transform, filter;
-  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.7s ease, filter 0.3s ease;
-  filter: grayscale(100%);
+  will-change: opacity, transform;
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.7s ease;
 }
 
 .event-image img.loaded {
@@ -1675,7 +1674,6 @@ footer {
 
 .event-card:hover .event-image img {
   transform: scale(1.1);
-  filter: grayscale(0%);
 }
 
 .event-content {

@@ -5,7 +5,8 @@
     "date": "16th October 2026",
     "year": "2026",
     "kind": "national",
-    "image": "/events/3rd-national-it-festival-2026.webp"
+    "image": "/events/3rd-national-it-festival-2026.webp",
+    "link": "https://www.facebook.com/events/1594691419107757"
   },
   {
     "slug": "the-untold-algorithm-2025",
@@ -13,7 +14,8 @@
     "date": "15th February 2025",
     "year": "2025",
     "kind": "workshop",
-    "image": "/events/the-untold-algorithm-2025.webp"
+    "image": "/events/the-untold-algorithm-2025.webp",
+    "link": "https://www.facebook.com/events/415799941560487"
   },
   {
     "slug": "2nd-national-it-festival-2024",
@@ -21,7 +23,8 @@
     "date": "20 September 2024",
     "year": "2024",
     "kind": "national",
-    "image": "/events/2nd-national-it-festival-2024.webp"
+    "image": "/events/2nd-national-it-festival-2024.webp",
+    "link": "https://www.facebook.com/events/3670468249873663?acontext=%7B%22event_action_history%22%3A[]%7D/"
   },
   {
     "slug": "into-the-animeverse-2023",
@@ -29,7 +32,8 @@
     "date": "13 May 2023",
     "year": "2023",
     "kind": "event",
-    "image": "/events/into-the-animeverse-2023.webp"
+    "image": "/events/into-the-animeverse-2023.webp",
+    "link": "https://www.facebook.com/events/1106841646960447"
   },
   {
     "slug": "technology-behind-superheroes-2022",
@@ -37,7 +41,8 @@
     "date": "01 April 2022",
     "year": "2022",
     "kind": "workshop",
-    "image": "/events/technology-behind-superheroes-2022.webp"
+    "image": "/events/technology-behind-superheroes-2022.webp",
+    "link": "https://www.facebook.com/events/501811691497624/"
   },
   {
     "slug": "international-virtual-tech-showdown-2021",
@@ -45,7 +50,8 @@
     "date": "27 August 2021",
     "year": "2021",
     "kind": "event",
-    "image": "/events/international-virtual-tech-showdown-2021.webp"
+    "image": "/events/international-virtual-tech-showdown-2021.webp",
+    "link": "https://www.facebook.com/events/805112680188885/?ti=ls"
   },
   {
     "slug": "technophilia-2020",
@@ -53,7 +59,8 @@
     "date": "08 May 2020",
     "year": "2020",
     "kind": "event",
-    "image": "/events/technophilia-2020.webp"
+    "image": "/events/technophilia-2020.webp",
+    "link": "https://www.facebook.com/events/244297030137844/"
   },
   {
     "slug": "intra-school-pubg-freefire-2020",
@@ -61,7 +68,8 @@
     "date": "06 March 2020",
     "year": "2020",
     "kind": "tournament",
-    "image": "/events/intra-school-pubg-freefire-2020.webp"
+    "image": "/events/intra-school-pubg-freefire-2020.webp",
+    "link": "https://www.facebook.com/events/193170601935319/"
   },
   {
     "slug": "inter-institution-pubg-2019",
@@ -69,7 +77,8 @@
     "date": "27 April 2019",
     "year": "2019",
     "kind": "tournament",
-    "image": "/events/inter-institution-pubg-2019.webp"
+    "image": "/events/inter-institution-pubg-2019.webp",
+    "link": "https://www.facebook.com/events/623107424817847/"
   },
   {
     "slug": "1st-national-it-festival-2019",
@@ -77,6 +86,7 @@
     "date": "27 April 2019",
     "year": "2019",
     "kind": "national",
-    "image": "/events/1st-national-it-festival-2019.webp"
+    "image": "/events/1st-national-it-festival-2019.webp",
+    "link": "https://www.facebook.com/events/1496600757137081/"
   }
 ]

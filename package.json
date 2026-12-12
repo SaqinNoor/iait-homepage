@@ -1,7 +1,7 @@
 {
   "name": "iait-homepage",
   "version": "1.0.0",
-  "description": "Ideal Association of Informatics & Technology — student club website",
+  "description": "Student club website for the Ideal Association of Informatics & Technology",
   "private": true,
   "type": "commonjs",
   "scripts": {

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   IAIT — layered on top of the IAIT design system
+   IAIT: layered on top of the IAIT design system
    Base: style.css (Urbanist, black/white/red, Lenis + GSAP)
    This file adapts the shell for the Ideal Association of Informatics
    & Technology and adds the page-level components the archive needs.
@@ -18,6 +18,11 @@
 ::selection {
   background: var(--color-red);
   color: var(--color-white);
+}
+
+/* The hidden attribute must beat component display rules (event filters etc.). */
+[hidden] {
+  display: none !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -608,7 +613,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   What we do — horizontal rail
+   What we do: horizontal rail
    -------------------------------------------------------------------------- */
 
 .pin-section-intro {
@@ -2584,4 +2589,18 @@
   .manifesto-visual img {
     animation: none;
   }
+}
+
+
+/* Whole event card is a link to the event's Facebook page. */
+.event-card__link {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+}
+
+.event-card:focus-within {
+  border-color: var(--color-red);
+  box-shadow: 0 0 0 2px var(--color-red);
 }

@@ -123,7 +123,6 @@ def fetch(url: str, dest: Path) -> None:
 def prepare_static() -> None:
     print("· fonts, logo and mascots")
     (PUBLIC / "fonts").mkdir(parents=True, exist_ok=True)
-        shutil.copy2(font, PUBLIC / "fonts" / font.name)
 
     shutil.copy2(SOURCE / "thumb.png", PUBLIC / "iait-logo.png")
     shutil.copy2(SOURCE / "assets-download" / "assets" / "maskot-CfTwfRib.png", PUBLIC / "noah.png")

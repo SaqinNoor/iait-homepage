@@ -1799,20 +1799,69 @@
 }
 
 .discipline-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 240px;
-  padding: 1.8rem;
+  position: relative;
+  min-height: 252px;
   border-right: 1px solid var(--color-line);
   border-bottom: 1px solid var(--color-line);
   background: var(--color-white);
+  perspective: 1400px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    min-height 0.6s cubic-bezier(0.22, 0.8, 0.28, 1),
+    background-color 0.4s ease;
+}
+
+.discipline-card.is-flipped {
+  min-height: 408px;
+  background: #0b0b0b;
+}
+
+.discipline-card:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: -7px;
+}
+
+.discipline-card__inner {
+  position: absolute;
+  inset: 0;
+  transform-origin: center;
+}
+
+.discipline-card__face[hidden] {
+  display: none;
+}
+
+.discipline-card__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.7rem;
+  overflow: hidden;
+}
+
+.discipline-card__face--front {
+  background: var(--color-white);
+  color: var(--color-black);
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
-.discipline-card:hover {
+.discipline-card:hover .discipline-card__face--front {
   background: var(--color-black);
   color: var(--color-white);
+}
+
+.discipline-card__face--back {
+  background: #0b0b0b;
+  color: var(--color-white);
+}
+
+.discipline-card__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .discipline-card__num {
@@ -1822,28 +1871,115 @@
   letter-spacing: 0.14em;
 }
 
+.discipline-card__copy {
+  margin-top: 2rem;
+}
+
 .discipline-card h3 {
-  margin: 2.5rem 0 0.6rem;
+  margin: 0 0 0.6rem;
   font-size: 1.15rem;
   font-weight: 600;
   line-height: 1.2;
 }
 
-.discipline-card p {
-  color: #4f4f4f;
+.discipline-card__face p {
   font-size: 0.82rem;
   line-height: 1.5;
+}
+
+.discipline-card__face--front p {
+  color: #4f4f4f;
   transition: color 0.4s ease;
 }
 
-.discipline-card:hover p {
-  color: rgba(255, 255, 255, 0.6);
+.discipline-card:hover .discipline-card__face--front p {
+  color: rgba(255, 255, 255, 0.66);
 }
 
 .discipline-card__arrow {
-  margin-top: 1.8rem;
   color: var(--color-red);
   font-size: 1.1rem;
+  line-height: 1;
+  transition: transform 0.4s ease;
+}
+
+.discipline-card:hover .discipline-card__arrow {
+  transform: translate(3px, -3px);
+}
+
+.discipline-card__hint {
+  margin-top: auto;
+  color: #8a8a8a;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color 0.4s ease;
+}
+
+.discipline-card:hover .discipline-card__hint {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.discipline-card__back-title {
+  display: block;
+  margin-top: 1.4rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.discipline-card__long {
+  margin: 0.55rem 0 0;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.discipline-card__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.discipline-card__list li {
+  padding: 0.26rem 0.52rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.discipline-card__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.discipline-card__meta + .discipline-card__hint {
+  margin-top: 0.65rem;
+}
+
+.discipline-card__face--back .discipline-card__hint {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discipline-card,
+  .discipline-card__inner,
+  .discipline-card__face {
+    transition: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -2212,11 +2348,19 @@
   }
 
   .discipline-card {
-    min-height: 210px;
+    min-height: 228px;
+  }
+
+  .discipline-card.is-flipped {
+    min-height: 400px;
+  }
+
+  .discipline-card__face {
     padding: 1.3rem;
   }
 
-  .discipline-card h3 {
+  .discipline-card h3,
+  .discipline-card__back-title {
     font-size: 1rem;
   }
 
@@ -2397,6 +2541,10 @@
 @media (max-width: 520px) {
   .disciplines-grid {
     grid-template-columns: 1fr;
+  }
+
+  .discipline-card.is-flipped {
+    min-height: 372px;
   }
 
   .gallery-masonry {

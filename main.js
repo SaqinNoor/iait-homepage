@@ -663,6 +663,76 @@ document.querySelectorAll('[data-mailto-form]').forEach((form) => {
 });
 
 /* --------------------------------------------------------------------------
+   Discipline flip cards
+   -------------------------------------------------------------------------- */
+
+document.querySelectorAll('.discipline-card[role="button"]').forEach((card) => {
+    const inner = card.querySelector('.discipline-card__inner');
+    const front = card.querySelector('.discipline-card__face--front');
+    const back = card.querySelector('.discipline-card__face--back');
+    const title = card.querySelector('.discipline-card__copy h3')?.textContent.trim() || 'Discipline';
+
+    if (!inner || !front || !back) return;
+
+    let flipped = false;
+    let animating = false;
+
+    back.hidden = true;
+
+    const swap = (next) => {
+        flipped = next;
+        front.hidden = next;
+        back.hidden = !next;
+        card.classList.toggle('is-flipped', next);
+        card.setAttribute('aria-expanded', String(next));
+        card.setAttribute('aria-label', `${title}: ${next ? 'hide' : 'show'} details`);
+        front.setAttribute('aria-hidden', String(next));
+        back.setAttribute('aria-hidden', String(!next));
+    };
+
+    const flip = (next) => {
+        if (animating || next === flipped) return;
+
+        if (prefersReducedMotion) {
+            swap(next);
+            return;
+        }
+
+        animating = true;
+        const outgoing = next ? front : back;
+        const incoming = next ? back : front;
+
+        outgoing.hidden = false;
+        incoming.hidden = true;
+
+        gsap.timeline({
+            defaults: { duration: 0.28, ease: 'power2.in' },
+            onComplete: () => {
+                gsap.set(inner, { clearProps: 'transform' });
+                animating = false;
+            },
+        })
+            .fromTo(inner, { rotationY: 0 }, { rotationY: 90 })
+            .add(() => {
+                swap(next);
+                gsap.set(inner, { rotationY: -90 });
+            })
+            .to(inner, { rotationY: 0, duration: 0.32, ease: 'power2.out' });
+    };
+
+    card.addEventListener('click', () => flip(!flipped));
+
+    card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            flip(!flipped);
+        } else if (event.key === 'Escape') {
+            flip(false);
+        }
+    });
+});
+
+/* --------------------------------------------------------------------------
    Map
    -------------------------------------------------------------------------- */
 

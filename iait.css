@@ -2495,6 +2495,11 @@
     padding-bottom: 14vh;
   }
 
+  .hero.home-hero .hero-content {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
   .hero-kicker {
     font-size: 0.58rem;
   }
@@ -2796,7 +2801,9 @@
   }
 
   .ec-position {
-    display: none;
+    margin-bottom: 0.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
   }
 
   .about-mascot img {

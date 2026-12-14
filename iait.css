@@ -5226,3 +5226,9 @@ a.contact-list__value:hover {
 .section-separator {
   z-index: 60 !important;
 }
+
+/* Keep the hazard tape readable when it overlaps the next band:
+   the gaps between stripes must stay black, not show the section behind. */
+.section-separator {
+  background-color: #000 !important;
+}

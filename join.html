@@ -164,7 +164,7 @@
         </ul>
       </div>
 
-      <section class="hero subpage-hero">
+            <section class="hero subpage-hero join-hero">
         <span class="hero-kicker">Membership · Open to every student</span>
         <div class="hero-content">
           <h1 class="hero-title">
@@ -175,61 +175,74 @@
         </div>
       </section>
 
-      <section class="join-section">
+      <section class="join-section join-main">
         <div class="container">
-          <div class="join-intro">
+          <div class="join-head">
             <span class="section-kicker">How joining works</span>
             <h2 class="section-title">Three steps.<br><span class="outline">No auditions.</span></h2>
             <p class="section-lede">IAIT is built for students who are still figuring things out. The application is a conversation starter, not a test.</p>
           </div>
 
-          <div class="join-steps">
-            <div class="join-step reveal-up">
-              <span class="join-step__num">STEP 01</span>
+          <ol class="join-steps-v2">
+            <li class="reveal-up">
+              <span class="join-step__num">Step 01</span>
               <h3>Send the form</h3>
               <p>Fill in the application below. It opens your email app with the details filled out. Press send and it reaches the executive committee.</p>
-            </div>
-            <div class="join-step reveal-up">
-              <span class="join-step__num">STEP 02</span>
+              <span class="join-step__tag">Form</span>
+            </li>
+            <li class="reveal-up">
+              <span class="join-step__num">Step 02</span>
               <h3>Meet the team</h3>
               <p>Someone from the committee will reply with a short conversation, usually at school, sometimes over Messenger. Ask anything.</p>
-            </div>
-            <div class="join-step reveal-up">
-              <span class="join-step__num">STEP 03</span>
+              <span class="join-step__tag">Chat</span>
+            </li>
+            <li class="reveal-up">
+              <span class="join-step__num">Step 03</span>
               <h3>Pick a discipline</h3>
               <p>Choose one of the eight teams to start with. You can move around later; the point is to make something, not to pick perfectly.</p>
-            </div>
-          </div>
+              <span class="join-step__tag">Build</span>
+            </li>
+          </ol>
 
-          <div class="join-benefits">
-            <div class="join-benefit reveal-up">
+          <div class="join-benefits-v2">
+            <article class="reveal-up">
+              <span class="join-benefit__num">01</span>
               <h3>Hands-on workshops</h3>
               <p>Learn by building in small sessions instead of watching someone else's screen recording.</p>
-            </div>
-            <div class="join-benefit reveal-up">
+            </article>
+            <article class="reveal-up">
+              <span class="join-benefit__num">02</span>
               <h3>Competition teams</h3>
               <p>Represent Ideal School &amp; College at festivals, hackathons, and tech showdowns.</p>
-            </div>
-            <div class="join-benefit reveal-up">
+            </article>
+            <article class="reveal-up">
+              <span class="join-benefit__num">03</span>
               <h3>Project feedback</h3>
               <p>Bring a half-finished idea and leave with honest notes from people who have shipped things.</p>
-            </div>
-            <div class="join-benefit reveal-up">
+            </article>
+            <article class="reveal-up">
+              <span class="join-benefit__num">04</span>
               <h3>A real community</h3>
               <p>Seniors, alumni, and the current committee in one room: the fastest way to learn what works.</p>
-            </div>
+            </article>
           </div>
 
-          <div class="join-form-wrap">
-            <div>
+          <div class="join-apply">
+            <div class="join-apply__intro">
               <span class="section-kicker">Application</span>
               <h2 class="section-title">Tell us<br><span class="outline">about you.</span></h2>
-              <p>The form is static: no account, no database. It writes an email to <a href="mailto:iaitorg80@gmail.com" style="color: var(--color-red);">iaitorg80@gmail.com</a> with your answers, and you send it from your own address.</p>
-              <img src="/noah-open.png" alt="Noah, the IAIT mascot" width="220" height="330" loading="lazy" style="margin-top: 2.5rem; max-width: 180px; height: auto;" />
+              <p>No account, no database. The form writes an email to <a href="mailto:iaitorg80@gmail.com">iaitorg80@gmail.com</a> with your answers, and you send it from your own address.</p>
+              <ul class="join-notes">
+                <li><span>01</span> Takes about three minutes</li>
+                <li><span>02</span> Open to every current student</li>
+                <li><span>03</span> You hear back from a committee member</li>
+              </ul>
+              <img src="/noah-open.png" alt="Noah, the IAIT mascot" width="220" height="330" loading="lazy" />
             </div>
 
-            <div class="contact-form-card">
-              <h2>Membership application</h2>
+            <div class="contact-form-card acid-form">
+              <span class="form-tag">Membership form</span>
+              <h2>Join the club.</h2>
               <p>Fields marked with * are required.</p>
 
               <form data-mailto-form data-subject="IAIT membership application" data-require-interests novalidate>
@@ -244,7 +257,7 @@
                   </div>
                 </div>
 
-                <div class="form-row">
+                <div class="form-row form-row--three">
                   <div class="field">
                     <label for="join-class">Class *</label>
                     <input id="join-class" name="class" type="text" placeholder="e.g. 9" required />
@@ -253,17 +266,15 @@
                     <label for="join-section">Section</label>
                     <input id="join-section" name="section" type="text" placeholder="e.g. B" />
                   </div>
-                </div>
-
-                <div class="form-row">
                   <div class="field">
-                    <label for="join-roll">Roll number</label>
+                    <label for="join-roll">Roll</label>
                     <input id="join-roll" name="roll" type="text" placeholder="e.g. 12" inputmode="numeric" />
                   </div>
-                  <div class="field">
-                    <label for="join-phone">Phone / Messenger</label>
-                    <input id="join-phone" name="phone" type="tel" placeholder="Optional, for a faster reply" autocomplete="tel" />
-                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="join-phone">Phone / Messenger</label>
+                  <input id="join-phone" name="phone" type="tel" placeholder="Optional, for a faster reply" autocomplete="tel" />
                 </div>
 
                 <div class="field">
@@ -321,7 +332,7 @@
         </div>
       </section>
 
-      <footer id="contact" class="footer">
+<footer id="contact" class="footer">
         <div class="container">
           <div class="footer-wordmark" aria-hidden="true">IAIT</div>
           <div class="footer-top">

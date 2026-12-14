@@ -1041,3 +1041,78 @@ function initImageFadeIn() {
 
 initGalleryProgressiveLoad();
 initImageFadeIn();
+
+/* Acid motion: hazard strips crawl and the hollow word flickers on GSAP. */
+function initAcidMotion() {
+    if (prefersReducedMotion) return;
+
+    const strips = [...document.querySelectorAll('.section-separator')];
+    const plate = document.querySelector('.hero.home-hero .hero-title');
+
+    // Each rail is a full period wider than the screen, so a plain
+    // background-position loop has no visible seam and no cut first stripe.
+    strips.forEach((strip) => {
+        gsap.fromTo(
+            strip,
+            { backgroundPosition: '0px 0' },
+            {
+                backgroundPosition: '73.54px 0',
+                duration: 1.15,
+                ease: 'none',
+                repeat: -1,
+            },
+        );
+    });
+
+    if (plate) {
+        const state = { x: 0 };
+        gsap.to(state, {
+            x: 28.28,
+            duration: 0.5,
+            ease: 'none',
+            repeat: -1,
+            onUpdate: () => {
+                plate.style.setProperty('--hazard-x', `${state.x}px`);
+            },
+        });
+    }
+
+    const glyphs = [...document.querySelectorAll('.hero-title .highlight i')];
+    if (!glyphs.length) return;
+
+    const flicker = () => {
+        const count = 1 + Math.floor(Math.random() * 3);
+        const pool = [...glyphs].sort(() => Math.random() - 0.5).slice(0, count);
+        const fill = () => pool.forEach((glyph) => glyph.classList.add('is-filled'));
+        const clear = () => pool.forEach((glyph) => glyph.classList.remove('is-filled'));
+
+        fill();
+
+        if (Math.random() < 0.65) {
+            // A quick double blink reads more like a failing illuminated sign.
+            gsap.delayedCall(0.06 + Math.random() * 0.04, () => {
+                clear();
+                gsap.delayedCall(0.035 + Math.random() * 0.03, () => {
+                    fill();
+                    gsap.delayedCall(0.1 + Math.random() * 0.08, () => {
+                        clear();
+                        if (Math.random() < 0.45) {
+                            gsap.delayedCall(0.04, () => {
+                                fill();
+                                gsap.delayedCall(0.07 + Math.random() * 0.05, clear);
+                            });
+                        }
+                    });
+                });
+            });
+        } else {
+            gsap.delayedCall(0.09 + Math.random() * 0.07, clear);
+        }
+
+        gsap.delayedCall(0.75 + Math.random() * 2.2, flicker);
+    };
+
+    gsap.delayedCall(2.2, flicker);
+}
+
+initAcidMotion();

@@ -1,76 +1,84 @@
-/* LOCAL FONT HOSTING (URBANIST) START */
+/* LOCAL FONT HOSTING (ACID / BRUTALIST SYSTEM) START */
 @font-face {
-  font-family: 'Urbanist';
+  font-family: 'Unbounded';
   font-style: normal;
-  font-weight: 100;
+  font-weight: 400 900;
   font-display: swap;
-  src: url('/fonts/urbanist-v18-100.woff2') format('woff2');
+  src: url('/fonts/unbounded-var.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Urbanist';
+  font-family: 'Orbitron';
   font-style: normal;
-  font-weight: 200;
+  font-weight: 400 900;
   font-display: swap;
-  src: url('/fonts/urbanist-v18-200.woff2') format('woff2');
+  src: url('/fonts/orbitron-var.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Urbanist';
+  font-family: 'Archivo';
   font-style: normal;
-  font-weight: 300;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
   font-display: swap;
-  src: url('/fonts/urbanist-v18-300.woff2') format('woff2');
+  src: url('/fonts/archivo-var.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Urbanist';
+  font-family: 'Chakra Petch';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/urbanist-v18-400.woff2') format('woff2');
+  src: url('/fonts/chakra-petch-400.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Urbanist';
+  font-family: 'Chakra Petch';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('/fonts/urbanist-v18-500.woff2') format('woff2');
+  src: url('/fonts/chakra-petch-500.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Urbanist';
+  font-family: 'Chakra Petch';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('/fonts/urbanist-v18-600.woff2') format('woff2');
+  src: url('/fonts/chakra-petch-600.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Urbanist';
+  font-family: 'Chakra Petch';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('/fonts/urbanist-v18-700.woff2') format('woff2');
+  src: url('/fonts/chakra-petch-700.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Urbanist';
+  font-family: 'Space Mono';
   font-style: normal;
-  font-weight: 800;
+  font-weight: 400;
   font-display: swap;
-  src: url('/fonts/urbanist-v18-800.woff2') format('woff2');
+  src: url('/fonts/space-mono-400.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Urbanist';
+  font-family: 'Space Mono';
   font-style: normal;
-  font-weight: 900;
+  font-weight: 700;
   font-display: swap;
-  src: url('/fonts/urbanist-v18-900.woff2') format('woff2');
+  src: url('/fonts/space-mono-700.woff2') format('woff2');
 }
-/* LOCAL FONT HOSTING (URBANIST) END */
+/* LOCAL FONT HOSTING (ACID / BRUTALIST SYSTEM) END */
 /* CSS Reset & Variables */
 :root {
   --color-black: #000000;
-  --color-white: #ffffff;
-  --color-red: #E63946;
-  --color-gray: #f4f4f4;
-  --font-main: 'Urbanist', sans-serif;
-  --transition-speed: 0.5s;
+  --color-white: #f2f5e6;
+  --color-red: #caf10c;
+  --color-gray: #0d0f06;
+  --acid: #caf10c;
+  --acid-dim: #97b408;
+  --oled: #000000;
+  --font-main: 'Chakra Petch', sans-serif;
+  --font-display: 'Orbitron', 'Archivo', 'Arial Black', sans-serif;
+  --font-heavy: 'Archivo', 'Arial Black', sans-serif;
+  --font-wordmark: 'Unbounded', 'Archivo', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --transition-speed: 0.35s;
 }
 
 *,
@@ -173,7 +181,7 @@ img {
 .cursor-follower.active {
   width: 80px;
   height: 80px;
-  background-color: rgba(230, 57, 70, 0.2);
+  background-color: rgba(202, 241, 12, 0.2);
   border-color: var(--color-red);
 }
 
@@ -184,7 +192,7 @@ img {
   left: -10%;
   width: 50vw;
   height: 50vw;
-  background: radial-gradient(circle, rgba(230, 57, 70, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+  background: radial-gradient(circle, rgba(202, 241, 12, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
   border-radius: 50%;
   pointer-events: none;
   z-index: 1;
@@ -772,9 +780,9 @@ footer {
 @media (hover: hover) {
   .hero-stats:hover {
     transform: scale(1.02);
-    border-color: rgba(230, 57, 70, 0.4);
-    background: rgba(230, 57, 70, 0.05);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(230, 57, 70, 0.2);
+    border-color: rgba(202, 241, 12, 0.4);
+    background: rgba(202, 241, 12, 0.05);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(202, 241, 12, 0.2);
   }
 }
 
@@ -1541,7 +1549,7 @@ footer {
 .event-card:hover {
   transform: translateY(-10px);
   border-color: var(--color-red);
-  box-shadow: 0 10px 30px rgba(230, 57, 70, 0.1);
+  box-shadow: 0 10px 30px rgba(202, 241, 12, 0.1);
 }
 
 /* Mobile Enhancements */
@@ -1687,7 +1695,7 @@ footer {
 }
 
 .event-card:hover .event-year {
-  color: rgba(230, 57, 70, 0.2);
+  color: rgba(202, 241, 12, 0.2);
 }
 
 .event-title {

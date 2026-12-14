@@ -5334,3 +5334,49 @@ a.contact-list__value:hover {
     padding-top: 5rem;
   }
 }
+
+/* Noah card: hug the content instead of stretching into a wide black bar. */
+.is-acid .about-mascot {
+  width: fit-content;
+  max-width: 100%;
+  gap: 1.4rem;
+  margin-top: 2.6rem;
+  padding: 1.1rem 1.7rem 1.1rem 1.35rem;
+  border: 0;
+}
+
+.is-acid .about-mascot img {
+  width: 92px;
+}
+
+.is-acid .about-mascot__copy strong {
+  font-size: 1.05rem;
+}
+
+.is-acid .about-mascot__copy span {
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+}
+
+.is-acid .about-mascot__quote {
+  margin-top: 0.4rem;
+  font-size: 0.7rem;
+}
+
+@media (max-width: 760px) {
+  .is-acid .about-mascot {
+    width: 100%;
+    padding: 1rem 1.2rem;
+  }
+
+  .is-acid .about-mascot img {
+    width: 70px;
+  }
+}
+
+@media (max-width: 760px) {
+  .is-acid .about-mascot img {
+    display: block;
+    width: 62px;
+  }
+}

@@ -5232,3 +5232,105 @@ a.contact-list__value:hover {
 .section-separator {
   background-color: #000 !important;
 }
+
+/* ==========================================================================
+   INVERTED SECTIONS (acid background, black type)
+   ========================================================================== */
+
+.is-acid {
+  background: var(--acid) !important;
+  color: #000;
+}
+
+.is-acid .section-kicker {
+  background: #000;
+  color: var(--acid);
+}
+
+.is-acid .section-kicker::before {
+  background: var(--acid);
+}
+
+.is-acid .section-title,
+.is-acid .section-lede,
+.is-acid .about-lede {
+  color: #000;
+}
+
+.is-acid .section-title .outline,
+.is-acid .outline {
+  -webkit-text-stroke-color: #000;
+}
+
+/* About on acid: black stat cards and mascot card */
+
+.is-acid .about-content p {
+  color: rgba(0, 0, 0, 0.74);
+}
+
+.is-acid .about-content strong {
+  color: #000;
+}
+
+.is-acid .milestone-card {
+  border-color: #000;
+  background: #000;
+}
+
+.is-acid .milestone-card h3,
+.is-acid .milestone-card h3 span {
+  color: var(--acid);
+}
+
+.is-acid .milestone-card p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.is-acid .about-mascot {
+  border-color: #000;
+  background: #000;
+}
+
+.is-acid .about-mascot__copy strong {
+  color: var(--acid);
+}
+
+.is-acid .about-mascot__copy span,
+.is-acid .about-mascot__quote {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Moderator on acid */
+
+.is-acid .moderator-content blockquote,
+.is-acid .moderator-content cite {
+  color: #000;
+}
+
+.is-acid .moderator-content cite span {
+  color: rgba(0, 0, 0, 0.62);
+}
+
+.is-acid .moderator-link {
+  color: #000;
+  border-bottom-color: #000;
+}
+
+.is-acid .quote-icon path {
+  stroke: #000 !important;
+}
+
+.is-acid .moderator-img {
+  filter: none;
+}
+
+/* More breathing room above the OUR EVENTS / OUR EXECUTIVES cards. */
+.explore-section {
+  padding-top: clamp(6.5rem, 9vw, 10rem);
+}
+
+@media (max-width: 760px) {
+  .explore-section {
+    padding-top: 5rem;
+  }
+}

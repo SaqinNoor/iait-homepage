@@ -3070,7 +3070,7 @@ img.ec-image,
 
 .nav-cta:hover {
   background: #000;
-  color: var(--acid);
+  color: var(--acid) !important;
   box-shadow: inset 0 0 0 1px var(--acid);
 }
 

@@ -43,7 +43,7 @@ def convert(src: Path, dest: Path, gravity: str, geometry: str) -> None:
 def main() -> None:
     count = 0
 
-    for src in sorted((PUBLIC / "exec" / "7th").glob("*.webp")):
+    for src in sorted((PUBLIC / "exec" / "8th").glob("*.webp")):
         convert(src, THUMBS / "exec" / src.name, "north", "320x400")
         count += 1
 

@@ -1,252 +1,478 @@
 {
   "current": {
-    "committee": "7th",
+    "committee": "8th",
     "members": [
       {
         "index": "01",
-        "name": "Asaduzzaman Proyash",
+        "name": "Borno Saha",
         "title": "President",
-        "image": "/exec/7th/01-asaduzzaman-proyash.webp",
+        "image": "/exec/8th/01-borno-saha.webp",
         "links": [
-          "https://www.facebook.com/share/16NSG5szDn/",
-          "mailto:gmasaduzzaman13@gmail"
+          "https://www.facebook.com/anonymouscurse",
+          "mailto:sahaborno2010@gmail.com"
         ]
       },
       {
         "index": "02",
-        "name": "Intiser Zaman",
+        "name": "Zakariar Rouf Alvi",
         "title": "General Secretary",
-        "image": "/exec/7th/02-intiser-zaman.webp",
+        "image": "/exec/8th/02-zakariar-rouf-alvi.webp",
         "links": [
-          "https://www.facebook.com/intiser.zaman.oronno",
-          "https://intiserzaman.netlify.app",
-          "mailto:iz.oronno@gmail.com"
+          "https://www.facebook.com/alvee.zr",
+          "mailto:jakariarhossainalvee@gmail.com"
         ]
       },
       {
         "index": "03",
-        "name": "Tawsif Faiyaz",
+        "name": "Labib Saleh",
         "title": "General Secretary",
-        "image": "/exec/7th/03-tawsif-faiyaz.webp",
+        "image": "/exec/8th/03-labib-saleh.webp",
         "links": [
-          "https://www.facebook.com/beingtaiyaz",
-          "mailto:tawsiffaiyaz@gmail.com"
+          "https://www.facebook.com/share/1GUAE65WJt/",
+          "mailto:labib122339@gmail.com"
         ]
       },
       {
         "index": "04",
-        "name": "Fatema Mumtaheena",
-        "title": "Vice President Of Administration",
-        "image": "/exec/7th/04-fatema-mumtaheena.webp",
+        "name": "Afrin Rahnuma",
+        "title": "Vice President of Administration",
+        "image": "/exec/8th/04-afrin-rahnuma.webp",
         "links": [
-          "https://www.facebook.com/share/1AWL1ZaGt5/",
-          "mailto:fatema.abtahe@gmail.com"
+          "https://www.facebook.com/share/18wtkbr42m/",
+          "mailto:afrinrahnuma16@gmail.com"
         ]
       },
       {
         "index": "05",
-        "name": "Mohammad Taseen Islam",
-        "title": "Vice President Of Administration",
-        "image": "/exec/7th/05-mohammad-taseen-islam.webp",
+        "name": "Rokibul Mahin",
+        "title": "Vice President of Administration",
+        "image": "/exec/8th/05-rokibul-mahin.webp",
         "links": [
-          "https://www.facebook.com/share/1BhtxCExkf/",
-          "mailto:taseen.12016@gmail.com"
+          "https://www.facebook.com/share/1FkSvfQoSV/",
+          "mailto:ataur.mahin60@gmail.com"
         ]
       },
       {
         "index": "06",
-        "name": "Tanvir Rahman Alvi",
-        "title": "Secretary Of Administration",
-        "image": "/exec/7th/06-tanvir-rahman-alvi.webp",
-        "links": [
-          "https://www.facebook.com/profile.php?id=61555736537879",
-          "mailto:ayeshasiddika7377@gmail.com"
-        ]
+        "name": "Maisha Khan",
+        "title": "Joint Secretary of Administration",
+        "image": null,
+        "links": []
       },
       {
         "index": "07",
-        "name": "Ayesha Sultana Sara",
-        "title": "Secretary Of Administration",
-        "image": "/exec/7th/07-ayesha-sultana-sara.webp",
-        "links": [
-          "https://www.facebook.com/ayesha.sultana.sara?mibextid=ZbWKwL",
-          "mailto:ayeshasara390@gmail.com"
-        ]
+        "name": "Ishtekar Ahamed Tawhid",
+        "title": "Joint Secretary of Administration",
+        "image": null,
+        "links": []
       },
       {
         "index": "08",
-        "name": "Nasif Al Nahiyan",
-        "title": "Vice President of Programming And Robotics",
-        "image": "/exec/7th/08-nasif-al-nahiyan.webp",
+        "name": "Zunaid",
+        "title": "Vice President of Programming and Robotics",
+        "image": "/exec/8th/08-zunaid.webp",
         "links": [
-          "https://www.facebook.com/profile.php?id=61571072758704",
-          "https://nasifalnahiyan.netlify.app",
-          "mailto:rnasifalnahiyan@gmail.com"
+          "https://www.facebook.com/share/19ve7mGETb/",
+          "mailto:zunaid01914@gmail.com"
         ]
       },
       {
         "index": "09",
-        "name": "Ashna Mehnaz",
-        "title": "Joint Secretary Of Programming And Robotics",
-        "image": "/exec/7th/09-ashna-mehnaz.webp",
+        "name": "Md. Mikdad Jawad",
+        "title": "Joint Secretary of Programming and Robotics",
+        "image": "/exec/8th/09-md-mikdad-jawad.webp",
         "links": [
-          "https://www.facebook.com/ashna.mehnaz",
-          "mailto:ashnamehnaz@gmail.com"
+          "mailto:jannatnoor0101@gmail.com"
         ]
       },
       {
-        "index": "010",
-        "name": "Tajwar Rahman",
-        "title": "Joint Secretary Of Programming And Robotics",
-        "image": "/exec/7th/010-tajwar-rahman.webp",
+        "index": "10",
+        "name": "A.K.M. Saqin Noor",
+        "title": "Vice President of Digital Media and Graphics",
+        "image": "/exec/8th/10-akm-saqin-noor.webp",
         "links": [
-          "https://www.facebook.com/share/15Pr1Cy1z6/",
-          "mailto:iamtajrahman@gmail.com"
+          "https://www.facebook.com/saqin.noor",
+          "https://saqin.is-a.dev",
+          "mailto:contact@saqin.is-a.dev"
         ]
       },
       {
-        "index": "011",
-        "name": "Tabassum Samia",
-        "title": "Vice President Of Digital Media And Graphics",
-        "image": "/exec/7th/011-tabassum-samia.webp",
+        "index": "11",
+        "name": "Sabiq Ehan Saad",
+        "title": "Vice President of Digital Media and Graphics",
+        "image": "/exec/8th/11-sabiq-ehan-saad.webp",
         "links": [
-          "https://www.facebook.com/tabassum.samia.158127",
-          "mailto:tabassumsamia803@gmail.com"
+          "https://www.facebook.com/sabiq.ehan.saad.2024/",
+          "mailto:sabiqehansaad.march@gmail.com"
         ]
       },
       {
-        "index": "012",
-        "name": "Jarin Tasnim",
-        "title": "Vice President Of Digital Media And Graphics",
-        "image": "/exec/7th/012-jarin-tasnim.webp",
+        "index": "12",
+        "name": "Md Jayed",
+        "title": "Joint Secretary of Digital Media and Graphics",
+        "image": "/exec/8th/12-md-jayed.webp",
         "links": [
-          "https://www.facebook.com/jarin.tasnim.905493?mibextid=ZbWKwL",
-          "mailto:jarinloves.trains@gmail.com"
+          "https://www.facebook.com/md.jayed.671177",
+          "mailto:jayed8901@icloud.com"
         ]
       },
       {
-        "index": "013",
-        "name": "Sharah Tasnia",
-        "title": "Joint Secretary Of Digital Media And Graphics",
-        "image": "/exec/7th/013-sharah-tasnia.webp",
+        "index": "13",
+        "name": "Miftahul Haque Sabia",
+        "title": "Vice President of Human Resource",
+        "image": "/exec/8th/13-miftahul-haque-sabia.webp",
         "links": [
-          "https://www.facebook.com/sharah.huh/",
-          "mailto:isc0987654321isc@gmail.com"
+          "https://www.facebook.com/share/1dNnMquLgJ/",
+          "mailto:miftahulhaqueisc@gmail.com"
         ]
       },
       {
-        "index": "014",
-        "name": "Mst. Fatema Akter Akisha",
-        "title": "Secretary Of Digital Media And Graphics",
-        "image": "/exec/7th/014-mst-fatema-akter-akisha.webp",
+        "index": "14",
+        "name": "Jawad Bin Kamal",
+        "title": "Vice President of Human Resource",
+        "image": "/exec/8th/14-jawad-bin-kamal.webp",
         "links": [
-          "https://www.facebook.com/bebekhadija.bebekhadija",
-          "mailto:khadiza989898@gmail.com"
+          "https://www.facebook.com/jawad.bin.kamal.270055",
+          "mailto:elaahmed14@gmail.com"
         ]
       },
       {
-        "index": "015",
-        "name": "Sadia Samara Zaman",
-        "title": "Secretary Of Digital Media And Graphics",
-        "image": "/exec/7th/015-sadia-samara-zaman.webp",
+        "index": "15",
+        "name": "Sadman Ahsan",
+        "title": "Joint Secretary of Human Resource",
+        "image": "/exec/8th/15-sadman-ahsan.webp",
         "links": [
-          "https://www.facebook.com/shimu.sp",
-          "mailto:4rika.rin@gmail.com"
+          "https://www.facebook.com/sadman.ahsan.58/",
+          "mailto:sadmanahsan900@gmail.com"
         ]
       },
       {
-        "index": "016",
-        "name": "Zayed Bin Zalal",
-        "title": "Vice President Of Human Resource",
-        "image": "/exec/7th/016-zayed-bin-zalal.webp",
+        "index": "16",
+        "name": "Alif Khan",
+        "title": "Joint Secretary of Human Resource",
+        "image": "/exec/8th/16-alif-khan.webp",
         "links": [
-          "https://www.facebook.com/zayedbinzalalxbx",
-          "mailto:zayedbinzalalworkshop@gmail.com"
+          "https://www.facebook.com/share/1FpLB8cARd/?mibextid=wwXIfr",
+          "mailto:kalif3411@gmail.com"
         ]
       },
       {
-        "index": "017",
-        "name": "Tahsina Ahmed Astha",
-        "title": "Vice President Of Human Resource",
-        "image": "/exec/7th/017-tahsina-ahmed-astha.webp",
+        "index": "17",
+        "name": "Md. Sahariar Sahadath",
+        "title": "Vice President of Research and Relation",
+        "image": "/exec/8th/17-md-sahariar-sahadath.webp",
         "links": [
-          "https://www.facebook.com/share/14Fpo1FP8bh/",
-          "mailto:asthaprincess2020@gmail.com"
+          "https://www.facebook.com/share/1HBEajGJnK/",
+          "mailto:sahariarsahadath@gmail.com"
         ]
       },
       {
-        "index": "018",
-        "name": "Zaheen Islam",
-        "title": "Joint Secretary Of Human Resource",
-        "image": "/exec/7th/018-zaheen-islam.webp",
+        "index": "18",
+        "name": "Ainoon Jaria",
+        "title": "Vice President of Research and Relation",
+        "image": "/exec/8th/18-ainoon-jaria.webp",
         "links": [
-          "https://www.facebook.com/share/1LYDKrSwMx/",
-          "mailto:zaheenislam2008@gmail.com"
+          "https://www.facebook.com/share/1DVybK7LU6/",
+          "mailto:farukpolsc@gmail.com"
         ]
       },
       {
-        "index": "019",
-        "name": "Nabila Nawrin Feroz",
-        "title": "Joint Secretary Of Human Resource",
-        "image": "/exec/7th/019-nabila-nawrin-feroz.webp",
+        "index": "19",
+        "name": "Zarin Anjum",
+        "title": "Secretary of Research and Relation",
+        "image": null,
+        "links": []
+      },
+      {
+        "index": "20",
+        "name": "Tahib Sakhawat",
+        "title": "Joint Secretary of Research and Relation",
+        "image": "/exec/8th/20-tahib-sakhawat.webp",
         "links": [
-          "https://www.facebook.com/share/19HGqbm3Wg/",
-          "mailto:nabilanawrinferoz@gmail.com"
+          "https://www.facebook.com/share/19wcAZqcww/?mibextid=wwXIfr",
+          "mailto:thunderga899@gmail.com"
         ]
       },
       {
-        "index": "020",
-        "name": "Musfika Noor Momo",
-        "title": "Vice President Of Research And Relation",
-        "image": "/exec/7th/020-musfika-noor-momo.webp",
+        "index": "21",
+        "name": "Md. Adib Ahsan Digonto",
+        "title": "Vice President of Marketing and Organization",
+        "image": null,
         "links": [
-          "https://www.facebook.com/musfikatunoor.momo/",
-          "mailto:musfikamomo634@gmail.com"
+          "https://www.facebook.com/md.adibahsan.digonto",
+          "mailto:digontoahsan0@gmail.com"
         ]
       },
       {
-        "index": "021",
-        "name": "Asir Abrar",
-        "title": "Joint Secretary Of Research And Relation",
-        "image": "/exec/7th/021-asir-abrar.webp",
+        "index": "22",
+        "name": "Tahsin Sharif",
+        "title": "Vice President of Marketing and Organization",
+        "image": null,
         "links": [
-          "https://www.facebook.com/share/16i5MwKHnB/",
-          "mailto:asirabrar909@gmail.com"
+          "https://www.facebook.com/share/1KBUNc5Vgb/",
+          "mailto:tahsinsharif@gmail.com"
         ]
       },
       {
-        "index": "022",
-        "name": "Nahzat Mazneen Tanisha",
-        "title": "Joint Secretary Of Research And Relation",
-        "image": "/exec/7th/022-nahzat-mazneen-tanisha.webp",
+        "index": "23",
+        "name": "Masud Hasan (Mahmud)",
+        "title": "Joint Secretary of Marketing and Organization",
+        "image": "/exec/8th/23-masud-hasan-mahmud.webp",
         "links": [
-          "https://www.facebook.com/share/1BpryCa6iP/",
-          "mailto:kpyesmin@gmail.com"
-        ]
-      },
-      {
-        "index": "023",
-        "name": "Shabab Arafat Turja",
-        "title": "Joint Secretary Of Marketing And Organization",
-        "image": "/exec/7th/023-shabab-arafat-turja.webp",
-        "links": [
-          "https://www.facebook.com/tu.rja.55468",
-          "mailto:turjaturja05@gmail.com"
-        ]
-      },
-      {
-        "index": "024",
-        "name": "Tauhida Rahman Sanjeda",
-        "title": "Joint Secretary Of Marketing And Organization",
-        "image": "/exec/7th/024-tauhida-rahman-sanjeda.webp",
-        "links": [
-          "https://www.facebook.com/share/1AWZMWtTqD/",
-          "mailto:rahmanruma404@gmail.com "
+          "https://www.facebook.com/md.masud.hasen.456028",
+          "mailto:marufurrohoman2010@gmail.com"
         ]
       }
     ]
   },
   "former": [
+    {
+      "committee": "7th",
+      "members": [
+        {
+          "index": "01",
+          "name": "Asaduzzaman Proyash",
+          "title": "President",
+          "image": "/exec/7th/01-asaduzzaman-proyash.webp",
+          "links": [
+            "https://www.facebook.com/share/16NSG5szDn/",
+            "mailto:gmasaduzzaman13@gmail"
+          ]
+        },
+        {
+          "index": "02",
+          "name": "Intiser Zaman",
+          "title": "General Secretary",
+          "image": "/exec/7th/02-intiser-zaman.webp",
+          "links": [
+            "https://www.facebook.com/intiser.zaman.oronno",
+            "https://intiserzaman.netlify.app",
+            "mailto:iz.oronno@gmail.com"
+          ]
+        },
+        {
+          "index": "03",
+          "name": "Tawsif Faiyaz",
+          "title": "General Secretary",
+          "image": "/exec/7th/03-tawsif-faiyaz.webp",
+          "links": [
+            "https://www.facebook.com/beingtaiyaz",
+            "mailto:tawsiffaiyaz@gmail.com"
+          ]
+        },
+        {
+          "index": "04",
+          "name": "Fatema Mumtaheena",
+          "title": "Vice President Of Administration",
+          "image": "/exec/7th/04-fatema-mumtaheena.webp",
+          "links": [
+            "https://www.facebook.com/share/1AWL1ZaGt5/",
+            "mailto:fatema.abtahe@gmail.com"
+          ]
+        },
+        {
+          "index": "05",
+          "name": "Mohammad Taseen Islam",
+          "title": "Vice President Of Administration",
+          "image": "/exec/7th/05-mohammad-taseen-islam.webp",
+          "links": [
+            "https://www.facebook.com/share/1BhtxCExkf/",
+            "mailto:taseen.12016@gmail.com"
+          ]
+        },
+        {
+          "index": "06",
+          "name": "Tanvir Rahman Alvi",
+          "title": "Secretary Of Administration",
+          "image": "/exec/7th/06-tanvir-rahman-alvi.webp",
+          "links": [
+            "https://www.facebook.com/profile.php?id=61555736537879",
+            "mailto:ayeshasiddika7377@gmail.com"
+          ]
+        },
+        {
+          "index": "07",
+          "name": "Ayesha Sultana Sara",
+          "title": "Secretary Of Administration",
+          "image": "/exec/7th/07-ayesha-sultana-sara.webp",
+          "links": [
+            "https://www.facebook.com/ayesha.sultana.sara?mibextid=ZbWKwL",
+            "mailto:ayeshasara390@gmail.com"
+          ]
+        },
+        {
+          "index": "08",
+          "name": "Nasif Al Nahiyan",
+          "title": "Vice President of Programming And Robotics",
+          "image": "/exec/7th/08-nasif-al-nahiyan.webp",
+          "links": [
+            "https://www.facebook.com/profile.php?id=61571072758704",
+            "https://nasifalnahiyan.netlify.app",
+            "mailto:rnasifalnahiyan@gmail.com"
+          ]
+        },
+        {
+          "index": "09",
+          "name": "Ashna Mehnaz",
+          "title": "Joint Secretary Of Programming And Robotics",
+          "image": "/exec/7th/09-ashna-mehnaz.webp",
+          "links": [
+            "https://www.facebook.com/ashna.mehnaz",
+            "mailto:ashnamehnaz@gmail.com"
+          ]
+        },
+        {
+          "index": "010",
+          "name": "Tajwar Rahman",
+          "title": "Joint Secretary Of Programming And Robotics",
+          "image": "/exec/7th/010-tajwar-rahman.webp",
+          "links": [
+            "https://www.facebook.com/share/15Pr1Cy1z6/",
+            "mailto:iamtajrahman@gmail.com"
+          ]
+        },
+        {
+          "index": "011",
+          "name": "Tabassum Samia",
+          "title": "Vice President Of Digital Media And Graphics",
+          "image": "/exec/7th/011-tabassum-samia.webp",
+          "links": [
+            "https://www.facebook.com/tabassum.samia.158127",
+            "mailto:tabassumsamia803@gmail.com"
+          ]
+        },
+        {
+          "index": "012",
+          "name": "Jarin Tasnim",
+          "title": "Vice President Of Digital Media And Graphics",
+          "image": "/exec/7th/012-jarin-tasnim.webp",
+          "links": [
+            "https://www.facebook.com/jarin.tasnim.905493?mibextid=ZbWKwL",
+            "mailto:jarinloves.trains@gmail.com"
+          ]
+        },
+        {
+          "index": "013",
+          "name": "Sharah Tasnia",
+          "title": "Joint Secretary Of Digital Media And Graphics",
+          "image": "/exec/7th/013-sharah-tasnia.webp",
+          "links": [
+            "https://www.facebook.com/sharah.huh/",
+            "mailto:isc0987654321isc@gmail.com"
+          ]
+        },
+        {
+          "index": "014",
+          "name": "Mst. Fatema Akter Akisha",
+          "title": "Secretary Of Digital Media And Graphics",
+          "image": "/exec/7th/014-mst-fatema-akter-akisha.webp",
+          "links": [
+            "https://www.facebook.com/bebekhadija.bebekhadija",
+            "mailto:khadiza989898@gmail.com"
+          ]
+        },
+        {
+          "index": "015",
+          "name": "Sadia Samara Zaman",
+          "title": "Secretary Of Digital Media And Graphics",
+          "image": "/exec/7th/015-sadia-samara-zaman.webp",
+          "links": [
+            "https://www.facebook.com/shimu.sp",
+            "mailto:4rika.rin@gmail.com"
+          ]
+        },
+        {
+          "index": "016",
+          "name": "Zayed Bin Zalal",
+          "title": "Vice President Of Human Resource",
+          "image": "/exec/7th/016-zayed-bin-zalal.webp",
+          "links": [
+            "https://www.facebook.com/zayedbinzalalxbx",
+            "mailto:zayedbinzalalworkshop@gmail.com"
+          ]
+        },
+        {
+          "index": "017",
+          "name": "Tahsina Ahmed Astha",
+          "title": "Vice President Of Human Resource",
+          "image": "/exec/7th/017-tahsina-ahmed-astha.webp",
+          "links": [
+            "https://www.facebook.com/share/14Fpo1FP8bh/",
+            "mailto:asthaprincess2020@gmail.com"
+          ]
+        },
+        {
+          "index": "018",
+          "name": "Zaheen Islam",
+          "title": "Joint Secretary Of Human Resource",
+          "image": "/exec/7th/018-zaheen-islam.webp",
+          "links": [
+            "https://www.facebook.com/share/1LYDKrSwMx/",
+            "mailto:zaheenislam2008@gmail.com"
+          ]
+        },
+        {
+          "index": "019",
+          "name": "Nabila Nawrin Feroz",
+          "title": "Joint Secretary Of Human Resource",
+          "image": "/exec/7th/019-nabila-nawrin-feroz.webp",
+          "links": [
+            "https://www.facebook.com/share/19HGqbm3Wg/",
+            "mailto:nabilanawrinferoz@gmail.com"
+          ]
+        },
+        {
+          "index": "020",
+          "name": "Musfika Noor Momo",
+          "title": "Vice President Of Research And Relation",
+          "image": "/exec/7th/020-musfika-noor-momo.webp",
+          "links": [
+            "https://www.facebook.com/musfikatunoor.momo/",
+            "mailto:musfikamomo634@gmail.com"
+          ]
+        },
+        {
+          "index": "021",
+          "name": "Asir Abrar",
+          "title": "Joint Secretary Of Research And Relation",
+          "image": "/exec/7th/021-asir-abrar.webp",
+          "links": [
+            "https://www.facebook.com/share/16i5MwKHnB/",
+            "mailto:asirabrar909@gmail.com"
+          ]
+        },
+        {
+          "index": "022",
+          "name": "Nahzat Mazneen Tanisha",
+          "title": "Joint Secretary Of Research And Relation",
+          "image": "/exec/7th/022-nahzat-mazneen-tanisha.webp",
+          "links": [
+            "https://www.facebook.com/share/1BpryCa6iP/",
+            "mailto:kpyesmin@gmail.com"
+          ]
+        },
+        {
+          "index": "023",
+          "name": "Shabab Arafat Turja",
+          "title": "Joint Secretary Of Marketing And Organization",
+          "image": "/exec/7th/023-shabab-arafat-turja.webp",
+          "links": [
+            "https://www.facebook.com/tu.rja.55468",
+            "mailto:turjaturja05@gmail.com"
+          ]
+        },
+        {
+          "index": "024",
+          "name": "Tauhida Rahman Sanjeda",
+          "title": "Joint Secretary Of Marketing And Organization",
+          "image": "/exec/7th/024-tauhida-rahman-sanjeda.webp",
+          "links": [
+            "https://www.facebook.com/share/1AWZMWtTqD/",
+            "mailto:rahmanruma404@gmail.com "
+          ]
+        }
+      ]
+    },
     {
       "committee": "6th",
       "members": [

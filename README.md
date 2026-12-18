@@ -29,5 +29,6 @@ npm run preview   # preview the build
 
 ## Notes
 
-- Gallery has 202 photos across 8 albums; executives archive covers six former committees.
+- Gallery has 202 photos across 8 albums.
+- Executives data covers all 8 IAIT committees: the current 8th EC (23 members, 18 photos plus silhouette placeholders) and the seven former committees in the archive (198 members, 1st through 7th).
 - The join flow is a static form that opens an email draft. There is no backend.

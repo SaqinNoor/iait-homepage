@@ -46,12 +46,12 @@ const pages = [
   {
     path: '/executives.html',
     priority: '0.8',
-    images: ['/exec/7th/01-asaduzzaman-proyash.webp'],
+    images: ['/exec/8th/01-borno-saha.webp'],
   },
   {
     path: '/former-executives.html',
     priority: '0.7',
-    images: ['/exec/6th/01-mahmud-hossain.webp'],
+    images: ['/exec/7th/01-asaduzzaman-proyash.webp'],
   },
   {
     path: '/contact.html',

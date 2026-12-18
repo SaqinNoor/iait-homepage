@@ -23,8 +23,8 @@ SOURCE = SITE.parent / "source"
 PUBLIC = SITE / "public"
 TMP = Path(tempfile.mkdtemp(prefix="iait-assets-"))
 
-CURRENT_COMMITTEE = "7th"
-FORMER_COMMITTEES = ["6th", "5th", "4th", "3rd", "2nd", "1st"]
+CURRENT_COMMITTEE = "8th"
+FORMER_COMMITTEES = ["7th", "6th", "5th", "4th", "3rd", "2nd", "1st"]
 
 GALLERY_ALBUMS = [
     {
@@ -220,8 +220,8 @@ def download_former_cards() -> list[dict]:
     return result
 
 
-def prepare_current() -> dict:
-    print("· current executive portraits")
+def prepare_archived_7th() -> dict:
+    print("· archived 7th executive portraits")
     data = json.loads((SOURCE / "rendered" / "executives.json").read_text())
     members = []
     for card in data["current"]["cards"]:
@@ -241,7 +241,7 @@ def prepare_current() -> dict:
             "image": f"/exec/7th/{slug}.webp",
             "links": card.get("links", []),
         })
-    return {"committee": CURRENT_COMMITTEE, "members": members}
+    return {"committee": "7th", "members": members}
 
 
 def prepare_gallery() -> list[dict]:
@@ -272,14 +272,20 @@ def main() -> None:
     prepare_static()
     events = prepare_events()
     gallery = prepare_gallery()
-    current = prepare_current()
-    former = download_former_cards()
+    archived_7th = prepare_archived_7th()
+    former = [archived_7th] + [g for g in download_former_cards() if g["committee"] != "7th"]
 
     data_dir = SITE / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
+    executives_path = data_dir / "executives.json"
+    current = archived_7th
+    if executives_path.exists():
+        existing = json.loads(executives_path.read_text())
+        if existing.get("current", {}).get("committee") == CURRENT_COMMITTEE:
+            current = existing["current"]
     (data_dir / "events.json").write_text(json.dumps(events, indent=2) + "\n")
     (data_dir / "gallery.json").write_text(json.dumps(gallery, indent=2) + "\n")
-    (data_dir / "executives.json").write_text(json.dumps({"current": current, "former": former}, indent=2) + "\n")
+    executives_path.write_text(json.dumps({"current": current, "former": former}, indent=2) + "\n")
     print("✓ asset preparation complete")
     print(f"  events: {len(events)} · gallery: {sum(a['count'] for a in gallery)} · executives: {len(current['members']) + sum(len(g['members']) for g in former)}")
     shutil.rmtree(TMP, ignore_errors=True)

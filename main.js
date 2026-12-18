@@ -842,7 +842,7 @@ document.querySelectorAll('[data-mailto-form]').forEach((form) => {
 
         const subject = form.getAttribute('data-subject') || data.get('subject') || 'IAIT website enquiry';
         const body = `${lines.join('\n')}\n\nSent from the IAIT website.`;
-        const mailto = `mailto:iaitorg80@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const mailto = `mailto:contact@iaitorg.info?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
         if (status) status.textContent = 'Opening your email app. Press send there to deliver the message.';
         window.location.href = mailto;

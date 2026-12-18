@@ -254,7 +254,7 @@ const execCard = (member, { compact = false } = {}) => {
               <div class="ec-content">
                 <p class="ec-position">${esc(member.title)}</p>
                 <h3 class="ec-name">${esc(member.name)}</h3>
-                ${links ? `<div class="ec-social">${links}</div>` : ''}
+                <div class="ec-social"${links ? '' : ' aria-hidden="true"'}>${links}</div>
               </div>
             </article>`;
 };

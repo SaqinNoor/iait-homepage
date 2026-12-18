@@ -132,7 +132,7 @@
   padding: 0.9rem 1.6rem;
   border-radius: 999px;
   background: var(--color-red);
-  color: var(--color-white) !important;
+  color: #000 !important;
   font-size: 0.9rem !important;
   letter-spacing: 0.1em;
 }
@@ -1401,7 +1401,9 @@
 
 .ec-social {
   justify-content: flex-start;
+  align-items: center;
   gap: 0.4rem;
+  min-height: 29px;
   margin-top: 1rem;
 }
 
@@ -1442,6 +1444,7 @@
 }
 
 .ec-grid--compact .ec-social {
+  min-height: 26px;
   margin-top: 0.75rem;
 }
 
@@ -3051,10 +3054,12 @@ img.ec-image,
 }
 
 .nav-cta,
-.mobile-join {
+.mobile-join,
+.mobile-join:active,
+.mobile-join:hover {
   border-radius: 0;
   background: var(--acid);
-  color: #000;
+  color: #000 !important;
   font-family: var(--font-ui);
   font-weight: 700;
   letter-spacing: 0.12em;

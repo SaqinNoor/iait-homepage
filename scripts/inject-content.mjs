@@ -231,7 +231,7 @@ const groups = [
   { key: 'media', label: 'Digital Media & Graphics', match: ['Digital Media'] },
   { key: 'hr', label: 'Human Resource', match: ['Human Resource'] },
   { key: 'research', label: 'Research & Relation', match: ['Research'] },
-  { key: 'marketing', label: 'Marketing & Organization', match: ['Marketing'] },
+  { key: 'marketing', label: 'Marketing and Organizing', match: ['Marketing'] },
 ];
 
 function categoryOf(title) {

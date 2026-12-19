@@ -230,6 +230,18 @@ export function friendlyAuthError(error, fallback = 'Something went wrong. Try a
   if (message.includes('password should be at least')) {
     return `Use at least ${LIMITS.passwordMin} characters for your password.`;
   }
+  if (message.includes('different from the old password') || message.includes('different from the previous password')) {
+    return 'Choose a password that is different from your current one.';
+  }
+  if (message.includes('reauth') || message.includes('reauthenticat')) {
+    return 'Sign out, sign in again, then try this change.';
+  }
+  if (message.includes('weak password') || message.includes('password is too weak')) {
+    return 'Choose a stronger password with at least 8 characters.';
+  }
+  if (message.includes('signup is disabled') || message.includes('signups are disabled')) {
+    return 'New signups are turned off right now.';
+  }
   if (message.includes('rate limit') || message.includes('too many requests')) {
     return 'Too many attempts. Wait a minute and try again.';
   }
@@ -240,6 +252,8 @@ export function friendlyAuthError(error, fallback = 'Something went wrong. Try a
   if (message.includes('database error saving new user')) {
     return 'Could not create the account. Check that the signup database trigger is installed.';
   }
-  if (message.includes('invalid email')) return 'Enter a valid email address.';
+  if (message.includes('invalid email') || message.includes('unable to validate email') || (message.includes('email address') && message.includes('invalid'))) {
+    return 'Enter a valid email address.';
+  }
   return fallback;
 }

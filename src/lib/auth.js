@@ -24,10 +24,17 @@ export async function getMyProfile(userId) {
 }
 
 export async function signOutAndRedirect(redirect = 'index.html') {
-  try {
-    if (supabase) await supabase.auth.signOut();
-  } catch (error) {
-    console.warn('Sign out failed:', error);
+  if (supabase) {
+    try {
+      await supabase.auth.signOut();
+    } catch (error) {
+      console.warn('Sign out request failed, clearing the local session:', error);
+      try {
+        await supabase.auth.signOut({ scope: 'local' });
+      } catch (localError) {
+        console.warn('Local sign out failed:', localError);
+      }
+    }
   }
   window.location.assign(redirect);
 }
@@ -35,6 +42,7 @@ export async function signOutAndRedirect(redirect = 'index.html') {
 export function initAuthNav() {
   const nav = document.querySelector('.nav');
   const mobileList = document.querySelector('.mobile-nav-links');
+  const heroActions = document.querySelector('.hero-actions');
 
   if (nav && !nav.querySelector('[data-auth-nav]')) {
     const auth = document.createElement('div');
@@ -56,6 +64,14 @@ export function initAuthNav() {
     const joinItem = mobileList.querySelector('.mobile-join')?.closest('li');
     if (joinItem) mobileList.insertBefore(item, joinItem);
     else mobileList.appendChild(item);
+  }
+
+  if (heroActions && !document.querySelector('[data-auth-hero]')) {
+    const heroAuth = document.createElement('div');
+    heroAuth.className = 'hero-auth-mobile';
+    heroAuth.setAttribute('data-auth-hero', '');
+    heroAuth.innerHTML = heroAuthMarkup(null);
+    heroActions.insertAdjacentElement('afterend', heroAuth);
   }
 
   bindNavEvents();
@@ -87,7 +103,7 @@ function bindNavEvents() {
     const signout = event.target.closest('[data-signout]');
     if (signout) {
       event.preventDefault();
-      void signOutAndRedirect('index.html');
+      void signOutAndRedirect(signout.dataset.signoutRedirect || 'index.html');
       return;
     }
 
@@ -131,11 +147,27 @@ function navAvatar(profile, size = 'sm') {
   return `<span class="avatar avatar--${size}" data-nav-avatar aria-hidden="true">${initials}</span>`;
 }
 
+function heroAuthMarkup(profile) {
+  if (!profile) {
+    return '<a href="login.html" class="btn btn--secondary">Sign in</a><a href="join.html" class="btn btn--primary">Sign up</a>';
+  }
+  const isAdmin = profile.role === 'admin' && profile.status === 'active';
+  return `<a href="account.html" class="btn btn--secondary">My account</a>${
+    isAdmin ? '<a href="admin.html" class="btn btn--primary">Admin panel</a>' : ''
+  }`;
+}
+
+function renderHeroAuth(profile = null) {
+  const heroAuth = document.querySelector('[data-auth-hero]');
+  if (heroAuth) heroAuth.innerHTML = heroAuthMarkup(profile);
+}
+
 function renderLoggedOut() {
   closeUserMenus();
   navUser = null;
   navProfile = null;
 
+  renderHeroAuth(null);
   const desktop = document.querySelector('[data-auth-nav]');
   if (desktop) desktop.innerHTML = '<a href="login.html" class="nav-auth__link">Sign in</a>';
 
@@ -157,8 +189,8 @@ function renderLoggedOut() {
 function revealMobileAuthIfOpen(container) {
   const menu = document.querySelector('.mobile-menu');
   if (!menu?.classList.contains('active')) return;
-  container.querySelectorAll('a').forEach((link) => {
-    link.style.transform = 'translateY(0)';
+  container.querySelectorAll('a, button, .mobile-auth__profile').forEach((el) => {
+    el.style.transform = 'translateY(0)';
   });
 }
 
@@ -168,6 +200,7 @@ function renderLoggedIn(profile) {
   const firstName = displayName.split(/\s+/)[0] || 'Member';
   const avatar = navAvatar(profile);
 
+  renderHeroAuth(profile);
   const desktop = document.querySelector('[data-auth-nav]');
   if (desktop) {
     desktop.innerHTML = `

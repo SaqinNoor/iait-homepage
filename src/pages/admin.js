@@ -57,6 +57,7 @@ let members = [];
 let avatarUrls = new Map();
 let editingMemberId = null;
 let pendingDeleteId = null;
+let confirmBusy = false;
 
 function showAdminError(message) {
   if (loadingEl) loadingEl.hidden = true;
@@ -349,6 +350,7 @@ function openConfirmModal(member) {
 }
 
 function closeConfirmModal() {
+  if (confirmBusy) return;
   confirmModal.hidden = true;
   pendingDeleteId = null;
   if (!editModal || editModal.hidden) document.documentElement.classList.remove('modal-open');
@@ -383,7 +385,9 @@ async function handleAvatarRemove(member) {
 }
 
 function csvCell(value) {
-  const text = value == null ? '' : String(value);
+  let text = value == null ? '' : String(value);
+  // Prevent spreadsheet apps from treating member text as a formula.
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
@@ -565,11 +569,13 @@ function bindEvents() {
       closeConfirmModal();
       return;
     }
+    confirmBusy = true;
     confirmDeleteButton.disabled = true;
     setFormStatus(confirmStatus, 'Deleting member…');
     try {
       const { error } = await supabase.rpc('admin_delete_member', { target: member.id });
       if (error) {
+        confirmBusy = false;
         setFormStatus(confirmStatus, `Could not delete the member: ${error.message}`, 'error');
         confirmDeleteButton.disabled = false;
         return;
@@ -583,11 +589,13 @@ function bindEvents() {
         }
       }
       members = members.filter((item) => item.id !== member.id);
+      confirmBusy = false;
       closeConfirmModal();
       refreshSectionOptions();
       applyFilters();
       setFormStatus(statusEl, `Deleted ${member.full_name}.`, 'success');
     } catch (error) {
+      confirmBusy = false;
       setFormStatus(confirmStatus, `Could not delete the member: ${error.message || 'Unknown error'}`, 'error');
       confirmDeleteButton.disabled = false;
     }
@@ -609,13 +617,33 @@ function bindEvents() {
 
 async function loadRoster() {
   if (rosterEl) rosterEl.innerHTML = '<p class="admin-loading-inline">Loading roster…</p>';
-  const { data, error } = await supabase.from('profiles').select('*').order('created_at', { ascending: false });
-  if (error) {
-    setFormStatus(statusEl, `Could not load the roster: ${error.message}`, 'error');
+  const pageSize = 1000;
+  const all = [];
+  try {
+    // PostgREST returns at most 1,000 rows per request by default, so page
+    // through the roster instead of silently truncating large batches.
+    for (let from = 0; ; from += pageSize) {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
+        .range(from, from + pageSize - 1);
+      if (error) {
+        setFormStatus(statusEl, `Could not load the roster: ${error.message}`, 'error');
+        if (rosterEl) rosterEl.innerHTML = '';
+        return;
+      }
+      const rows = data || [];
+      all.push(...rows);
+      if (rows.length < pageSize) break;
+    }
+  } catch (error) {
+    setFormStatus(statusEl, `Could not load the roster: ${error.message || 'Unknown error'}`, 'error');
     if (rosterEl) rosterEl.innerHTML = '';
     return;
   }
-  members = data || [];
+  members = all;
   await ensureAvatarUrls(members);
   refreshSectionOptions();
   applyFilters();

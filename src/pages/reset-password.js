@@ -90,6 +90,7 @@ if (form) {
         return;
       }
 
+      showFieldErrors(form, {});
       setFormBusy(form, true, 'Updating password…');
       setFormStatus(statusEl, '');
       try {

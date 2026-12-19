@@ -289,6 +289,7 @@ async function init() {
     };
 
     const closeDeleteModal = () => {
+      if (deleteBusy()) return;
       deleteModal.hidden = true;
       document.documentElement.classList.remove('modal-open');
       deleteForm.reset();
@@ -341,14 +342,10 @@ async function init() {
         }
 
         setFormStatus(deleteStatus, 'Deleting your account…');
-        if (profile?.avatar_path) {
-          try {
-            await supabase.storage.from('avatars').remove([profile.avatar_path]);
-          } catch {
-            // Account deletion still proceeds; an orphan avatar file is harmless.
-          }
-        }
 
+        // Delete the account first. Removing the avatar first left a broken
+        // profile behind if the database call failed (for example, the last
+        // active admin check). An orphaned avatar after success is harmless.
         const { error: rpcError } = await supabase.rpc('delete_my_account');
         if (rpcError) {
           setFormStatus(deleteStatus, rpcError.message || 'Could not delete your account.', 'error');
@@ -356,13 +353,16 @@ async function init() {
           return;
         }
 
-        try {
-          await supabase.auth.signOut();
-        } catch {
-          // Ignore sign-out errors; the account is already gone.
+        if (profile?.avatar_path) {
+          try {
+            await supabase.storage.from('avatars').remove([profile.avatar_path]);
+          } catch {
+            // The account is already deleted; an orphan avatar file is harmless.
+          }
         }
+
         sessionStorage.removeItem('iait-flash');
-        window.location.replace('index.html');
+        await signOutAndRedirect('index.html');
       } catch (error) {
         setFormStatus(deleteStatus, error?.message || 'Could not delete your account.', 'error');
         setDeleteBusy(false);

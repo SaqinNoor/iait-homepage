@@ -41,9 +41,10 @@ Open **SQL Editor** in the Supabase dashboard and run the full contents of these
 ```text
 supabase/migrations/0001_accounts.sql
 supabase/migrations/0002_self_delete.sql
+supabase/migrations/0003_hardening.sql
 ```
 
-The file is ordered and safe to re-run. It creates:
+The files are ordered and safe to re-run. They create:
 
 - `public.profiles` table with constraints for branches (`Motijheel`, `Banasree`, `Mugda`), class range `3–10`, roll stored as text, interests from the 8 disciplines, role (`member`, `admin`), and status (`active`, `alumni`, `suspended`).
 - `handle_new_user()` trigger on `auth.users` that creates the profile from `raw_user_meta_data` at signup.
@@ -53,7 +54,8 @@ The file is ordered and safe to re-run. It creates:
 - `admin_delete_member(target uuid)` RPC for admin deletion (deletes the `auth.users` row, which cascades to `profiles`; it blocks deleting yourself or the last active admin).
 - `delete_my_account()` RPC (in `0002_self_delete.sql`) for member self-deletion. The account page asks for the current password and a typed `DELETE` confirmation before calling it, and blocks the last active admin from deleting themselves.
 - Private Storage bucket `avatars` (not public, max 2 MB, `image/jpeg`, `image/png`, `image/webp` only) and owner-or-admin policies on `storage.objects` limited to the exact path `{user_id}/avatar.webp`.
-- `handle_new_user()` requires all profile fields in signup metadata. Auth paths that do not send this metadata (admin-created users in the dashboard, future OAuth) will fail with a trigger error. Update the trigger before adding such a path.
+- `handle_new_user()` requires all profile fields in signup metadata. Auth paths that do not send this metadata (admin-created users in the dashboard, future OAuth) will fail with a trigger error. Update the trigger before adding such a path. In `0003_hardening.sql`, the trigger also enforces the 2-digit roll and 11-digit BD phone format at signup, so a direct API call cannot bypass the form.
+- `0003_hardening.sql` removes anonymous execute access from the deletion RPCs and trigger functions, blocks direct profile `id` and `email` changes from client sessions, and adds an advisory lock so two concurrent demotions/deletions cannot remove the last active admin together.
 
 ### 3. Seed the first admin
 
@@ -101,10 +103,10 @@ With two test accounts and the anon key (or the browser console on the deployed 
 - `index.html`, `about.html`, `events.html`, `gallery.html`, `executives.html`, `former-executives.html`, `contact.html`, `join.html`: public pages
 - `login.html`, `forgot-password.html`, `reset-password.html`: auth pages (noindex)
 - `account.html`: member profile, avatar, password, sign out (protected, noindex)
-- `admin.html`: admin roster dashboard (protected, admin only, noindex)
+- `admin.html`: admin panel (protected, admin only, noindex)
 - `src/lib/`: Supabase client, constants, validation, avatar processing, auth/nav helpers
 - `src/pages/`: page scripts for the auth, account, and admin pages
-- `supabase/migrations/0001_accounts.sql`, `supabase/migrations/0002_self_delete.sql`: database, RLS, RPC, Storage, and self-delete setup
+- `supabase/migrations/0001_accounts.sql`, `supabase/migrations/0002_self_delete.sql`, `supabase/migrations/0003_hardening.sql`: database, RLS, RPC, Storage, self-delete, and security hardening
 - `iait.css`: IAIT-specific design system and layout (on top of `style.css`)
 - `main.js`: loader, cursor, page transitions, filters, lightbox, forms, auth nav
 - `data/`: events, gallery albums, and executive committees

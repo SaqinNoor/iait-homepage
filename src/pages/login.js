@@ -42,6 +42,7 @@ if (form) {
       return;
     }
 
+    showFieldErrors(form, {});
     setFormBusy(form, true, 'Signing in…');
     setFormStatus(statusEl, '');
     try {

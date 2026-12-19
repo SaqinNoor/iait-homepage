@@ -26,10 +26,11 @@ if (form) {
     const emailError = validateEmail(email);
     if (emailError) {
       showFieldErrors(form, { email: emailError });
-      setFormStatus(statusEl, 'Enter a valid email address.', 'error');
+      setFormStatus(statusEl, emailError, 'error');
       return;
     }
 
+    showFieldErrors(form, {});
     setFormBusy(form, true, 'Sending…');
     setFormStatus(statusEl, '');
     try {

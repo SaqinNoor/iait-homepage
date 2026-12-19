@@ -8644,3 +8644,94 @@ html.modal-open body {
   font-size: 0.5rem;
   letter-spacing: 0.08em;
 }
+
+/* Mobile auth: top bar stays logo + hamburger; hero CTA row and menu carry auth. */
+.hero-auth-mobile {
+  display: none;
+}
+
+.mobile-nav-links > li.mobile-auth-item {
+  max-height: 520px;
+  overflow: hidden;
+}
+
+.mobile-auth-item > a,
+.mobile-auth__signout,
+.mobile-auth__profile {
+  transform: translateY(100%);
+}
+
+.mobile-auth-item > a,
+.mobile-auth__signout {
+  cursor: pointer;
+}
+
+.mobile-auth__profile span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .nav-auth {
+    display: none;
+  }
+
+  .nav {
+    gap: 0.75rem;
+  }
+
+  .nav-logo {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .logo-copy {
+    min-width: 0;
+  }
+
+  .menu-toggle {
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .hero-auth-mobile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.85rem;
+    padding: 0 1rem;
+    position: relative;
+    z-index: 10;
+  }
+
+  .hero-auth-mobile .btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero.home-hero .hero-actions {
+    margin-top: 1.2rem;
+  }
+
+  .hero.home-hero .hero-stats {
+    margin-top: 1.4rem;
+  }
+
+  .hero-auth-mobile {
+    margin-top: 0.65rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero.home-hero .hero-actions {
+    margin-top: 1rem;
+  }
+
+  .hero-auth-mobile {
+    margin-top: 0.55rem;
+  }
+}

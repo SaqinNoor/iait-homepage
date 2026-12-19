@@ -114,7 +114,8 @@
             <span class="form-tag">Account unavailable</span>
             <h3>Could not open your account.</h3>
             <p data-account-error-message>Could not load your profile.</p>
-            <p><a class="btn--submit" href="login.html">Back to sign in ↗</a></p>
+            <p class="field-hint">Sign out and sign in again to refresh your session.</p>
+            <p><button type="button" class="btn--submit" data-signout data-signout-redirect="login.html">Sign out ↗</button></p>
           </div>
 
           <div data-account-content hidden>
@@ -151,7 +152,7 @@
               </div>
 
               <div class="account-hero-card__side">
-                <a class="btn btn--small btn--ghost" href="admin.html" data-account-admin hidden>Admin roster ↗</a>
+                <a class="btn btn--small btn--ghost" href="admin.html" data-account-admin hidden>Admin panel ↗</a>
                 <button type="button" class="btn btn--small btn--ghost" data-account-signout>Sign out</button>
               </div>
             </div>

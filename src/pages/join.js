@@ -195,6 +195,7 @@ if (form) {
       return;
     }
 
+    showFieldErrors(form, {});
     setFormBusy(form, true, 'Creating account…');
     setFormStatus(statusEl, '');
 

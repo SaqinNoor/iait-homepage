@@ -14,14 +14,103 @@ npm run build     # production build to dist/
 npm run preview   # preview the build
 ```
 
+Copy `.env.example` to `.env.local` and add the Supabase values to run accounts locally. Copy the same variables into the Vercel project settings (Production and Preview). Never commit real keys, and never put a `service_role` key in frontend code or Vite env vars.
+
+## Accounts setup (Supabase)
+
+The accounts system uses Supabase Auth, Postgres (with Row Level Security), and a private Storage bucket. The static site calls Supabase directly with the public anon key. Creating an account joins IAIT: there is no application or approval flow.
+
+### 1. Create the Supabase project
+
+1. Create a project at [supabase.com](https://supabase.com).
+2. Open **Project Settings → API** and copy the **Project URL** and the **anon / publishable key**.
+3. Add them to `.env.local` (local) and to the Vercel project env vars (deployed):
+
+```bash
+VITE_SUPABASE_URL=https://<project-ref>.supabase.co
+VITE_SUPABASE_ANON_KEY=<anon-key>
+VITE_TURNSTILE_SITE_KEY=<optional-turnstile-site-key>
+```
+
+Only variables prefixed with `VITE_` are exposed to the browser. Rebuild after changing them.
+
+### 2. Run the migration
+
+Open **SQL Editor** in the Supabase dashboard and run the full contents of these files, in order:
+
+```text
+supabase/migrations/0001_accounts.sql
+supabase/migrations/0002_self_delete.sql
+```
+
+The file is ordered and safe to re-run. It creates:
+
+- `public.profiles` table with constraints for branches (`Motijheel`, `Banasree`, `Mugda`), class range `3–10`, roll stored as text, interests from the 8 disciplines, role (`member`, `admin`), and status (`active`, `alumni`, `suspended`).
+- `handle_new_user()` trigger on `auth.users` that creates the profile from `raw_user_meta_data` at signup.
+- Email sync trigger so `profiles.email` follows `auth.users.email`. Non-admins cannot change `profiles.email` directly; the trigger uses a transaction-local flag to allow the sync.
+- `is_admin()` (active admins only) and triggers that stop non-admins from changing `role`, `status`, or `email` and protect the last active admin.
+- RLS policies: members read/update only their own row; admins read/update all rows; no client INSERT or DELETE policy. All deletions go through `admin_delete_member()`.
+- `admin_delete_member(target uuid)` RPC for admin deletion (deletes the `auth.users` row, which cascades to `profiles`; it blocks deleting yourself or the last active admin).
+- `delete_my_account()` RPC (in `0002_self_delete.sql`) for member self-deletion. The account page asks for the current password and a typed `DELETE` confirmation before calling it, and blocks the last active admin from deleting themselves.
+- Private Storage bucket `avatars` (not public, max 2 MB, `image/jpeg`, `image/png`, `image/webp` only) and owner-or-admin policies on `storage.objects` limited to the exact path `{user_id}/avatar.webp`.
+- `handle_new_user()` requires all profile fields in signup metadata. Auth paths that do not send this metadata (admin-created users in the dashboard, future OAuth) will fail with a trigger error. Update the trigger before adding such a path.
+
+### 3. Seed the first admin
+
+Sign up once through `join.html` (or **Authentication → Users → Add user** with the profile metadata), then run this in the SQL editor:
+
+```sql
+update public.profiles
+set role = 'admin'
+where email = 'you@example.com';
+```
+
+The guard trigger allows this because SQL editor calls have no `auth.uid()`. Do not auto-promote users from the frontend.
+
+### 4. Configure Auth URLs and redirects
+
+In **Authentication → URL Configuration**:
+
+- **Site URL**: `http://localhost:5173` for local work (later change to the custom domain, e.g. `https://iaitorg.info` or whichever domain is chosen).
+- **Redirect URLs**: add all of these:
+  - `http://localhost:5173/**`
+  - `https://iait-homepage.vercel.app/**`
+  - Later, when the custom domain is ready: `https://<custom-domain>/**`
+
+The site uses relative links and builds reset/confirmation redirects from the current origin, so moving to the custom domain needs only the Supabase redirect URL and Site URL update.
+
+### 5. Email confirmation and Turnstile
+
+- **Email confirmation** is recommended on at launch. While developing without email delivery, turn it off in **Authentication → Providers → Email → Confirm email**. The signup page handles both cases: with confirmation off it goes straight to `account.html`; with confirmation on it shows a "check your inbox" state.
+- **Password reset emails** need SMTP configured in **Authentication → SMTP Settings** (or Supabase's built-in email service under its rate limits). `forgot-password.html` shows a friendly error if the request fails.
+- **Cloudflare Turnstile** is optional during local development. Leave `VITE_TURNSTILE_SITE_KEY` empty to hide the widget. When set, the widget renders on `join.html` and its token is sent to Supabase `signUp`. Add the matching **Turnstile secret key** in **Authentication → Attack Protection → CAPTCHA** (Supabase Auth settings), and add your localhost and deployed domains in the Turnstile widget settings.
+- **Disable public signups?** Keep email signups enabled, because account creation is membership.
+
+### 6. Verify the access rules
+
+With two test accounts and the anon key (or the browser console on the deployed site), check:
+
+- Member A can select/update only their own `profiles` row; selecting Member B's row returns nothing.
+- Member A cannot update `role` or `status` (trigger error).
+- Member A cannot read Member B's avatar object; signed URLs work only for own avatar or admin.
+- Non-admin visiting `admin.html` gets the "No access" state and cannot read the roster.
+- `npm run build` succeeds.
+
 ## Structure
 
-- `index.html`, `about.html`, `events.html`, `gallery.html`, `executives.html`, `former-executives.html`, `contact.html`, `join.html`: pages
+- `index.html`, `about.html`, `events.html`, `gallery.html`, `executives.html`, `former-executives.html`, `contact.html`, `join.html`: public pages
+- `login.html`, `forgot-password.html`, `reset-password.html`: auth pages (noindex)
+- `account.html`: member profile, avatar, password, sign out (protected, noindex)
+- `admin.html`: admin roster dashboard (protected, admin only, noindex)
+- `src/lib/`: Supabase client, constants, validation, avatar processing, auth/nav helpers
+- `src/pages/`: page scripts for the auth, account, and admin pages
+- `supabase/migrations/0001_accounts.sql`, `supabase/migrations/0002_self_delete.sql`: database, RLS, RPC, Storage, and self-delete setup
 - `iait.css`: IAIT-specific design system and layout (on top of `style.css`)
-- `main.js`: loader, cursor, page transitions, filters, lightbox, forms
+- `main.js`: loader, cursor, page transitions, filters, lightbox, forms, auth nav
 - `data/`: events, gallery albums, and executive committees
 - `data/gallery-dimensions.json`: intrinsic sizes for the gallery photos, so the masonry keeps its layout while images stream in. Regenerate with `python3 scripts/measure_gallery.py` after the photos change.
 - `scripts/inject-content.mjs`: injects content into the HTML marker sections
+- `scripts/generate-sitemap.mjs`: writes `dist/sitemap.xml` (public pages only)
 - `scripts/prepare_assets.py`: rebuilds optimized images and data from source assets
 - `scripts/measure_gallery.py`: records gallery photo sizes for stable layout
 - `scripts/make_thumbs.py`: generates thumbnails for the homepage mosaics
@@ -31,4 +120,5 @@ npm run preview   # preview the build
 
 - Gallery has 202 photos across 8 albums.
 - Executives data covers all 8 IAIT committees: the current 8th EC (23 members, 18 photos plus silhouette placeholders) and the seven former committees in the archive (198 members, 1st through 7th).
-- The join flow is a static form that opens an email draft. There is no backend.
+- Profile and avatar data are private: there is no public member directory. Avatars are 512×512 WebP (under 100 KB) uploaded to the private `avatars` bucket and displayed through short-lived signed URLs, with initials as fallback.
+- Branches are exactly `Motijheel`, `Banasree`, and `Mugda`. Class levels are `3` to `10`. Interests use the 8 discipline titles from `data/disciplines.json`.

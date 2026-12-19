@@ -1,8 +1,12 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from '@studio-freight/lenis';
+import { initAuthNav } from './src/lib/auth.js';
 
 gsap.registerPlugin(ScrollTrigger);
+
+// Insert the auth controls synchronously so the nav queries below find them.
+initAuthNav();
 
 const TRANSITION_KEY = 'iait-transition-active';
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -226,34 +230,40 @@ window.addEventListener('load', () => {
    Page transitions
    -------------------------------------------------------------------------- */
 
-document.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
+// Use delegation so links injected after page load (such as the sign-in
+// button and account menu) also get the transition.
+document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 
-        if (!href) return;
-        if (href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
-        if (this.getAttribute('target') === '_blank') return;
-        if (this.hasAttribute('data-lightbox') || this.hasAttribute('download')) return;
+    const link = e.target.closest('a[href]');
+    if (!link) return;
 
-        // Leave external destinations alone.
-        try {
-            const url = new URL(href, window.location.href);
-            if (url.origin !== window.location.origin) return;
-        } catch {
-            return;
-        }
+    const href = link.getAttribute('href');
+    if (!href) return;
+    if (href.startsWith('#')) return;
+    if (/^(mailto|tel|javascript):/i.test(href)) return;
+    if (link.target && link.target !== '_self') return;
+    if (link.hasAttribute('data-lightbox') || link.hasAttribute('download')) return;
 
-        e.preventDefault();
-        sessionStorage.setItem(TRANSITION_KEY, 'true');
-        gsap.set('.page-transition', { y: '100%' });
-        gsap.to('.page-transition', {
-            y: 0,
-            duration: 0.7,
-            ease: 'power4.inOut',
-            onComplete: () => {
-                window.location.href = href;
-            },
-        });
+    // Leave external destinations alone.
+    let url;
+    try {
+        url = new URL(href, window.location.href);
+    } catch {
+        return;
+    }
+    if (url.origin !== window.location.origin) return;
+
+    e.preventDefault();
+    sessionStorage.setItem(TRANSITION_KEY, 'true');
+    gsap.set('.page-transition', { y: '100%' });
+    gsap.to('.page-transition', {
+        y: 0,
+        duration: 0.7,
+        ease: 'power4.inOut',
+        onComplete: () => {
+            window.location.href = href;
+        },
     });
 });
 
@@ -403,7 +413,7 @@ if (nav) {
 
 const menuToggle = document.querySelector('.menu-toggle');
 const mobileMenu = document.querySelector('.mobile-menu');
-const mobileLinks = document.querySelectorAll('.mobile-nav-links > li > a');
+const getMobileLinks = () => document.querySelectorAll('.mobile-nav-links > li > a');
 
 if (menuToggle && mobileMenu) {
     menuToggle.addEventListener('click', () => {
@@ -411,7 +421,7 @@ if (menuToggle && mobileMenu) {
         mobileMenu.classList.toggle('active');
 
         if (mobileMenu.classList.contains('active')) {
-            gsap.to(mobileLinks, {
+            gsap.to(getMobileLinks(), {
                 y: 0,
                 duration: 0.5,
                 stagger: 0.08,
@@ -419,7 +429,7 @@ if (menuToggle && mobileMenu) {
                 delay: 0.15,
             });
         } else {
-            gsap.to(mobileLinks, {
+            gsap.to(getMobileLinks(), {
                 y: '100%',
                 duration: 0.3,
                 ease: 'power3.in',
@@ -468,7 +478,7 @@ if (menuToggle && mobileMenu) {
         link.addEventListener('click', () => {
             menuToggle.classList.remove('active');
             mobileMenu.classList.remove('active');
-            gsap.to(mobileLinks, {
+            gsap.to(getMobileLinks(), {
                 y: '100%',
                 duration: 0.3,
                 ease: 'power3.in',

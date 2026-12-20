@@ -566,8 +566,7 @@
   min-height: 0;
   object-fit: cover;
   object-position: center;
-  filter: saturate(0.72) contrast(1.02);
-  transition: filter 0.5s ease, transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
 .explore-card-gallery--exec img {
@@ -577,10 +576,6 @@
 .explore-card:hover .explore-card-bg.explore-card-gallery {
   opacity: 0.58;
   transform: scale(1.045);
-}
-
-.explore-card:hover .explore-card-gallery img {
-  filter: saturate(1) contrast(1.04);
 }
 
 .explore-card-gallery::after {
@@ -1100,7 +1095,7 @@
   height: auto;
   opacity: 0;
   transform: scale(1.01);
-  transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), filter 0.4s ease;
+  transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
 .gallery-tile img.loaded {
@@ -1139,7 +1134,6 @@
 
 .gallery-tile:hover img {
   transform: scale(1.05);
-  filter: saturate(1.1);
 }
 
 .gallery-tile__label {
@@ -3393,18 +3387,6 @@ img.ec-image,
   text-transform: uppercase;
 }
 
-.about-mascot img {
-  filter: grayscale(1) brightness(1.5) contrast(1.05);
-}
-
-.moderator-img {
-  filter: grayscale(1) contrast(1.06);
-}
-
-.moderator-layout:hover .moderator-img {
-  filter: grayscale(0.25) contrast(1.06);
-}
-
 /* ---------- Manifesto ---------- */
 
 .manifesto-section {
@@ -3497,12 +3479,7 @@ img.ec-image,
 }
 
 .event-image img {
-  filter: grayscale(1) contrast(1.06);
-  transition: filter 0.45s ease, transform 0.7s cubic-bezier(0.165, 0.84, 0.44, 1);
-}
-
-.event-card:hover .event-image img {
-  filter: grayscale(0.2) contrast(1.05);
+  transition: transform 0.7s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
 .event-year {
@@ -3571,14 +3548,6 @@ img.ec-image,
   background: #0a0b04;
 }
 
-.preview-item img {
-  filter: grayscale(1) contrast(1.05);
-}
-
-.preview-item:hover img {
-  filter: grayscale(0.25) contrast(1.05);
-}
-
 .gallery-tile {
   border-radius: 0;
   background: #0a0b04;
@@ -3587,14 +3556,6 @@ img.ec-image,
 
 .gallery-tile:hover {
   border-color: var(--acid);
-}
-
-.gallery-tile img {
-  filter: grayscale(1) contrast(1.05);
-}
-
-.gallery-tile:hover img {
-  filter: grayscale(0.2) contrast(1.06);
 }
 
 .gallery-tile__skeleton {
@@ -3645,14 +3606,6 @@ img.ec-image,
 
 .ec-card:hover {
   border-color: var(--acid);
-}
-
-.ec-image img {
-  filter: grayscale(1) contrast(1.05);
-}
-
-.ec-card:hover .ec-image img {
-  filter: grayscale(0.25) contrast(1.05);
 }
 
 .ec-index {
@@ -3844,14 +3797,6 @@ img.ec-image,
   border: 1px solid rgba(202, 241, 12, 0.35);
 }
 
-.voice-person__avatar img {
-  filter: grayscale(1) contrast(1.05);
-}
-
-.voice-person.active .voice-person__avatar img {
-  filter: grayscale(0.2) contrast(1.05);
-}
-
 .voice-quote {
   font-family: var(--font-display);
   font-stretch: 115%;
@@ -3871,11 +3816,6 @@ img.ec-image,
 
 .ambient-light {
   opacity: 0.16;
-}
-
-.manifesto-visual img,
-.join-section img {
-  filter: grayscale(1) brightness(1.45) contrast(1.05);
 }
 
 /* ---------- Contact / join ---------- */
@@ -4074,7 +4014,6 @@ img.ec-image,
 .footer-maps {
   border: 1px solid rgba(202, 241, 12, 0.4);
   border-radius: 0;
-  filter: grayscale(1) contrast(1.05);
 }
 
 /* ---------- Lightbox ---------- */
@@ -4356,11 +4295,6 @@ img.ec-image,
   animation: none;
 }
 
-.moderator-img,
-.moderator-layout:hover .moderator-img {
-  filter: none;
-}
-
 .moderator-content blockquote {
   color: var(--paper);
   font-family: var(--font-ui);
@@ -4388,12 +4322,6 @@ img.ec-image,
 .moderator-link {
   color: var(--acid);
   border-bottom: 1px solid var(--acid);
-}
-
-/* Executive portraits keep their colour. */
-.ec-image img,
-.ec-card:hover .ec-image img {
-  filter: none;
 }
 
 .ec-image {
@@ -4445,7 +4373,7 @@ img.ec-image,
 }
 
 .location-section iframe {
-  filter: invert(1) hue-rotate(185deg) grayscale(1) contrast(1.05) brightness(0.92);
+  filter: invert(1) hue-rotate(185deg) contrast(1.05) brightness(0.92);
 }
 
 .location-overlay {
@@ -5072,7 +5000,6 @@ a.contact-list__value:hover {
   width: 150px;
   height: auto;
   margin-top: 2rem;
-  filter: grayscale(1) brightness(1.5);
 }
 
 .join-faq {
@@ -5323,10 +5250,6 @@ a.contact-list__value:hover {
 
 .is-acid .quote-icon path {
   stroke: #000 !important;
-}
-
-.is-acid .moderator-img {
-  filter: none;
 }
 
 /* More breathing room above the OUR EVENTS / OUR EXECUTIVES cards. */
@@ -6992,7 +6915,6 @@ a.btn--submit {
   width: clamp(96px, 11vw, 132px);
   height: auto;
   margin: 0.2rem 0 0 auto;
-  filter: grayscale(1) brightness(1.5);
   opacity: 0.9;
 }
 

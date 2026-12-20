@@ -1,0 +1,14 @@
+{
+  "name": "iait-birthday-posts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Generate 8th EC birthday posts from the PSD template, birthday spreadsheet, executives.json and local photos.",
+  "scripts": {
+    "generate": "node generate-birthday-posts.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6",
+    "xlsx": "^0.18.5"
+  }
+}

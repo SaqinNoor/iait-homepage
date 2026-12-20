@@ -1,0 +1,14 @@
+{
+  "name": "iait-id-cards",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Generate print-ready 8th EC ID cards from the PSD template, executives.json and Excel responses.",
+  "scripts": {
+    "generate": "node generate-id-cards.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6",
+    "xlsx": "^0.18.5"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "_note": "Per-member overrides for the ID card generator, keyed by executives.json index. facebookName is the profile name shown on Facebook (resolved from the member's Excel Facebook link, or the link supplied by the user); parenthetical nicknames are stripped by the generator. excelName is only needed when the canonical name in executives.json differs from the name in the Excel response.",
+  "members": {
+    "01": {
+      "facebookName": "Borno Saha",
+      "facebookUrl": "https://www.facebook.com/anonymouscurse"
+    },
+    "02": {
+      "facebookName": "Jakariar Hossain Alvee",
+      "facebookUrl": "https://www.facebook.com/alvee.zr"
+    },
+    "03": {
+      "facebookName": "Labib Saleh",
+      "facebookUrl": "https://www.facebook.com/LABIB.SALEH0"
+    },
+    "04": {
+      "facebookName": "Afrin Rahnuma",
+      "facebookUrl": "https://www.facebook.com/profile.php?id=61585535342520"
+    },
+    "05": {
+      "email": "rokibul.mahin979@gmail.com",
+      "facebookName": "Rokibul Hasan Mahin",
+      "facebookUrl": "https://www.facebook.com/rokibul.hasan.mahin.2025"
+    },
+    "06": {
+      "note": "No Excel response row (missing phone/email); no photo in executives.json. A photo exists in the Drive \"Formal Photo (File responses)\" folder."
+    },
+    "07": {
+      "note": "No Excel response row and no photo."
+    },
+    "08": {
+      "excelName": "Zunaid",
+      "facebookName": "Zunaid Hoque",
+      "facebookUrl": "https://www.facebook.com/profile.php?id=61597001574211"
+    },
+    "09": {
+      "facebookName": "Noor Jannat",
+      "facebookUrl": "https://www.facebook.com/noor.jannat.1694059"
+    },
+    "10": {
+      "facebookName": "Saqin Noor",
+      "facebookUrl": "https://www.facebook.com/saqin.noor"
+    },
+    "11": {
+      "facebookName": "Sabiq Ehan Saad",
+      "facebookUrl": "https://www.facebook.com/sabiq.ehan.saad.2024"
+    },
+    "12": {
+      "facebookName": "Md Jayed",
+      "facebookUrl": "https://www.facebook.com/md.jayed.671177"
+    },
+    "13": {
+      "facebookName": "Kohinur Akter",
+      "facebookUrl": "https://www.facebook.com/kohinur.akter.14606936"
+    },
+    "14": {
+      "facebookName": "Jawad Bin Kamal",
+      "facebookUrl": "https://www.facebook.com/jawad.bin.kamal.270055"
+    },
+    "15": {
+      "facebookName": "Sadman Ahsan",
+      "facebookUrl": "https://www.facebook.com/sadman.ahsan.58"
+    },
+    "16": {
+      "facebookName": "Alif Khan",
+      "facebookUrl": "https://www.facebook.com/alif.khan.519776"
+    },
+    "17": {
+      "facebookName": "Sahariar Sahadath Eusha",
+      "facebookUrl": "https://www.facebook.com/sahariar.sahadatheusha"
+    },
+    "18": {
+      "facebookName": "Omar Faruk",
+      "facebookUrl": "https://www.facebook.com/omar.faruk.5621149"
+    },
+    "19": {
+      "note": "No Excel response row (missing phone/email); no photo in executives.json. A photo exists in the Drive \"Formal Photo (File responses)\" folder."
+    },
+    "20": {
+      "facebookName": "Tahib Sakhawat",
+      "facebookUrl": "https://www.facebook.com/tahib.sakhawat"
+    },
+    "21": {
+      "facebookName": "Md. Adib Ahsan Digonto",
+      "facebookUrl": "https://www.facebook.com/md.adibahsan.digonto",
+      "note": "Excel response exists, but the Drive \"Formal Photo\" link points to a trashed blank 2 KB screenshot - no usable photo."
+    },
+    "22": {
+      "facebookName": "Tahsin Sharif",
+      "facebookUrl": "https://www.facebook.com/tahsin.sharif.37",
+      "note": "Excel response exists, but the Drive \"Formal Photo\" link points to a blank 2 KB screenshot - no usable photo."
+    },
+    "23": {
+      "facebookName": "Masud Hasan",
+      "facebookUrl": "https://www.facebook.com/md.masudhasan.456028"
+    }
+  }
+}

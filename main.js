@@ -10,6 +10,23 @@ initAuthNav();
 
 const TRANSITION_KEY = 'iait-transition-active';
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let isNavigating = false;
+
+function setSessionValue(key, value) {
+    try {
+        sessionStorage.setItem(key, value);
+    } catch {
+        // Storage can be blocked in private browsing; navigate normally.
+    }
+}
+
+function removeSessionValue(key) {
+    try {
+        sessionStorage.removeItem(key);
+    } catch {
+        // Storage can be blocked in private browsing.
+    }
+}
 
 /* --------------------------------------------------------------------------
    Smooth scrolling
@@ -39,7 +56,12 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         const targetId = this.getAttribute('href');
         if (!targetId || targetId === '#') return;
 
-        const targetElement = document.querySelector(targetId);
+        let targetElement = null;
+        try {
+            targetElement = document.querySelector(targetId);
+        } catch {
+            return;
+        }
         if (!targetElement) return;
 
         e.preventDefault();
@@ -170,7 +192,7 @@ window.addEventListener('load', () => {
             delay: 0.08,
         });
 
-        sessionStorage.removeItem(TRANSITION_KEY);
+        removeSessionValue(TRANSITION_KEY);
         return;
     }
 
@@ -255,7 +277,9 @@ document.addEventListener('click', (e) => {
     if (url.origin !== window.location.origin) return;
 
     e.preventDefault();
-    sessionStorage.setItem(TRANSITION_KEY, 'true');
+    if (isNavigating) return;
+    isNavigating = true;
+    setSessionValue(TRANSITION_KEY, 'true');
     gsap.set('.page-transition', { y: '100%' });
     gsap.to('.page-transition', {
         y: 0,
@@ -290,6 +314,7 @@ window.addEventListener('load', () => {
 window.addEventListener('pageshow', (event) => {
     if (!event.persisted) return;
 
+    isNavigating = false;
     document.documentElement.classList.remove('transition-mode');
     gsap.set('.page-transition', { y: 0 });
     if (hasLoader) gsap.set('.loader', { y: '-100%' });
@@ -425,6 +450,7 @@ if (menuToggle && mobileMenu) {
         menuToggle.classList.remove('active');
         mobileMenu.classList.remove('active');
         menuToggle.setAttribute('aria-expanded', 'false');
+        gsap.killTweensOf(getMobileLinks());
         gsap.to(getMobileLinks(), {
             y: '100%',
             duration: 0.3,
@@ -439,6 +465,7 @@ if (menuToggle && mobileMenu) {
             menuToggle.classList.add('active');
             mobileMenu.classList.add('active');
             menuToggle.setAttribute('aria-expanded', 'true');
+            gsap.killTweensOf(getMobileLinks());
             gsap.to(getMobileLinks(), {
                 y: 0,
                 duration: 0.5,
@@ -493,11 +520,11 @@ if (menuToggle && mobileMenu) {
         if (!target || !mobileNavLinks.contains(target)) return;
         closeMobileMenu();
     });
-}
 
-document.querySelectorAll('.nav-dropdown-trigger').forEach((trigger) => {
-    trigger.addEventListener('click', (e) => e.preventDefault());
-});
+    window.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && mobileMenu.classList.contains('active')) closeMobileMenu();
+    });
+}
 
 /* --------------------------------------------------------------------------
    Testimonial tabs
@@ -564,38 +591,46 @@ document.querySelectorAll('[data-filter-group]').forEach((group) => {
                 const visible = Array.from(items).filter((item) => !item.hidden);
 
                 gsap.killTweensOf(items);
-                gsap.to(visible, {
-                    opacity: 0,
-                    y: 10,
-                    duration: 0.16,
-                    ease: 'power2.in',
-                    stagger: 0.012,
-                    overwrite: true,
-                    onComplete: () => {
-                        if (current !== run) return;
+                const swapEvents = () => {
+                    items.forEach((item) => {
+                        item.hidden = !matches(item);
+                    });
 
-                        items.forEach((item) => {
-                            item.hidden = !matches(item);
-                        });
+                    const shown = Array.from(items).filter((item) => !item.hidden);
+                    gsap.set(items, { clearProps: 'opacity,transform' });
+                    if (!shown.length) return;
+                    gsap.fromTo(
+                        shown,
+                        { opacity: 0, y: 14, scale: 0.985 },
+                        {
+                            opacity: 1,
+                            y: 0,
+                            scale: 1,
+                            duration: 0.4,
+                            ease: 'power3.out',
+                            stagger: 0.045,
+                            overwrite: true,
+                            clearProps: 'opacity,transform',
+                        },
+                    );
+                };
 
-                        const shown = Array.from(items).filter((item) => !item.hidden);
-                        gsap.set(items, { clearProps: 'opacity,transform' });
-                        gsap.fromTo(
-                            shown,
-                            { opacity: 0, y: 14, scale: 0.985 },
-                            {
-                                opacity: 1,
-                                y: 0,
-                                scale: 1,
-                                duration: 0.4,
-                                ease: 'power3.out',
-                                stagger: 0.045,
-                                overwrite: true,
-                                clearProps: 'opacity,transform',
-                            },
-                        );
-                    },
-                });
+                if (!visible.length) {
+                    swapEvents();
+                } else {
+                    gsap.to(visible, {
+                        opacity: 0,
+                        y: 10,
+                        duration: 0.16,
+                        ease: 'power2.in',
+                        stagger: 0.012,
+                        overwrite: true,
+                        onComplete: () => {
+                            if (current !== run) return;
+                            swapEvents();
+                        },
+                    });
+                }
             } else if (targetSelector === '.gallery-tile' && !prefersReducedMotion) {
                 // Gallery: fade the masonry as one block, swap the set while it
                 // is invisible, then ease it back in. Animating individual
@@ -651,7 +686,12 @@ document.querySelectorAll('[data-filter-group]').forEach((group) => {
 });
 
 // Deep links from the home page (gallery.html#2nd-inif) open the matching album.
-const initialFilter = decodeURIComponent(window.location.hash.replace('#', ''));
+let initialFilter = '';
+try {
+    initialFilter = decodeURIComponent(window.location.hash.replace('#', ''));
+} catch {
+    initialFilter = '';
+}
 if (initialFilter) {
     const filterButton = document.querySelector(
         `[data-filter-group] [data-filter="${CSS.escape(initialFilter)}"]`,
@@ -677,6 +717,9 @@ if (lightbox) {
     let current = 0;
     let navToken = 0;
     let isOpen = false;
+    let opener = null;
+    let motionTimeline = null;
+    let stepTimeline = null;
 
     const isVisible = (el) => {
         if (!el) return false;
@@ -713,7 +756,16 @@ if (lightbox) {
         if (index === -1) return;
         current = index;
         isOpen = true;
+        opener = element;
         navToken += 1;
+        if (motionTimeline) {
+            motionTimeline.kill();
+            motionTimeline = null;
+        }
+        if (stepTimeline) {
+            stepTimeline.kill();
+            stepTimeline = null;
+        }
         gsap.killTweensOf([lightbox, image, caption, counter, closeButton, prevButton, nextButton]);
         render(items[current]);
         lightbox.hidden = false;
@@ -722,13 +774,14 @@ if (lightbox) {
         closeButton.focus({ preventScroll: true });
 
         if (prefersReducedMotion) {
+            motionTimeline = null;
             gsap.set([lightbox, image, caption, counter, closeButton, prevButton, nextButton], {
                 clearProps: 'opacity,transform',
             });
             return;
         }
 
-        gsap.timeline({ defaults: { ease: 'power3.out' } })
+        motionTimeline = gsap.timeline({ defaults: { ease: 'power3.out' } })
             .fromTo(lightbox, { opacity: 0 }, { opacity: 1, duration: 0.4 })
             .fromTo(
                 image,
@@ -751,12 +804,17 @@ if (lightbox) {
     };
 
     const hide = () => {
+        motionTimeline = null;
+        stepTimeline = null;
         lightbox.hidden = true;
         document.body.style.overflow = '';
         lenis.start();
         gsap.set([lightbox, image, caption, counter, closeButton, prevButton, nextButton], {
             clearProps: 'opacity,transform',
         });
+        const returnTo = opener;
+        opener = null;
+        if (returnTo && document.contains(returnTo)) returnTo.focus({ preventScroll: true });
     };
 
     const close = () => {
@@ -769,8 +827,21 @@ if (lightbox) {
             return;
         }
 
+        if (motionTimeline) {
+            motionTimeline.kill();
+            motionTimeline = null;
+        }
+        if (stepTimeline) {
+            stepTimeline.kill();
+            stepTimeline = null;
+        }
         gsap.killTweensOf([image, caption, counter]);
-        gsap.timeline({ onComplete: hide })
+        motionTimeline = gsap.timeline({
+            onComplete: () => {
+                motionTimeline = null;
+                hide();
+            },
+        })
             .to(lightbox, { opacity: 0, duration: 0.32, ease: 'power2.in' }, 0)
             .to(image, { opacity: 0, scale: 0.96, y: 12, duration: 0.3, ease: 'power2.in' }, 0);
     };
@@ -794,8 +865,12 @@ if (lightbox) {
         current = nextIndex;
 
         const shift = direction * 54;
+        if (stepTimeline) {
+            stepTimeline.kill();
+            stepTimeline = null;
+        }
         gsap.killTweensOf([image, caption, counter]);
-        gsap.timeline({ defaults: { ease: 'power2.out' } })
+        stepTimeline = gsap.timeline({ defaults: { ease: 'power2.out' } })
             .to(image, { opacity: 0, x: -shift * 0.55, duration: 0.2, ease: 'power2.in' }, 0)
             .to(caption, { opacity: 0, y: -6, duration: 0.18, ease: 'power2.in' }, 0)
             .add(() => render(item))

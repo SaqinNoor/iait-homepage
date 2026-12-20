@@ -23,14 +23,15 @@ export function initialsFrom(fullName, email = '') {
     .trim()
     .split(/\s+/)
     .filter(Boolean);
+  const firstGlyph = (word) => Array.from(word)[0] || '';
   if (words.length >= 2) {
-    return (words[0][0] + words[1][0]).toUpperCase();
+    return (firstGlyph(words[0]) + firstGlyph(words[1])).toUpperCase();
   }
   if (words.length === 1) {
-    return words[0].slice(0, 2).toUpperCase();
+    return Array.from(words[0]).slice(0, 2).join('').toUpperCase();
   }
   const local = String(email || '').split('@')[0];
-  return (local.slice(0, 2) || 'IA').toUpperCase();
+  return (Array.from(local).slice(0, 2).join('') || 'IA').toUpperCase();
 }
 
 export function validateEmail(email) {
@@ -47,8 +48,9 @@ export function validatePassword(password) {
   if (value.length < LIMITS.passwordMin) {
     return `Use at least ${LIMITS.passwordMin} characters.`;
   }
-  if (value.length > LIMITS.passwordMax) {
-    return `Use at most ${LIMITS.passwordMax} characters.`;
+  const byteLength = new TextEncoder().encode(value).length;
+  if (byteLength > LIMITS.passwordMax) {
+    return `Use a shorter password. Accented letters and emoji count as more than one character (limit ${LIMITS.passwordMax}).`;
   }
   return '';
 }
@@ -147,6 +149,7 @@ export function showFieldErrors(form, errors) {
     inputs.forEach((input) => input.setAttribute('aria-invalid', 'true'));
     const error = document.createElement('p');
     error.className = 'field-error';
+    error.dataset.field = name;
     error.setAttribute('role', 'alert');
     error.textContent = message;
 
@@ -168,8 +171,17 @@ export function showFieldErrors(form, errors) {
 }
 
 export function clearFieldErrors(form) {
+  if (!form) return;
   form.querySelectorAll('.field-error').forEach((el) => el.remove());
   form.querySelectorAll('[aria-invalid="true"]').forEach((el) => el.removeAttribute('aria-invalid'));
+}
+
+export function clearFieldError(form, name) {
+  if (!form || !name) return;
+  form.querySelectorAll('.field-error').forEach((el) => {
+    if (el.dataset.field === name) el.remove();
+  });
+  form.querySelectorAll(`[name="${name}"]`).forEach((input) => input.removeAttribute('aria-invalid'));
 }
 
 export function setFormStatus(element, message = '', state = '') {
@@ -226,6 +238,18 @@ export function friendlyAuthError(error, fallback = 'Something went wrong. Try a
   }
   if (message.includes('user already registered')) {
     return 'An account with this email already exists. Try signing in.';
+  }
+  if (message.includes('longer than 72')) {
+    return 'Use a shorter password. Accented letters and emoji count as more than one character (limit 72).';
+  }
+  if (message.includes('roll must be exactly 2 digits')) {
+    return 'Roll must be exactly 2 digits (e.g. 07).';
+  }
+  if (message.includes('11-digit bd phone')) {
+    return 'Enter an 11-digit BD number starting with 01 (e.g. 01712345678).';
+  }
+  if (message.includes('choose a class from 3 to 10')) {
+    return 'Choose a class from 3 to 10.';
   }
   if (message.includes('password should be at least')) {
     return `Use at least ${LIMITS.passwordMin} characters for your password.`;

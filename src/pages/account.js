@@ -15,6 +15,7 @@ import {
 } from '../lib/validation.js';
 import { getSignedAvatarUrl, removeAvatarFor, uploadAvatarFile } from '../lib/avatar.js';
 import { getMyProfile, getSession, notifyProfileChanged, signOutAndRedirect } from '../lib/auth.js';
+import { createTurnstileWidget } from '../lib/turnstile.js';
 
 const loadingEl = document.querySelector('[data-account-loading]');
 const errorEl = document.querySelector('[data-account-error]');
@@ -42,6 +43,7 @@ const deletePhrase = document.querySelector('[data-delete-account-phrase]');
 const deleteSubmit = document.querySelector('[data-delete-account-submit]');
 const deleteStatus = document.querySelector('[data-delete-account-status]');
 const deleteCloseButtons = document.querySelectorAll('[data-delete-account-close]');
+const deleteTurnstile = createTurnstileWidget(deleteForm?.querySelector('[data-turnstile]'));
 
 let currentUser = null;
 let profile = null;
@@ -132,11 +134,14 @@ async function init() {
   showContent();
   void renderAvatar();
 
-  const flash = sessionStorage.getItem('iait-flash');
-  if (flash) {
-    sessionStorage.removeItem('iait-flash');
-    setFormStatus(profileStatus, flash, 'error');
+  let flash = null;
+  try {
+    flash = sessionStorage.getItem('iait-flash');
+    if (flash) sessionStorage.removeItem('iait-flash');
+  } catch {
+    // Storage can be blocked in private browsing.
   }
+  if (flash) setFormStatus(profileStatus, flash, 'error');
 
   profileForm.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -295,6 +300,7 @@ async function init() {
       deleteForm.reset();
       setFormStatus(deleteStatus, '');
       setDeleteBusy(false);
+      deleteTurnstile.reset();
     };
 
     const openDeleteModal = () => {
@@ -304,6 +310,11 @@ async function init() {
       document.documentElement.classList.add('modal-open');
       syncDeleteButton();
       window.setTimeout(() => deletePassword?.focus(), 30);
+      void deleteTurnstile.init().then((ok) => {
+        if (!ok && !deleteModal.hidden) {
+          setFormStatus(deleteStatus, 'Could not load the verification check. Refresh the page and try again.', 'error');
+        }
+      });
     };
 
     deleteOpen.addEventListener('click', openDeleteModal);
@@ -324,6 +335,10 @@ async function init() {
         setFormStatus(deleteStatus, 'Enter your password and type DELETE to continue.', 'error');
         return;
       }
+      if (deleteTurnstile.required && !deleteTurnstile.token) {
+        setFormStatus(deleteStatus, 'Complete the verification check first.', 'error');
+        return;
+      }
 
       const password = deletePassword.value;
       setDeleteBusy(true);
@@ -331,11 +346,11 @@ async function init() {
       try {
         // Confirm the current password again so an unattended session cannot
         // delete the account by accident.
-        const { error: authError } = await supabase.auth.signInWithPassword({
-          email: profile?.email || currentUser?.email || '',
-          password,
-        });
+        const payload = { email: profile?.email || currentUser?.email || '', password };
+        if (deleteTurnstile.token) payload.options = { captchaToken: deleteTurnstile.token };
+        const { error: authError } = await supabase.auth.signInWithPassword(payload);
         if (authError) {
+          deleteTurnstile.reset();
           setFormStatus(deleteStatus, friendlyAuthError(authError, 'Password is not correct.'), 'error');
           setDeleteBusy(false);
           return;
@@ -348,6 +363,7 @@ async function init() {
         // active admin check). An orphaned avatar after success is harmless.
         const { error: rpcError } = await supabase.rpc('delete_my_account');
         if (rpcError) {
+          deleteTurnstile.reset();
           setFormStatus(deleteStatus, rpcError.message || 'Could not delete your account.', 'error');
           setDeleteBusy(false);
           return;
@@ -361,9 +377,14 @@ async function init() {
           }
         }
 
-        sessionStorage.removeItem('iait-flash');
+        try {
+          sessionStorage.removeItem('iait-flash');
+        } catch {
+          // Storage can be blocked in private browsing.
+        }
         await signOutAndRedirect('index.html');
       } catch (error) {
+        deleteTurnstile.reset();
         setFormStatus(deleteStatus, error?.message || 'Could not delete your account.', 'error');
         setDeleteBusy(false);
       }

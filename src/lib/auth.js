@@ -9,8 +9,17 @@ let navEventsBound = false;
 
 export async function getSession() {
   if (!supabase) return null;
-  const { data } = await supabase.auth.getSession();
-  return data.session || null;
+  try {
+    const { data, error } = await supabase.auth.getSession();
+    if (error) {
+      console.warn('Could not read the session:', error.message);
+      return null;
+    }
+    return data.session || null;
+  } catch (error) {
+    console.warn('Could not read the session:', error);
+    return null;
+  }
 }
 
 export async function getMyProfile(userId) {
@@ -103,6 +112,7 @@ function bindNavEvents() {
     const signout = event.target.closest('[data-signout]');
     if (signout) {
       event.preventDefault();
+      closeUserMenus();
       void signOutAndRedirect(signout.dataset.signoutRedirect || 'index.html');
       return;
     }
@@ -112,6 +122,11 @@ function bindNavEvents() {
       event.preventDefault();
       const wrapper = trigger.closest('.nav-user');
       if (wrapper) toggleUserMenu(wrapper);
+      return;
+    }
+
+    if (event.target.closest('.nav-user__menu a, .nav-user__menu button')) {
+      closeUserMenus();
       return;
     }
 
@@ -149,10 +164,10 @@ function navAvatar(profile, size = 'sm') {
 
 function heroAuthMarkup(profile) {
   if (!profile) {
-    return '<a href="login.html" class="btn btn--secondary">Sign in</a><a href="join.html" class="btn btn--primary">Sign up</a>';
+    return '<a href="login.html" class="btn btn--secondary">My Account</a>';
   }
   const isAdmin = profile.role === 'admin' && profile.status === 'active';
-  return `<a href="account.html" class="btn btn--secondary">My account</a>${
+  return `<a href="account.html" class="btn btn--secondary">My Account</a>${
     isAdmin ? '<a href="admin.html" class="btn btn--primary">Admin panel</a>' : ''
   }`;
 }
@@ -247,6 +262,8 @@ function renderLoggedIn(profile) {
 
 async function updateAuthNav(user) {
   const token = ++navToken;
+  // Never reuse a cached profile from a different account after a switch.
+  if (user?.id !== navUser?.id) navProfile = null;
   navUser = user;
 
   if (!user) {
@@ -274,11 +291,15 @@ async function updateAuthNav(user) {
   renderLoggedIn(shown);
 
   if (shown.avatar_path) {
-    const url = await getSignedAvatarUrl(shown.avatar_path, shown.avatar_updated_at);
-    if (token !== navToken || !url) return;
-    document.querySelectorAll('[data-nav-avatar]').forEach((el) => {
-      el.innerHTML = `<img src="${escapeHtml(url)}" alt="" />`;
-    });
+    try {
+      const url = await getSignedAvatarUrl(shown.avatar_path, shown.avatar_updated_at);
+      if (token !== navToken || !url) return;
+      document.querySelectorAll('[data-nav-avatar]').forEach((el) => {
+        el.innerHTML = `<img src="${escapeHtml(url)}" alt="" />`;
+      });
+    } catch {
+      // Keep the initials fallback when the signed URL cannot be loaded.
+    }
   }
 }
 
@@ -289,10 +310,14 @@ export function notifyProfileChanged(profile) {
   renderLoggedIn(profile);
   if (!profile.avatar_path) return;
 
-  void getSignedAvatarUrl(profile.avatar_path, profile.avatar_updated_at).then((url) => {
-    if (!url || token !== navToken) return;
-    document.querySelectorAll('[data-nav-avatar]').forEach((el) => {
-      el.innerHTML = `<img src="${escapeHtml(url)}" alt="" />`;
+  void getSignedAvatarUrl(profile.avatar_path, profile.avatar_updated_at)
+    .then((url) => {
+      if (!url || token !== navToken) return;
+      document.querySelectorAll('[data-nav-avatar]').forEach((el) => {
+        el.innerHTML = `<img src="${escapeHtml(url)}" alt="" />`;
+      });
+    })
+    .catch(() => {
+      // Keep the initials fallback when the signed URL cannot be loaded.
     });
-  });
 }

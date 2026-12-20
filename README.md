@@ -50,11 +50,11 @@ The files are ordered and safe to re-run. They create:
 - `handle_new_user()` trigger on `auth.users` that creates the profile from `raw_user_meta_data` at signup.
 - Email sync trigger so `profiles.email` follows `auth.users.email`. Non-admins cannot change `profiles.email` directly; the trigger uses a transaction-local flag to allow the sync.
 - `is_admin()` (active admins only) and triggers that stop non-admins from changing `role`, `status`, or `email` and protect the last active admin.
-- RLS policies: members read/update only their own row; admins read/update all rows; no client INSERT or DELETE policy. All deletions go through `admin_delete_member()`.
+- RLS policies: members read/update only their own row; admins read/update all rows; no client INSERT or DELETE policy. Admin deletions go through `admin_delete_member()`; members delete their own account through `delete_my_account()`.
 - `admin_delete_member(target uuid)` RPC for admin deletion (deletes the `auth.users` row, which cascades to `profiles`; it blocks deleting yourself or the last active admin).
 - `delete_my_account()` RPC (in `0002_self_delete.sql`) for member self-deletion. The account page asks for the current password and a typed `DELETE` confirmation before calling it, and blocks the last active admin from deleting themselves.
 - Private Storage bucket `avatars` (not public, max 2 MB, `image/jpeg`, `image/png`, `image/webp` only) and owner-or-admin policies on `storage.objects` limited to the exact path `{user_id}/avatar.webp`.
-- `handle_new_user()` requires all profile fields in signup metadata. Auth paths that do not send this metadata (admin-created users in the dashboard, future OAuth) will fail with a trigger error. Update the trigger before adding such a path. In `0003_hardening.sql`, the trigger also enforces the 2-digit roll and 11-digit BD phone format at signup, so a direct API call cannot bypass the form.
+- `handle_new_user()` requires all profile fields in signup metadata. Auth paths that do not send this metadata (admin-created users in the dashboard, future OAuth) will fail with a trigger error. Update the trigger before adding such a path. In `0003_hardening.sql`, the trigger also enforces the 2-digit roll, class 3–10, and 11-digit BD phone format at signup, so a direct API call cannot bypass the form.
 - `0003_hardening.sql` removes anonymous execute access from the deletion RPCs and trigger functions, blocks direct profile `id` and `email` changes from client sessions, and adds an advisory lock so two concurrent demotions/deletions cannot remove the last active admin together.
 
 ### 3. Seed the first admin
@@ -85,7 +85,7 @@ The site uses relative links and builds reset/confirmation redirects from the cu
 
 - **Email confirmation** is recommended on at launch. While developing without email delivery, turn it off in **Authentication → Providers → Email → Confirm email**. The signup page handles both cases: with confirmation off it goes straight to `account.html`; with confirmation on it shows a "check your inbox" state.
 - **Password reset emails** need SMTP configured in **Authentication → SMTP Settings** (or Supabase's built-in email service under its rate limits). `forgot-password.html` shows a friendly error if the request fails.
-- **Cloudflare Turnstile** is optional during local development. Leave `VITE_TURNSTILE_SITE_KEY` empty to hide the widget. When set, the widget renders on `join.html` and its token is sent to Supabase `signUp`. Add the matching **Turnstile secret key** in **Authentication → Attack Protection → CAPTCHA** (Supabase Auth settings), and add your localhost and deployed domains in the Turnstile widget settings.
+- **Cloudflare Turnstile** is optional during local development. Leave `VITE_TURNSTILE_SITE_KEY` empty to hide the widget. When set, the widget renders on `join.html`, `login.html`, `forgot-password.html`, and the delete-account confirmation on `account.html`. Its token is sent to Supabase `signUp`, `signInWithPassword` (login and delete confirmation), and `resetPasswordForEmail`. Supabase CAPTCHA protection applies to all of these endpoints, so set the site key in every deployed build before you enable it. Add the matching **Turnstile secret key** in **Authentication → Attack Protection → CAPTCHA** (Supabase Auth settings), and add your localhost and deployed domains in the Turnstile widget settings.
 - **Disable public signups?** Keep email signups enabled, because account creation is membership.
 
 ### 6. Verify the access rules

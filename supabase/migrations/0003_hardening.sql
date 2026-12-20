@@ -59,6 +59,9 @@ begin
     raise exception 'Choose a class from 3 to 10.' using errcode = '23514';
   end if;
   v_class := v_class_raw::smallint;
+  if v_class < 3 or v_class > 10 then
+    raise exception 'Choose a class from 3 to 10.' using errcode = '23514';
+  end if;
 
   select coalesce(array_agg(distinct value), '{}'::text[])
   into v_interests

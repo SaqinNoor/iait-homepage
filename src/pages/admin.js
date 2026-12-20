@@ -334,6 +334,7 @@ function openEditModal(member) {
 }
 
 function closeEditModal() {
+  if (editForm?.getAttribute('aria-busy') === 'true') return;
   editModal.hidden = true;
   editingMemberId = null;
   if (!confirmModal || confirmModal.hidden) document.documentElement.classList.remove('modal-open');
@@ -341,6 +342,7 @@ function closeEditModal() {
 
 function openConfirmModal(member) {
   pendingDeleteId = member.id;
+  confirmBusy = false;
   if (confirmName) confirmName.textContent = `${member.full_name} (${member.email || 'no email'})`;
   if (confirmStatus) setFormStatus(confirmStatus, '', '');
   if (confirmDeleteButton) confirmDeleteButton.disabled = false;
@@ -386,8 +388,10 @@ async function handleAvatarRemove(member) {
 
 function csvCell(value) {
   let text = value == null ? '' : String(value);
-  // Prevent spreadsheet apps from treating member text as a formula.
-  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  // Prevent spreadsheet apps from treating member text as a formula, even
+  // when whitespace or a BOM comes before the formula character.
+  const trimmed = text.replace(/^[\s\uFEFF]+/, '');
+  if (/^[=+\-@]/.test(trimmed) || /^[\t\r\n]/.test(text)) text = `'${text}`;
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
@@ -533,6 +537,7 @@ function bindEvents() {
     showFieldErrors(editForm, {});
     setFormBusy(editForm, true, 'Saving…');
     setFormStatus(editStatus, '');
+    let saved = false;
     try {
       const { data, error } = await supabase
         .from('profiles')
@@ -546,12 +551,13 @@ function bindEvents() {
       }
       replaceMember(data);
       if (data.id === currentUser.id) notifyProfileChanged(data);
-      closeEditModal();
+      saved = true;
       setFormStatus(statusEl, `Saved ${data.full_name}.`, 'success');
     } catch (error) {
       setFormStatus(editStatus, `Could not save the member: ${error.message || 'Unknown error'}`, 'error');
     } finally {
       setFormBusy(editForm, false);
+      if (saved) closeEditModal();
     }
   });
 
@@ -563,7 +569,7 @@ function bindEvents() {
   });
 
   confirmDeleteButton.addEventListener('click', async () => {
-    if (!pendingDeleteId) return;
+    if (!pendingDeleteId || confirmBusy) return;
     const member = members.find((item) => item.id === pendingDeleteId);
     if (!member) {
       closeConfirmModal();

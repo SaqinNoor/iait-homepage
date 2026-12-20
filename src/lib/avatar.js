@@ -132,7 +132,7 @@ function loadImageElement(file) {
 async function loadImage(file) {
   if (typeof createImageBitmap === 'function') {
     try {
-      const bitmap = await createImageBitmap(file);
+      const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
       return {
         source: bitmap,
         width: bitmap.width,
@@ -238,10 +238,8 @@ export async function uploadAvatarFile(userId, file) {
 export async function removeAvatarFor(userId, currentPath = null) {
   if (!supabase) throw new Error('Accounts are not configured yet.');
   const path = currentPath || avatarPathFor(userId);
-  const { error: storageError } = await supabase.storage.from(AVATAR_BUCKET).remove([path]);
-  if (storageError && !storageError.message?.toLowerCase().includes('not found')) {
-    throw new Error(`Could not remove the avatar image: ${storageError.message}`);
-  }
+  // Clear the profile reference first. If that fails, the stored image stays
+  // intact. An orphan file after a storage error is harmless.
   const { data: profile, error: profileError } = await supabase
     .from('profiles')
     .update({ avatar_path: null, avatar_updated_at: null })
@@ -250,6 +248,10 @@ export async function removeAvatarFor(userId, currentPath = null) {
     .single();
   if (profileError) throw new Error(`Could not update the avatar details: ${profileError.message}`);
   invalidateAvatarCache(path);
+  const { error: storageError } = await supabase.storage.from(AVATAR_BUCKET).remove([path]);
+  if (storageError && !storageError.message?.toLowerCase().includes('not found')) {
+    console.warn('Could not remove the avatar image:', storageError.message);
+  }
   return profile;
 }
 

@@ -93,19 +93,21 @@ if (form) {
       showFieldErrors(form, {});
       setFormBusy(form, true, 'Updating password…');
       setFormStatus(statusEl, '');
+      let updated = false;
       try {
         const { error } = await supabase.auth.updateUser({ password });
         if (error) {
           setFormStatus(statusEl, friendlyAuthError(error, 'Could not update the password.'), 'error');
           return;
         }
+        updated = true;
         form.reset();
         setFormStatus(statusEl, 'Password updated. Opening your account…', 'success');
         window.setTimeout(() => window.location.assign('account.html'), 900);
       } catch (error) {
         setFormStatus(statusEl, friendlyAuthError(error, 'Could not update the password.'), 'error');
       } finally {
-        setFormBusy(form, false);
+        if (!updated) setFormBusy(form, false);
       }
     });
   }

@@ -1,6 +1,7 @@
-import { supabase, supabaseConfigured, turnstileSiteKey } from '../lib/supabase.js';
+import { supabase, supabaseConfigured } from '../lib/supabase.js';
 import { BRANCHES, CLASS_LEVELS } from '../lib/constants.js';
 import {
+  clearFieldError,
   collectInterests,
   friendlyAuthError,
   populateSelect,
@@ -13,6 +14,7 @@ import {
   validateProfileInput,
 } from '../lib/validation.js';
 import { processAvatarFile, uploadAvatarBlob } from '../lib/avatar.js';
+import { createTurnstileWidget } from '../lib/turnstile.js';
 
 const form = document.querySelector('[data-signup-form]');
 const statusEl = form?.querySelector('.form-status');
@@ -60,6 +62,7 @@ if (form) {
       const job = ++avatarJob;
       avatarBlob = null;
       avatarError = '';
+      clearFieldError(form, 'avatar');
       setAvatarPreview(null);
       if (!file) {
         setFormStatus(avatarStatus, '');
@@ -86,66 +89,12 @@ if (form) {
     });
   }
 
-  let turnstileToken = '';
-  let turnstileWidgetId = null;
-  let turnstileRequired = Boolean(turnstileSiteKey);
-
-  function resetTurnstile() {
-    turnstileToken = '';
-    if (window.turnstile && turnstileWidgetId !== null) {
-      try {
-        window.turnstile.reset(turnstileWidgetId);
-      } catch {
-        // The widget may already be removed.
-      }
-    }
-  }
-
-  function loadTurnstileScript() {
-    return new Promise((resolve, reject) => {
-      if (window.turnstile) {
-        resolve(window.turnstile);
-        return;
-      }
-      const script = document.createElement('script');
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-      script.async = true;
-      script.defer = true;
-      script.onload = () => resolve(window.turnstile);
-      script.onerror = () => reject(new Error('Could not load verification.'));
-      document.head.appendChild(script);
-    });
-  }
-
-  async function initTurnstile() {
-    if (!turnstileWrap) return;
-    if (!turnstileRequired) {
-      turnstileWrap.hidden = true;
-      return;
-    }
-    turnstileWrap.hidden = false;
-    try {
-      await loadTurnstileScript();
-      if (!window.turnstile) throw new Error('Verification unavailable.');
-      turnstileWidgetId = window.turnstile.render(turnstileWrap, {
-        sitekey: turnstileSiteKey,
-        theme: 'dark',
-        callback: (token) => {
-          turnstileToken = token;
-        },
-        'expired-callback': () => {
-          turnstileToken = '';
-        },
-        'error-callback': () => {
-          turnstileToken = '';
-        },
-      });
-    } catch {
+  const turnstile = createTurnstileWidget(turnstileWrap);
+  void turnstile.init().then((ok) => {
+    if (!ok) {
       setFormStatus(statusEl, 'Could not load the verification check. Refresh the page and try again.', 'error');
     }
-  }
-
-  void initTurnstile();
+  });
 
   if (!supabaseConfigured) {
     setFormStatus(statusEl, 'Accounts are not connected yet. Add the Supabase keys and rebuild the site.', 'error');
@@ -190,7 +139,7 @@ if (form) {
       return;
     }
 
-    if (turnstileRequired && !turnstileToken) {
+    if (turnstile.required && !turnstile.token) {
       setFormStatus(statusEl, 'Complete the verification check first.', 'error');
       return;
     }
@@ -205,7 +154,7 @@ if (form) {
         data: { ...profileResult.value },
         emailRedirectTo: redirectTo,
       };
-      if (turnstileToken) options.captchaToken = turnstileToken;
+      if (turnstile.token) options.captchaToken = turnstile.token;
 
       const { data, error } = await supabase.auth.signUp({
         email,
@@ -215,7 +164,7 @@ if (form) {
 
       if (error) {
         setFormStatus(statusEl, friendlyAuthError(error, 'Could not create the account.'), 'error');
-        resetTurnstile();
+        turnstile.reset();
         return;
       }
 
@@ -224,10 +173,14 @@ if (form) {
           try {
             await uploadAvatarBlob(data.user.id, avatarBlob);
           } catch (avatarUploadError) {
-            sessionStorage.setItem(
-              'iait-flash',
-              `Your account was created, but the avatar upload failed: ${avatarUploadError.message}`,
-            );
+            try {
+              sessionStorage.setItem(
+                'iait-flash',
+                `Your account was created, but the avatar upload failed: ${avatarUploadError.message}`,
+              );
+            } catch {
+              // Storage can be blocked in private browsing.
+            }
           }
         }
         setFormStatus(statusEl, 'Account created. Opening your account…', 'success');
@@ -249,7 +202,7 @@ if (form) {
       setFormStatus(statusEl, '');
     } catch (error) {
       setFormStatus(statusEl, friendlyAuthError(error, 'Could not create the account.'), 'error');
-      resetTurnstile();
+      turnstile.reset();
     } finally {
       setFormBusy(form, false);
     }

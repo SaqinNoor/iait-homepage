@@ -8735,3 +8735,23 @@ html.modal-open body {
     margin-top: 0.55rem;
   }
 }
+
+/* Keep the mobile menu inside the dynamic viewport and let keyboard focus open
+   the desktop Executives dropdown. */
+.mobile-menu {
+  height: 100dvh;
+}
+
+.turnstile-wrap {
+  max-width: 100%;
+}
+
+.nav-dropdown:focus-within > .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.nav-dropdown:focus-within > .nav-dropdown-trigger .dropdown-chevron {
+  transform: rotate(180deg);
+}

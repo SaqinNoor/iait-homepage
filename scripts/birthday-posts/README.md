@@ -1,8 +1,12 @@
 # 8th EC birthday posts
 
 Generates 1000 × 1000 birthday posts for the 8th executive committee from
-`8th ec birthdate.xlsx`, `8th EC Birthday Template.psd`, `data/executives.json`
-and the local photos in `public/exec/8th/`.
+`data/8th ec birthdate.xlsx` (bundled in this folder), `8th EC Birthday Template.psd`,
+`data/executives.json` and the local photos in `public/exec/8th/`.
+
+Everything needed is in the repo except the PSD template, which stays in
+`D:/Desktop/DMG Assets/Templates/8th EC Birthday Template.psd` by default
+(pass `--psd <path>` to point somewhere else).
 
 ## Run
 
@@ -17,7 +21,7 @@ Options:
 
 ```
 --psd <path>     PSD template (default: D:/Desktop/DMG Assets/Templates/8th EC Birthday Template.psd)
---xlsx <path>    Excel birthdays (default: D:/Downloads/8th ec birthdate.xlsx)
+--xlsx <path>    Excel birthdays (default: data/8th ec birthdate.xlsx in this folder)
 --json <path>    executives.json (default: <site>/data/executives.json)
 --out <dir>      output folder (default: D:/Desktop/DMG Assets/Exports/8th EC Birthday Posts)
 --config <path>  aliases/notes config (default: config.json in this folder)

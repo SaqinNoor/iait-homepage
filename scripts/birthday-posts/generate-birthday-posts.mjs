@@ -19,7 +19,7 @@
  *
  * Options:
  *   --psd <path>     PSD template (default: D:/Desktop/DMG Assets/Templates/8th EC Birthday Template.psd)
- *   --xlsx <path>    Excel birthdays (default: D:/Downloads/8th ec birthdate.xlsx)
+ *   --xlsx <path>    Excel birthdays (default: data/8th ec birthdate.xlsx in this folder)
  *   --json <path>    executives.json (default: <site>/data/executives.json)
  *   --out <dir>      output folder (default: D:/Desktop/DMG Assets/Exports/8th EC Birthday Posts)
  *   --config <path>  aliases/notes config (default: <this folder>/config.json)
@@ -46,7 +46,7 @@ const PS_SCRIPT = path.join(__dirname, 'photoshop-process.jsx');
 
 const DEFAULTS = {
   psd: 'D:/Desktop/DMG Assets/Templates/8th EC Birthday Template.psd',
-  xlsx: 'D:/Downloads/8th ec birthdate.xlsx',
+  xlsx: path.join(__dirname, 'data', '8th ec birthdate.xlsx'),
   json: path.join(SITE_ROOT, 'data', 'executives.json'),
   out: 'D:/Desktop/DMG Assets/Exports/8th EC Birthday Posts',
   config: path.join(__dirname, 'config.json'),

@@ -1805,6 +1805,33 @@
   color: var(--color-red);
 }
 
+/* Department inboxes */
+.contact-depts {
+  padding: clamp(3rem, 6vw, 5.5rem) 0;
+}
+
+.contact-depts__list {
+  max-width: 56rem;
+}
+
+@media (min-width: 900px) {
+  .contact-depts__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 4vw, 3rem);
+    border-top: 1px solid rgba(192, 99, 255, 0.32);
+  }
+
+  .contact-depts__list li {
+    border-top: 1px solid rgba(192, 99, 255, 0.22);
+    border-bottom: 0;
+  }
+
+  .contact-depts__list li:nth-child(-n + 2) {
+    border-top: 0;
+  }
+}
+
 .contact-map {
   padding: 0;
   background: #050505;

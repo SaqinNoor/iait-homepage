@@ -2,7 +2,9 @@
 
 Website for the **Ideal Association of Informatics & Technology (IAIT)**, Ideal School & College, Dhaka.
 
-Production site: **https://iaitorg.info**, hosted on **SiteChai cPanel**. Static multi-page site built with Vite. Content is archived from the original IAIT site and baked into the pages from JSON data by `scripts/inject-content.mjs`.
+Production site: **https://iaitorg.info**, hosted on **Vercel** (auto deploy from GitHub). Accounts run on **Supabase**. Email is forwarded by **ImprovMX** and sent through **Brevo**. Static multi-page site built with Vite. Content is archived from the original IAIT site and baked into the pages from JSON data by `scripts/inject-content.mjs`.
+
+The full hosting, backend and email setup is in [`DEPLOYMENT.md`](DEPLOYMENT.md).
 
 ## Development
 
@@ -14,7 +16,7 @@ npm run build     # production build to dist/
 npm run preview   # preview the build
 ```
 
-Copy `.env.example` to `.env.local` and add the Supabase values to run accounts locally. For production, set the same variables in `.env.local` before you run `npm run build`; Vite bakes public `VITE_` values into `dist/`, which you upload to cPanel. Never commit real keys, and never put a `service_role` key in frontend code or Vite env vars.
+Copy `.env.example` to `.env.local` and add the Supabase values to run accounts locally. For production, add the same variables in the Vercel project under **Settings → Environment Variables**, then redeploy; Vite bakes public `VITE_` values into the build. Never commit real keys, and never put a `service_role` key in frontend code or Vite env vars.
 
 ## Accounts setup (Supabase)
 
@@ -97,42 +99,59 @@ With two test accounts and the anon key (or the browser console on the deployed 
 - Non-admin visiting `admin.html` gets the "No access" state and cannot read the roster.
 - `npm run build` succeeds.
 
-## Deployment (SiteChai cPanel)
+## Deployment (Vercel)
 
-The site is static after `npm run build`; cPanel only needs the files in `dist/` inside `public_html`. No Node.js process or database runs on cPanel.
+Vercel builds the site from GitHub and serves it at **https://iaitorg.info**. The output is static. No Node.js process or database runs on the host, and nothing is uploaded by hand.
 
-### 1. Prepare the domain on SiteChai
+### 1. Project settings
 
-1. Point `iaitorg.info` to SiteChai: either use SiteChai's nameservers at your registrar, or set the A record to the SiteChai server IP from your welcome email.
-2. In cPanel, confirm the document root for `iaitorg.info` is `public_html` (the main domain). Keep cPanel system folders such as `.well-known`, `cgi-bin`, and `mail` if they exist.
-3. In **SSL/TLS Status**, run **AutoSSL** for `iaitorg.info` and `www.iaitorg.info` and wait until both show as active.
+1. Import `SaqinNoor/iait-homepage` in Vercel.
+2. **Root Directory**: leave it empty. The repo root is the site.
+3. Framework: Vite. Build command `npm run build`. Output directory `dist`. `vercel.json` holds the same values plus cache headers and the `www` redirect.
+4. **Environment variables** (Production, Preview, Development): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `VITE_TURNSTILE_SITE_KEY` if Turnstile is on.
+5. Production branch: `main`. Every push to `main` deploys. Other branches get preview URLs.
 
-### 2. Build locally
+### 2. Domain and DNS
 
-1. Put the production values in `.env.local` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, optional `VITE_TURNSTILE_SITE_KEY`).
-2. Run `npm install` and `npm run build`.
-3. The output is in `dist/`. It includes `.htaccess`, `robots.txt`, and `sitemap.xml`, all pointing at `https://iaitorg.info`.
+1. In Vercel, add `iaitorg.info` and set it as the primary domain. Add `www.iaitorg.info` too; Vercel redirects it to the bare domain.
+2. At the DNS host, point the apex A record at the address Vercel shows, and the `www` CNAME at the target Vercel shows. Delete the old hosting A record.
+3. Keep the MX, SPF, DKIM and DMARC records unchanged, or email stops.
+4. Vercel issues the HTTPS certificate automatically once DNS resolves.
 
-### 3. Upload to cPanel
-
-1. Zip the **contents** of `dist/` (not the `dist` folder itself).
-2. Open cPanel **File Manager** → `public_html` (or upload over SFTP/FTP). Back up or clear the old site files first, but keep `.well-known`.
-3. Upload and extract the zip so `index.html` sits directly in `public_html`. Make sure the hidden `.htaccess` file is uploaded (enable **Settings → Show Hidden Files**).
-4. Delete the zip after extraction.
-
-### 4. Check after upload
+### 3. Check after deploy
 
 - `https://iaitorg.info` loads the site; `http://` and `https://www.iaitorg.info` redirect to `https://iaitorg.info`.
 - `https://iaitorg.info/404.html` and a missing URL show the purple 404 page.
 - `https://iaitorg.info/sitemap.xml` and `https://iaitorg.info/robots.txt` show `https://iaitorg.info`.
-- Signup, login, password reset, account, and admin work on the new domain (Supabase Auth URLs updated in section 4 above).
+- Signup, login, password reset, account, and admin work on the production domain (Supabase Auth URLs updated in section 4 above).
 - In Google Search Console, add `https://iaitorg.info` as a property and submit `/sitemap.xml`.
 
-The `.htaccess` file sets HTTPS, `www` to bare-domain redirects, the 404 page, compression, MIME types, and cache headers. `vercel.json` is kept only for reference; it is not used by cPanel.
+Vercel ignores `.htaccess`, so `public/.htaccess` is only a fallback for cPanel-style hosting. HTTPS, compression, MIME types and cache headers come from the platform and from `vercel.json`. The `www` to bare-domain redirect comes from the Vercel domain setting. Custom 404s come from `dist/404.html`.
+
+## Email (ImprovMX + Brevo)
+
+There is no mailbox on the host. Every address is a forward to a Gmail inbox.
+
+| Address | Department |
+| --- | --- |
+| `contact@iaitorg.info` | General inbox |
+| `admin@iaitorg.info` | Administration |
+| `pnr@iaitorg.info` | Programming & Robotics |
+| `dmg@iaitorg.info` | Digital Media & Graphics |
+| `hr@iaitorg.info` | Human Resource |
+| `rnr@iaitorg.info` | Research & Relation |
+| `mno@iaitorg.info` | Marketing and Organizing |
+
+- **Inbound:** ImprovMX MX records take the mail and forward each alias to its department Gmail.
+- **Outbound:** Gmail "Send mail as" sends through the Brevo SMTP relay, so replies come from the department address.
+- **SPF:** one record only — `v=spf1 include:spf.improvmx.com include:spf.brevo.com ~all`.
+- Changing an address means editing the alias in ImprovMX and, if it is a new address, adding a Brevo sender.
+
+The site shows these addresses on `contact.html` (the department inbox list under the message form). Keep that list and the ImprovMX aliases in step.
 
 ## Backend (Supabase)
 
-The accounts backend is Supabase cloud, not cPanel. Moving the frontend to SiteChai does not move the backend. Keep the existing Supabase project to keep all users, profiles, and avatars; only update the production `.env.local`, Auth Site URL/redirects, and Turnstile domains. To move to a new Supabase project, run `supabase/migrations/0001`–`0003`, copy data, and recreate auth users. See the Accounts setup section above.
+The accounts backend is Supabase cloud. Vercel only serves the static frontend, so changing the host does not move the backend. Keep the existing Supabase project to keep all users, profiles, and avatars; only update the production env vars in Vercel, the Auth Site URL/redirects, and the Turnstile domains. To move to a new Supabase project, run `supabase/migrations/0001`–`0003`, copy data, and recreate auth users. See the Accounts setup section above.
 
 ## Structure
 
@@ -152,8 +171,8 @@ The accounts backend is Supabase cloud, not cPanel. Moving the frontend to SiteC
 - `scripts/prepare_assets.py`: rebuilds optimized images and data from source assets
 - `scripts/measure_gallery.py`: records gallery photo sizes for stable layout
 - `scripts/make_thumbs.py`: generates thumbnails for the homepage mosaics
-- `public/`: images, fonts, favicons, generated thumbnails, `robots.txt`, and `.htaccess` (copied into `dist/`)
-- `vercel.json`: old Vercel config, kept for reference only
+- `public/`: images, fonts, favicons, generated thumbnails, `robots.txt`, and `.htaccess` (a cPanel fallback; Vercel ignores it)
+- `vercel.json`: Vercel build command, output directory and cache headers
 
 ## Notes
 

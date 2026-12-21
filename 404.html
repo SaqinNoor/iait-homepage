@@ -34,9 +34,9 @@
 
     :root {
       color-scheme: dark;
-      --acid: #caf10c;
+      --acid: #c063ff;
       --ink: #000000;
-      --paper: #f2f5e6;
+      --paper: #f4efff;
     }
 
     * {
@@ -49,7 +49,12 @@
       display: grid;
       place-items: center;
       padding: 2rem;
-      background: var(--ink);
+      background-color: #040309;
+      background-image: url("/bg-waves.svg");
+      background-size: max(100vw, 1280px) auto;
+      background-position: center top;
+      background-repeat: repeat-y;
+      background-attachment: scroll;
       color: var(--paper);
       font-family: 'Chakra Petch', sans-serif;
       text-align: center;
@@ -89,7 +94,7 @@
     p {
       max-width: 34rem;
       margin: 0 auto 2rem;
-      color: rgba(242, 245, 230, 0.64);
+      color: rgba(244, 239, 255, 0.64);
       line-height: 1.6;
     }
 

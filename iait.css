@@ -6,15 +6,15 @@
    ========================================================================== */
 
 :root {
-  --color-red: #caf10c;
-  --color-red-deep: #9cbd06;
+  --color-red: #c063ff;
+  --color-red-deep: #7d2ed6;
   --color-ink: #000000;
-  --color-paper: #f2f5e6;
-  --color-smoke: #0d0f06;
-  --color-line: rgba(202, 241, 12, 0.28);
-  --color-line-light: rgba(202, 241, 12, 0.22);
-  --acid: #caf10c;
-  --acid-dim: #97b408;
+  --color-paper: #f4efff;
+  --color-smoke: #100b1c;
+  --color-line: rgba(192, 99, 255, 0.28);
+  --color-line-light: rgba(192, 99, 255, 0.22);
+  --acid: #c063ff;
+  --acid-dim: #8a3fe0;
   --oled: #000000;
   --font-main: 'Chakra Petch', sans-serif;
   --font-display: 'Orbitron', 'Archivo', 'Arial Black', sans-serif;
@@ -217,7 +217,7 @@
   width: clamp(230px, 30vw, 380px);
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 0 22px rgba(202, 241, 12, 0.26));
+  filter: drop-shadow(0 0 22px rgba(192, 99, 255, 0.26));
 }
 
 .loader-emblem__type {
@@ -590,7 +590,7 @@
       rgba(0, 0, 0, 0.42) 60%,
       rgba(0, 0, 0, 0.06) 100%
     ),
-    radial-gradient(circle at 82% 12%, rgba(202, 241, 12, 0.24), transparent 45%);
+    radial-gradient(circle at 82% 12%, rgba(192, 99, 255, 0.24), transparent 45%);
   pointer-events: none;
 }
 
@@ -674,7 +674,7 @@
   width: 58vw;
   height: 58vw;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(202, 241, 12, 0.28) 0%, rgba(202, 241, 12, 0) 66%);
+  background: radial-gradient(circle, rgba(192, 99, 255, 0.28) 0%, rgba(192, 99, 255, 0) 66%);
   filter: blur(45px);
   pointer-events: none;
 }
@@ -790,10 +790,10 @@
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 220px 220px 18px 18px;
   background:
-    radial-gradient(circle at 50% 26%, rgba(202, 241, 12, 0.48), rgba(202, 241, 12, 0.08) 56%, rgba(255, 255, 255, 0.02) 78%),
+    radial-gradient(circle at 50% 26%, rgba(192, 99, 255, 0.48), rgba(192, 99, 255, 0.08) 56%, rgba(255, 255, 255, 0.02) 78%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 62%);
   box-shadow:
-    inset 0 0 90px rgba(202, 241, 12, 0.16),
+    inset 0 0 90px rgba(192, 99, 255, 0.16),
     0 40px 90px rgba(0, 0, 0, 0.55);
 }
 
@@ -812,11 +812,11 @@
   width: 62%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  border: 1px solid rgba(202, 241, 12, 0.38);
+  border: 1px solid rgba(192, 99, 255, 0.38);
   border-radius: 50%;
   box-shadow:
-    0 0 0 26px rgba(202, 241, 12, 0.05),
-    0 0 0 52px rgba(202, 241, 12, 0.03);
+    0 0 0 26px rgba(192, 99, 255, 0.05),
+    0 0 0 52px rgba(192, 99, 255, 0.03);
 }
 
 .manifesto-visual img {
@@ -1375,7 +1375,7 @@
 
 .ec-position {
   margin-bottom: 0.3rem;
-  color: #d8ff3d;
+  color: #dba6ff;
   font-size: clamp(0.9rem, 1.05vw, 1rem);
   font-style: normal;
   font-weight: 800;
@@ -2870,16 +2870,16 @@
 
 /* ==========================================================================
    ACID BRUTALIST THEME
-   OLED black, acid #caf10c, chamfered industrial signage, techno type.
+   OLED black, acid #c063ff, chamfered industrial signage, techno type.
    This layer sits on top of the original shell and restyles every page.
    ========================================================================== */
 
 :root {
-  --acid: #caf10c;
-  --acid-dim: #97b408;
+  --acid: #c063ff;
+  --acid-dim: #8a3fe0;
   --oled: #000000;
-  --paper: #f2f5e6;
-  --muted: rgba(242, 245, 230, 0.62);
+  --paper: #f4efff;
+  --muted: rgba(244, 239, 255, 0.62);
   --cut: 14px;
   --cut-sm: 9px;
   --font-display: 'Orbitron', 'Archivo', 'Arial Black', sans-serif;
@@ -2994,7 +2994,7 @@ textarea {
 
 .nav {
   padding: 1.15rem 4.5%;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.32);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.32);
   background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -3018,7 +3018,7 @@ img.ec-image,
 }
 
 .logo-copy {
-  border-left: 1px solid rgba(202, 241, 12, 0.5);
+  border-left: 1px solid rgba(192, 99, 255, 0.5);
 }
 
 .logo-copy strong {
@@ -3206,7 +3206,7 @@ img.ec-image,
 }
 
 .loader-emblem {
-  filter: drop-shadow(0 0 26px rgba(202, 241, 12, 0.35));
+  filter: drop-shadow(0 0 26px rgba(192, 99, 255, 0.35));
 }
 
 .page-transition {
@@ -3310,7 +3310,7 @@ img.ec-image,
   min-height: 46vh;
   padding-top: 20vh;
   padding-bottom: 7vh;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.28);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.28);
 }
 
 .hero.subpage-hero .hero-title {
@@ -3341,7 +3341,7 @@ img.ec-image,
 .explore-section,
 .gallery-preview-section,
 .disciplines-section {
-  border-top: 1px solid rgba(202, 241, 12, 0.22);
+  border-top: 1px solid rgba(192, 99, 255, 0.22);
 }
 
 .about-content .reveal-paragraph strong {
@@ -3358,8 +3358,8 @@ img.ec-image,
 
 .milestone-card {
   padding: 1.4rem 1.3rem 1.5rem;
-  border: 1px solid rgba(202, 241, 12, 0.35);
-  background: #070804;
+  border: 1px solid rgba(192, 99, 255, 0.35);
+  background: #08050f;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
 }
 
@@ -3376,7 +3376,7 @@ img.ec-image,
 }
 
 .about-mascot {
-  border-top: 1px solid rgba(202, 241, 12, 0.3);
+  border-top: 1px solid rgba(192, 99, 255, 0.3);
 }
 
 .about-mascot__quote {
@@ -3391,15 +3391,15 @@ img.ec-image,
 
 .manifesto-section {
   background: var(--oled);
-  border-top: 1px solid rgba(202, 241, 12, 0.22);
+  border-top: 1px solid rgba(192, 99, 255, 0.22);
 }
 
 .manifesto-glow {
-  background: radial-gradient(circle, rgba(202, 241, 12, 0.2) 0%, rgba(202, 241, 12, 0) 66%);
+  background: radial-gradient(circle, rgba(192, 99, 255, 0.2) 0%, rgba(192, 99, 255, 0) 66%);
 }
 
 .manifesto-head {
-  border-bottom: 1px solid rgba(202, 241, 12, 0.3);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.3);
 }
 
 .manifesto-head__meta {
@@ -3452,25 +3452,25 @@ img.ec-image,
 
 .manifesto-arch {
   border-radius: 0;
-  border: 1px solid rgba(202, 241, 12, 0.4);
+  border: 1px solid rgba(192, 99, 255, 0.4);
   background:
-    radial-gradient(circle at 50% 26%, rgba(202, 241, 12, 0.5), rgba(202, 241, 12, 0.06) 58%, rgba(255, 255, 255, 0.01) 80%),
+    radial-gradient(circle at 50% 26%, rgba(192, 99, 255, 0.5), rgba(192, 99, 255, 0.06) 58%, rgba(255, 255, 255, 0.01) 80%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 62%);
-  box-shadow: inset 0 0 90px rgba(202, 241, 12, 0.16);
+  box-shadow: inset 0 0 90px rgba(192, 99, 255, 0.16);
 }
 
 .manifesto-note {
-  border: 1px solid rgba(202, 241, 12, 0.35);
+  border: 1px solid rgba(192, 99, 255, 0.35);
   border-radius: 0;
-  background: #050600;
+  background: #06040f;
 }
 
 /* ---------- Event cards ---------- */
 
 .event-card {
   border-radius: 0;
-  border: 1px solid rgba(202, 241, 12, 0.35);
-  background: #050600;
+  border: 1px solid rgba(192, 99, 255, 0.35);
+  background: #06040f;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
 }
 
@@ -3520,7 +3520,7 @@ img.ec-image,
 
 .explore-card {
   border-radius: 0;
-  border: 1px solid rgba(202, 241, 12, 0.4);
+  border: 1px solid rgba(192, 99, 255, 0.4);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
 }
 
@@ -3539,19 +3539,19 @@ img.ec-image,
 /* ---------- Gallery ---------- */
 
 .gallery-preview-section {
-  border-bottom: 1px solid rgba(202, 241, 12, 0.25);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.25);
 }
 
 .preview-item {
   border-radius: 0;
-  border: 1px solid rgba(202, 241, 12, 0.3);
-  background: #0a0b04;
+  border: 1px solid rgba(192, 99, 255, 0.3);
+  background: #0c0718;
 }
 
 .gallery-tile {
   border-radius: 0;
-  background: #0a0b04;
-  border: 1px solid rgba(202, 241, 12, 0.18);
+  background: #0c0718;
+  border: 1px solid rgba(192, 99, 255, 0.18);
 }
 
 .gallery-tile:hover {
@@ -3559,7 +3559,7 @@ img.ec-image,
 }
 
 .gallery-tile__skeleton {
-  background: linear-gradient(105deg, #0a0b04 20%, #1a2005 42%, #0a0b04 64%);
+  background: linear-gradient(105deg, #0c0718 20%, #24123d 42%, #0c0718 64%);
   background-size: 240% 100%;
 }
 
@@ -3571,7 +3571,7 @@ img.ec-image,
 }
 
 .filter-btn {
-  border: 1px solid rgba(202, 241, 12, 0.35);
+  border: 1px solid rgba(192, 99, 255, 0.35);
   border-radius: 0;
   color: var(--paper);
   font-size: 0.62rem;
@@ -3599,8 +3599,8 @@ img.ec-image,
 
 .ec-card {
   border-radius: 0;
-  border: 1px solid rgba(202, 241, 12, 0.25);
-  background: #050600;
+  border: 1px solid rgba(192, 99, 255, 0.25);
+  background: #06040f;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
 }
 
@@ -3656,7 +3656,7 @@ img.ec-image,
 
 .ec-social-link {
   border-radius: 0;
-  border: 1px solid rgba(202, 241, 12, 0.4);
+  border: 1px solid rgba(192, 99, 255, 0.4);
   color: var(--acid);
 }
 
@@ -3668,7 +3668,7 @@ img.ec-image,
 
 .ec-role-title {
   color: var(--paper);
-  border-bottom: 1px solid rgba(202, 241, 12, 0.45);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.45);
   font-family: var(--font-display);
   font-stretch: 125%;
   font-weight: 900;
@@ -3688,12 +3688,12 @@ img.ec-image,
 /* ---------- Disciplines ---------- */
 
 .discipline-card {
-  border: 1px solid rgba(202, 241, 12, 0.3);
-  background: #050600;
+  border: 1px solid rgba(192, 99, 255, 0.3);
+  background: #06040f;
 }
 
 .discipline-card__face--front {
-  background: #050600;
+  background: #06040f;
   color: var(--paper);
 }
 
@@ -3715,7 +3715,7 @@ img.ec-image,
 }
 
 .discipline-card__face--back {
-  background: #0a0b04;
+  background: #0c0718;
   border-left: 1px solid var(--acid);
 }
 
@@ -3743,9 +3743,9 @@ img.ec-image,
 }
 
 .voice-quote {
-  border: 1px solid rgba(202, 241, 12, 0.45);
+  border: 1px solid rgba(192, 99, 255, 0.45);
   border-radius: 0;
-  background: #050600;
+  background: #06040f;
   color: var(--paper);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
 }
@@ -3775,15 +3775,15 @@ img.ec-image,
 }
 
 .voice-person {
-  border: 1px solid rgba(202, 241, 12, 0.3);
+  border: 1px solid rgba(192, 99, 255, 0.3);
   border-radius: 0;
-  background: #050600;
+  background: #06040f;
 }
 
 .voice-person.active,
 .voice-person:hover {
   border-color: var(--acid);
-  background: #0a0b04;
+  background: #0c0718;
   color: var(--paper);
 }
 
@@ -3794,7 +3794,7 @@ img.ec-image,
 
 .voice-person__avatar {
   border-radius: 0;
-  border: 1px solid rgba(202, 241, 12, 0.35);
+  border: 1px solid rgba(192, 99, 255, 0.35);
 }
 
 .voice-quote {
@@ -3829,13 +3829,13 @@ img.ec-image,
 .join-form-wrap,
 .join-intro {
   border-radius: 0;
-  border: 1px solid rgba(202, 241, 12, 0.4);
-  background: #050600;
+  border: 1px solid rgba(192, 99, 255, 0.4);
+  background: #06040f;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
 }
 
 .contact-line {
-  border-bottom: 1px solid rgba(202, 241, 12, 0.22);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.22);
 }
 
 .contact-line__num {
@@ -3852,7 +3852,7 @@ img.ec-image,
 .join-form-wrap textarea,
 .join-form-wrap select {
   border-radius: 0;
-  border: 1px solid rgba(202, 241, 12, 0.4);
+  border: 1px solid rgba(192, 99, 255, 0.4);
   background: #000;
   color: var(--paper);
   font-family: var(--font-ui);
@@ -3918,7 +3918,7 @@ img.ec-image,
 .contact-map,
 .location-section {
   border-radius: 0;
-  border: 1px solid rgba(202, 241, 12, 0.35);
+  border: 1px solid rgba(192, 99, 255, 0.35);
 }
 
 /* ---------- CTA band ---------- */
@@ -3961,7 +3961,7 @@ img.ec-image,
 
 .footer-wordmark {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(202, 241, 12, 0.16);
+  -webkit-text-stroke: 1px rgba(192, 99, 255, 0.16);
   font-family: var(--font-display);
   font-stretch: 125%;
   font-weight: 900;
@@ -3973,7 +3973,7 @@ img.ec-image,
 }
 
 .footer-badges span {
-  border: 1px solid rgba(202, 241, 12, 0.4);
+  border: 1px solid rgba(192, 99, 255, 0.4);
   border-radius: 0;
   color: var(--acid);
   font-size: 0.58rem;
@@ -3998,7 +3998,7 @@ img.ec-image,
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(202, 241, 12, 0.28);
+  border-top: 1px solid rgba(192, 99, 255, 0.28);
 }
 
 .footer-credit {
@@ -4012,7 +4012,7 @@ img.ec-image,
 }
 
 .footer-maps {
-  border: 1px solid rgba(202, 241, 12, 0.4);
+  border: 1px solid rgba(192, 99, 255, 0.4);
   border-radius: 0;
 }
 
@@ -4023,7 +4023,7 @@ img.ec-image,
 }
 
 .lightbox__image {
-  border: 1px solid rgba(202, 241, 12, 0.35);
+  border: 1px solid rgba(192, 99, 255, 0.35);
   border-radius: 0;
 }
 
@@ -4284,14 +4284,14 @@ img.ec-image,
 .moderator-section {
   background: var(--oled);
   color: var(--paper);
-  border-top: 1px solid rgba(202, 241, 12, 0.22);
-  border-bottom: 1px solid rgba(202, 241, 12, 0.22);
+  border-top: 1px solid rgba(192, 99, 255, 0.22);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.22);
 }
 
 .moderator-image-wrapper {
   border-radius: 0;
-  border: 1px solid rgba(202, 241, 12, 0.4);
-  background: #0a0b04;
+  border: 1px solid rgba(192, 99, 255, 0.4);
+  background: #0c0718;
   animation: none;
 }
 
@@ -4337,8 +4337,8 @@ img.ec-image,
 .manifesto-note {
   align-items: flex-start;
   padding: 1.05rem 1.1rem;
-  border: 1px solid rgba(202, 241, 12, 0.35);
-  background: #050600;
+  border: 1px solid rgba(192, 99, 255, 0.35);
+  background: #06040f;
 }
 
 .manifesto-note h3 {
@@ -4368,7 +4368,7 @@ img.ec-image,
 .location-section,
 .location-section:hover {
   filter: none !important;
-  border: 1px solid rgba(202, 241, 12, 0.5) !important;
+  border: 1px solid rgba(192, 99, 255, 0.5) !important;
   background: #000;
 }
 
@@ -4379,9 +4379,9 @@ img.ec-image,
 .location-overlay {
   border: 1px solid var(--acid);
   background:
-    repeating-linear-gradient(0deg, transparent 0 47px, rgba(202, 241, 12, 0.14) 47px 48px),
-    repeating-linear-gradient(90deg, transparent 0 47px, rgba(202, 241, 12, 0.14) 47px 48px),
-    rgba(202, 241, 12, 0.1);
+    repeating-linear-gradient(0deg, transparent 0 47px, rgba(192, 99, 255, 0.14) 47px 48px),
+    repeating-linear-gradient(90deg, transparent 0 47px, rgba(192, 99, 255, 0.14) 47px 48px),
+    rgba(192, 99, 255, 0.1);
   mix-blend-mode: screen;
   pointer-events: auto;
 }
@@ -4500,7 +4500,7 @@ img.ec-image,
   gap: 0.6rem;
   margin-top: 1rem;
   padding: 0.55rem 0.75rem;
-  border: 1px solid rgba(202, 241, 12, 0.6) !important;
+  border: 1px solid rgba(192, 99, 255, 0.6) !important;
   border-radius: 0;
   background: transparent;
   color: var(--acid) !important;
@@ -4526,7 +4526,7 @@ img.ec-image,
   justify-content: center;
   padding: 0.6rem 0.8rem;
   margin-top: 1rem;
-  border: 1px solid rgba(202, 241, 12, 0.6) !important;
+  border: 1px solid rgba(192, 99, 255, 0.6) !important;
   border-radius: 0;
   background: transparent;
   color: var(--acid) !important;
@@ -4585,7 +4585,7 @@ img.ec-image,
 .contact-main,
 .join-main {
   padding: 5rem 0 7rem;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.22);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.22);
 }
 
 .contact-layout-v2 {
@@ -4599,7 +4599,7 @@ img.ec-image,
   margin: 2.4rem 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(202, 241, 12, 0.32);
+  border-top: 1px solid rgba(192, 99, 255, 0.32);
 }
 
 .contact-list li {
@@ -4608,13 +4608,13 @@ img.ec-image,
   gap: 0.9rem;
   align-items: start;
   padding: 1.15rem 0;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.22);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.22);
   transition: background-color 0.2s ease, padding-left 0.2s ease;
 }
 
 .contact-list li:hover {
   padding-left: 0.5rem;
-  background: rgba(202, 241, 12, 0.06);
+  background: rgba(192, 99, 255, 0.06);
 }
 
 .contact-list__num {
@@ -4685,9 +4685,9 @@ a.contact-list__value:hover {
 .acid-form {
   position: relative;
   padding: clamp(1.4rem, 3vw, 2.5rem);
-  border: 1px solid rgba(202, 241, 12, 0.45);
+  border: 1px solid rgba(192, 99, 255, 0.45);
   border-radius: 0;
-  background: #050600;
+  background: #06040f;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
 }
 
@@ -4810,7 +4810,7 @@ a.contact-list__value:hover {
   gap: 0.5rem;
   margin: 0;
   padding: 0.55rem 0.6rem;
-  border: 1px solid rgba(202, 241, 12, 0.28);
+  border: 1px solid rgba(192, 99, 255, 0.28);
   color: var(--paper);
   font-family: var(--font-ui);
   font-size: 0.78rem;
@@ -4835,7 +4835,7 @@ a.contact-list__value:hover {
 
 .contact-map {
   padding: 0;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.25);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.25);
 }
 
 .map-head {
@@ -4872,14 +4872,14 @@ a.contact-list__value:hover {
   margin: 3rem 0 5rem;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(202, 241, 12, 0.4);
-  border-bottom: 1px solid rgba(202, 241, 12, 0.4);
+  border-top: 1px solid rgba(192, 99, 255, 0.4);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.4);
 }
 
 .join-steps-v2 li {
   position: relative;
   padding: 1.5rem 1.5rem 1.8rem;
-  border-right: 1px solid rgba(202, 241, 12, 0.2);
+  border-right: 1px solid rgba(192, 99, 255, 0.2);
 }
 
 .join-steps-v2 li:last-child {
@@ -4913,7 +4913,7 @@ a.contact-list__value:hover {
   top: 1.5rem;
   right: 1.5rem;
   padding: 0.2rem 0.35rem;
-  border: 1px solid rgba(202, 241, 12, 0.4);
+  border: 1px solid rgba(192, 99, 255, 0.4);
   color: var(--acid);
   font-family: var(--font-mono);
   font-size: 0.52rem;
@@ -4930,8 +4930,8 @@ a.contact-list__value:hover {
 
 .join-benefits-v2 article {
   padding: 1.4rem 1.5rem;
-  border: 1px solid rgba(202, 241, 12, 0.28);
-  background: #050600;
+  border: 1px solid rgba(192, 99, 255, 0.28);
+  background: #06040f;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
 }
 
@@ -4978,14 +4978,14 @@ a.contact-list__value:hover {
   margin: 1.5rem 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(202, 241, 12, 0.25);
+  border-top: 1px solid rgba(192, 99, 255, 0.25);
 }
 
 .join-notes li {
   display: flex;
   gap: 0.8rem;
   padding: 0.6rem 0;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.16);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.16);
   color: var(--paper);
   font-size: 0.8rem;
 }
@@ -5012,11 +5012,11 @@ a.contact-list__value:hover {
 }
 
 .join-faq details {
-  border-top: 1px solid rgba(202, 241, 12, 0.3);
+  border-top: 1px solid rgba(192, 99, 255, 0.3);
 }
 
 .join-faq details:last-of-type {
-  border-bottom: 1px solid rgba(202, 241, 12, 0.3);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.3);
 }
 
 .join-faq summary {
@@ -5101,7 +5101,7 @@ a.contact-list__value:hover {
 
   .join-steps-v2 li {
     border-right: 0;
-    border-bottom: 1px solid rgba(202, 241, 12, 0.2);
+    border-bottom: 1px solid rgba(192, 99, 255, 0.2);
   }
 
   .join-steps-v2 li:last-child {
@@ -5149,7 +5149,7 @@ a.contact-list__value:hover {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: rgba(202, 241, 12, 0.14);
+  background: rgba(192, 99, 255, 0.14);
   mix-blend-mode: color;
   pointer-events: none;
 }
@@ -5347,9 +5347,9 @@ a.contact-list__value:hover {
   align-items: center;
   gap: 0.5rem;
   padding: 0.3rem 0.65rem 0.3rem 0.3rem;
-  border: 1px solid rgba(202, 241, 12, 0.35);
+  border: 1px solid rgba(192, 99, 255, 0.35);
   border-radius: 999px;
-  background: rgba(5, 6, 0, 0.72);
+  background: rgba(7, 4, 16, 0.72);
   color: var(--paper);
   font-family: var(--font-main);
   font-size: 0.68rem;
@@ -5380,8 +5380,8 @@ a.contact-list__value:hover {
   z-index: 1200;
   min-width: 220px;
   padding: 0.5rem;
-  border: 1px solid rgba(202, 241, 12, 0.35);
-  background: rgba(5, 6, 0, 0.98);
+  border: 1px solid rgba(192, 99, 255, 0.35);
+  background: rgba(7, 4, 16, 0.98);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
   display: flex;
   flex-direction: column;
@@ -5391,7 +5391,7 @@ a.contact-list__value:hover {
 .nav-user__meta {
   margin-bottom: 0.35rem;
   padding: 0.55rem 0.65rem 0.7rem;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.2);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.2);
 }
 
 .nav-user__meta strong {
@@ -5428,7 +5428,7 @@ a.contact-list__value:hover {
 
 .nav-user__menu a:hover,
 .nav-user__menu button:hover {
-  background: rgba(202, 241, 12, 0.12);
+  background: rgba(192, 99, 255, 0.12);
   color: var(--acid);
 }
 
@@ -5437,8 +5437,8 @@ a.contact-list__value:hover {
   flex-direction: column;
   align-items: stretch;
   padding: 0.8rem 0 1rem;
-  border-top: 1px solid rgba(202, 241, 12, 0.24);
-  border-bottom: 1px solid rgba(202, 241, 12, 0.24);
+  border-top: 1px solid rgba(192, 99, 255, 0.24);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.24);
 }
 
 .mobile-auth__profile {
@@ -5514,9 +5514,9 @@ a.contact-list__value:hover {
   height: 44px;
   flex-shrink: 0;
   overflow: hidden;
-  border: 1px solid rgba(202, 241, 12, 0.55);
+  border: 1px solid rgba(192, 99, 255, 0.55);
   border-radius: 50%;
-  background: #0a0d02;
+  background: #0b0714;
   color: var(--acid);
   font-family: var(--font-display);
   font-size: 0.8rem;
@@ -5619,7 +5619,7 @@ a.contact-list__value:hover {
   justify-content: center;
   gap: 0.4rem;
   padding: 0.7rem 1.1rem;
-  border: 1px solid rgba(202, 241, 12, 0.45);
+  border: 1px solid rgba(192, 99, 255, 0.45);
   background: transparent;
   color: var(--acid);
   font-family: var(--font-main);
@@ -5648,7 +5648,7 @@ a.contact-list__value:hover {
 }
 
 .btn--ghost {
-  border-color: rgba(202, 241, 12, 0.35);
+  border-color: rgba(192, 99, 255, 0.35);
 }
 
 .btn--danger {
@@ -5670,7 +5670,7 @@ a.contact-list__value:hover {
 
 .auth-section {
   padding: 3rem 0 7rem;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.22);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.22);
 }
 
 .auth-wrap {
@@ -5692,7 +5692,7 @@ a.contact-list__value:hover {
 .auth-success a,
 .auth-state a {
   color: var(--acid);
-  border-bottom: 1px solid rgba(202, 241, 12, 0.45);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.45);
 }
 
 .auth-note {
@@ -5712,7 +5712,7 @@ a.contact-list__value:hover {
 
 .form-footer p a {
   color: var(--acid);
-  border-bottom: 1px solid rgba(202, 241, 12, 0.45);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.45);
 }
 
 .auth-success h3 {
@@ -5731,8 +5731,8 @@ a.contact-list__value:hover {
 
 .auth-state {
   padding: 1.25rem 1.35rem;
-  border: 1px solid rgba(202, 241, 12, 0.3);
-  background: rgba(202, 241, 12, 0.04);
+  border: 1px solid rgba(192, 99, 255, 0.3);
+  background: rgba(192, 99, 255, 0.04);
   color: rgba(255, 255, 255, 0.75);
   font-size: 0.86rem;
   line-height: 1.6;
@@ -5755,7 +5755,7 @@ a.contact-list__value:hover {
 
 .account-section {
   padding: 3.5rem 0 7rem;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.22);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.22);
 }
 
 .account-layout {
@@ -5773,8 +5773,8 @@ a.contact-list__value:hover {
 
 .account-card {
   padding: clamp(1.2rem, 2.4vw, 1.8rem);
-  border: 1px solid rgba(202, 241, 12, 0.35);
-  background: #050600;
+  border: 1px solid rgba(192, 99, 255, 0.35);
+  background: #06040f;
 }
 
 .account-card h2 {
@@ -5845,7 +5845,7 @@ a.contact-list__value:hover {
 
 .account-loading {
   padding: 2rem;
-  border: 1px solid rgba(202, 241, 12, 0.25);
+  border: 1px solid rgba(192, 99, 255, 0.25);
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -5861,14 +5861,14 @@ a.contact-list__value:hover {
 
 .admin-section {
   padding: 3rem 0 7rem;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.22);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.22);
 }
 
 .admin-panel {
   margin-bottom: 1.25rem;
   padding: clamp(1rem, 2vw, 1.5rem);
-  border: 1px solid rgba(202, 241, 12, 0.32);
-  background: #050600;
+  border: 1px solid rgba(192, 99, 255, 0.32);
+  background: #06040f;
 }
 
 .admin-panel h2,
@@ -5888,8 +5888,8 @@ a.contact-list__value:hover {
 
 .admin-summary__group {
   padding: 1rem;
-  border: 1px solid rgba(202, 241, 12, 0.25);
-  background: #050600;
+  border: 1px solid rgba(192, 99, 255, 0.25);
+  background: #06040f;
 }
 
 .admin-summary__group h2 {
@@ -5912,7 +5912,7 @@ a.contact-list__value:hover {
   flex-direction: column;
   gap: 0.25rem;
   padding: 0.55rem 0.65rem;
-  border: 1px solid rgba(202, 241, 12, 0.2);
+  border: 1px solid rgba(192, 99, 255, 0.2);
 }
 
 .summary-stat span {
@@ -5994,8 +5994,8 @@ a.contact-list__value:hover {
   flex-direction: column;
   gap: 0.8rem;
   padding: 1.1rem;
-  border: 1px solid rgba(202, 241, 12, 0.28);
-  background: #050600;
+  border: 1px solid rgba(192, 99, 255, 0.28);
+  background: #06040f;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
 }
 
@@ -6036,7 +6036,7 @@ a.contact-list__value:hover {
   display: inline-flex;
   align-items: center;
   padding: 0.22rem 0.45rem;
-  border: 1px solid rgba(202, 241, 12, 0.35);
+  border: 1px solid rgba(192, 99, 255, 0.35);
   color: var(--acid);
   font-family: var(--font-mono);
   font-size: 0.52rem;
@@ -6111,7 +6111,7 @@ a.contact-list__value:hover {
 .chip {
   display: inline-block;
   padding: 0.18rem 0.42rem;
-  border: 1px solid rgba(202, 241, 12, 0.25);
+  border: 1px solid rgba(192, 99, 255, 0.25);
   color: rgba(255, 255, 255, 0.78);
   font-size: 0.6rem;
 }
@@ -6130,7 +6130,7 @@ a.contact-list__value:hover {
   gap: 0.4rem;
   margin-top: auto;
   padding-top: 0.7rem;
-  border-top: 1px solid rgba(202, 241, 12, 0.16);
+  border-top: 1px solid rgba(192, 99, 255, 0.16);
 }
 
 .member-avatar-upload {
@@ -6139,7 +6139,7 @@ a.contact-list__value:hover {
 
 .admin-empty {
   padding: 2rem;
-  border: 1px dashed rgba(202, 241, 12, 0.3);
+  border: 1px dashed rgba(192, 99, 255, 0.3);
   color: var(--muted);
   text-align: center;
 }
@@ -6195,8 +6195,8 @@ a.contact-list__value:hover {
   max-height: calc(100vh - 2.5rem);
   overflow-y: auto;
   padding: clamp(1.2rem, 2.5vw, 2rem);
-  border: 1px solid rgba(202, 241, 12, 0.45);
-  background: #050600;
+  border: 1px solid rgba(192, 99, 255, 0.45);
+  background: #06040f;
 }
 
 .modal-card--small {
@@ -6222,7 +6222,7 @@ a.contact-list__value:hover {
   flex-shrink: 0;
   width: 34px;
   height: 34px;
-  border: 1px solid rgba(202, 241, 12, 0.35);
+  border: 1px solid rgba(192, 99, 255, 0.35);
   background: transparent;
   color: var(--acid);
   font-size: 1rem;
@@ -6301,8 +6301,8 @@ a.contact-list__value:hover {
   align-items: center;
   justify-content: center;
   padding: 0.8rem 1.15rem;
-  border: 1px solid rgba(202, 241, 12, 0.55);
-  background: rgba(202, 241, 12, 0.04);
+  border: 1px solid rgba(192, 99, 255, 0.55);
+  background: rgba(192, 99, 255, 0.04);
   color: var(--paper);
   font-family: var(--font-mono);
   font-size: 0.66rem;
@@ -6331,9 +6331,9 @@ a.contact-list__value:hover {
 .nav-user__trigger {
   gap: 0.55rem;
   padding: 0.3rem 0.8rem 0.3rem 0.3rem;
-  border: 1px solid rgba(202, 241, 12, 0.45);
+  border: 1px solid rgba(192, 99, 255, 0.45);
   border-radius: 0;
-  background: #050600;
+  background: #06040f;
   color: var(--paper);
   font-family: var(--font-mono);
   font-size: 0.64rem;
@@ -6349,7 +6349,7 @@ a.contact-list__value:hover {
 .nav-user__trigger:hover,
 .nav-user__trigger[aria-expanded="true"] {
   border-color: var(--acid);
-  background: rgba(202, 241, 12, 0.08);
+  background: rgba(192, 99, 255, 0.08);
   color: var(--acid);
 }
 
@@ -6369,9 +6369,9 @@ a.contact-list__value:hover {
 .nav-user__menu {
   min-width: 248px;
   padding: 0.5rem;
-  border: 1px solid rgba(202, 241, 12, 0.45);
+  border: 1px solid rgba(192, 99, 255, 0.45);
   border-radius: 0;
-  background: #050600;
+  background: #06040f;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
 }
@@ -6379,7 +6379,7 @@ a.contact-list__value:hover {
 .nav-user__meta {
   margin-bottom: 0.4rem;
   padding: 0.65rem 0.7rem 0.8rem;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.22);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.22);
 }
 
 .nav-user__meta strong {
@@ -6417,7 +6417,7 @@ a.contact-list__value:hover {
 
 .nav-user__menu a em,
 .nav-user__menu button em {
-  color: rgba(202, 241, 12, 0.6);
+  color: rgba(192, 99, 255, 0.6);
   font-size: 0.56rem;
   font-style: normal;
 }
@@ -6442,7 +6442,7 @@ a.contact-list__value:hover {
 
 .nav-user__menu button[data-signout] {
   margin-top: 0.35rem;
-  border-top-color: rgba(202, 241, 12, 0.16);
+  border-top-color: rgba(192, 99, 255, 0.16);
   color: rgba(255, 255, 255, 0.75);
 }
 
@@ -6460,7 +6460,7 @@ a.contact-list__value:hover {
   gap: 0.45rem;
   margin-top: 0.6rem;
   padding: 0.9rem 0 0;
-  border-top: 1px solid rgba(202, 241, 12, 0.24);
+  border-top: 1px solid rgba(192, 99, 255, 0.24);
   border-bottom: 0;
 }
 
@@ -6470,7 +6470,7 @@ a.contact-list__value:hover {
   justify-content: center;
   width: 100%;
   padding: 0.95rem 1.1rem;
-  border: 1px solid rgba(202, 241, 12, 0.55);
+  border: 1px solid rgba(192, 99, 255, 0.55);
   background: transparent;
   color: var(--acid);
   font-family: var(--font-mono);
@@ -6505,8 +6505,8 @@ a.contact-list__value:hover {
   gap: 0.75rem;
   margin-bottom: 0.35rem;
   padding: 0.65rem 0.75rem;
-  border: 1px solid rgba(202, 241, 12, 0.3);
-  background: #050600;
+  border: 1px solid rgba(192, 99, 255, 0.3);
+  background: #06040f;
   color: var(--paper);
   font-family: var(--font-ui);
   font-size: 0.92rem;
@@ -6523,7 +6523,7 @@ a.contact-list__value:hover {
   gap: 0.6rem;
   width: 100%;
   padding: 0.7rem 0.75rem;
-  border: 1px solid rgba(202, 241, 12, 0.2);
+  border: 1px solid rgba(192, 99, 255, 0.2);
   background: transparent;
   color: var(--paper);
   font-family: var(--font-mono);
@@ -6544,7 +6544,7 @@ a.contact-list__value:hover {
 .mobile-auth-item > a:hover,
 .mobile-auth__signout:hover {
   border-color: var(--acid);
-  background: rgba(202, 241, 12, 0.08);
+  background: rgba(192, 99, 255, 0.08);
   color: var(--acid);
 }
 
@@ -6564,7 +6564,7 @@ a.contact-list__value:hover {
 
 .inline-link {
   color: var(--acid);
-  border-bottom: 1px solid rgba(202, 241, 12, 0.5);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.5);
 }
 
 .inline-link:hover {
@@ -6581,7 +6581,7 @@ a.contact-list__value:hover {
 .form-group {
   padding-top: 1.5rem;
   margin-top: 1.5rem;
-  border-top: 1px solid rgba(202, 241, 12, 0.18);
+  border-top: 1px solid rgba(192, 99, 255, 0.18);
 }
 
 .form-group:first-of-type {
@@ -6603,8 +6603,8 @@ a.contact-list__value:hover {
   justify-content: center;
   width: 28px;
   height: 22px;
-  border: 1px solid rgba(202, 241, 12, 0.45);
-  background: rgba(202, 241, 12, 0.1);
+  border: 1px solid rgba(192, 99, 255, 0.45);
+  background: rgba(192, 99, 255, 0.1);
   color: var(--acid);
   font-family: var(--font-mono);
   font-size: 0.56rem;
@@ -6634,7 +6634,7 @@ a.contact-list__value:hover {
   display: inline-block;
   margin-left: 0.4rem;
   padding: 0.12rem 0.35rem;
-  border: 1px solid rgba(202, 241, 12, 0.3);
+  border: 1px solid rgba(192, 99, 255, 0.3);
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.52rem;
@@ -6660,7 +6660,7 @@ a.contact-list__value:hover {
   font-size: 0.58rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.45);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.45);
   white-space: nowrap;
 }
 
@@ -6682,17 +6682,17 @@ a.contact-list__value:hover {
 .acid-form .field input:hover,
 .acid-form .field select:hover,
 .acid-form .field textarea:hover {
-  border-color: rgba(202, 241, 12, 0.7);
+  border-color: rgba(192, 99, 255, 0.7);
 }
 
 .acid-form .field input::placeholder,
 .acid-form .field textarea::placeholder {
-  color: rgba(242, 245, 230, 0.35);
+  color: rgba(244, 239, 255, 0.35);
 }
 
 .acid-form .checkbox {
   padding: 0.68rem 0.75rem;
-  border: 1px solid rgba(202, 241, 12, 0.25);
+  border: 1px solid rgba(192, 99, 255, 0.25);
   background: rgba(0, 0, 0, 0.45);
   color: var(--paper);
   font-size: 0.8rem;
@@ -6701,13 +6701,13 @@ a.contact-list__value:hover {
 }
 
 .acid-form .checkbox:hover {
-  border-color: rgba(202, 241, 12, 0.6);
-  background: rgba(202, 241, 12, 0.05);
+  border-color: rgba(192, 99, 255, 0.6);
+  background: rgba(192, 99, 255, 0.05);
 }
 
 .acid-form .checkbox:has(input:checked) {
   border-color: var(--acid);
-  background: rgba(202, 241, 12, 0.12);
+  background: rgba(192, 99, 255, 0.12);
 }
 
 .acid-form .form-status {
@@ -6718,8 +6718,8 @@ a.contact-list__value:hover {
 
 .acid-form .form-status:not(:empty) {
   padding: 0.6rem 0.75rem;
-  border: 1px solid rgba(202, 241, 12, 0.35);
-  background: rgba(202, 241, 12, 0.06);
+  border: 1px solid rgba(192, 99, 255, 0.35);
+  background: rgba(192, 99, 255, 0.06);
   color: var(--acid);
 }
 
@@ -6781,7 +6781,7 @@ a.btn--submit {
 
 .auth-section {
   padding: clamp(2.6rem, 5vw, 4.5rem) 0 clamp(4rem, 7vw, 6.5rem);
-  border-bottom: 1px solid rgba(202, 241, 12, 0.22);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.22);
 }
 
 .auth-layout {
@@ -6799,10 +6799,10 @@ a.btn--submit {
   flex-direction: column;
   gap: 1.35rem;
   padding: clamp(1.5rem, 2.8vw, 2.5rem);
-  border: 1px solid rgba(202, 241, 12, 0.4);
+  border: 1px solid rgba(192, 99, 255, 0.4);
   background:
-    radial-gradient(circle at 88% 8%, rgba(202, 241, 12, 0.16), transparent 52%),
-    #050600;
+    radial-gradient(circle at 88% 8%, rgba(192, 99, 255, 0.16), transparent 52%),
+    #06040f;
   overflow: hidden;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
 }
@@ -6811,7 +6811,7 @@ a.btn--submit {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: repeating-linear-gradient(135deg, rgba(202, 241, 12, 0.055) 0 1px, transparent 1px 14px);
+  background-image: repeating-linear-gradient(135deg, rgba(192, 99, 255, 0.055) 0 1px, transparent 1px 14px);
   pointer-events: none;
 }
 
@@ -6825,7 +6825,7 @@ a.btn--submit {
   align-items: center;
   gap: 0.8rem;
   padding-bottom: 1.2rem;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.22);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.22);
 }
 
 .auth-side__brand img {
@@ -6869,14 +6869,14 @@ a.btn--submit {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(202, 241, 12, 0.25);
+  border-top: 1px solid rgba(192, 99, 255, 0.25);
 }
 
 .auth-side__list li {
   display: flex;
   gap: 0.8rem;
   padding: 0.72rem 0;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.14);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.14);
   color: var(--paper);
   font-size: 0.82rem;
   line-height: 1.45;
@@ -6894,7 +6894,7 @@ a.btn--submit {
 .auth-side__note {
   margin-top: auto;
   padding: 0.85rem 0.95rem;
-  border: 1px solid rgba(202, 241, 12, 0.25);
+  border: 1px solid rgba(192, 99, 255, 0.25);
   background: rgba(0, 0, 0, 0.55);
   color: var(--muted);
   font-size: 0.74rem;
@@ -6946,7 +6946,7 @@ a.btn--submit {
 .auth-alt {
   margin-top: 1.35rem;
   padding-top: 1.1rem;
-  border-top: 1px solid rgba(202, 241, 12, 0.18);
+  border-top: 1px solid rgba(192, 99, 255, 0.18);
   color: var(--muted);
   font-size: 0.78rem;
   line-height: 1.5;
@@ -6959,7 +6959,7 @@ a.btn--submit {
 .auth-alt a {
   color: var(--acid);
   font-weight: 600;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.5);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.5);
 }
 
 .auth-alt a:hover {
@@ -6973,8 +6973,8 @@ a.btn--submit {
   align-items: flex-start;
   gap: 0.55rem;
   padding: clamp(1.3rem, 2.4vw, 1.8rem);
-  border: 1px solid rgba(202, 241, 12, 0.35);
-  background: #050600;
+  border: 1px solid rgba(192, 99, 255, 0.35);
+  background: #06040f;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
   color: var(--muted);
   font-size: 0.86rem;
@@ -7001,7 +7001,7 @@ a.btn--submit {
 
 .auth-state a:not(.btn--submit) {
   color: var(--acid);
-  border-bottom: 1px solid rgba(202, 241, 12, 0.5);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.5);
 }
 
 .auth-state .btn--submit {
@@ -7023,7 +7023,7 @@ a.btn--submit {
   height: 52px;
   margin-bottom: 0.3rem;
   border: 1px solid var(--acid);
-  background: rgba(202, 241, 12, 0.12);
+  background: rgba(192, 99, 255, 0.12);
   color: var(--acid);
   font-size: 1.4rem;
   line-height: 1;
@@ -7098,10 +7098,10 @@ a.btn--submit {
   display: flex;
   flex-direction: column;
   padding: clamp(1.5rem, 2.6vw, 2.4rem);
-  border: 1px solid rgba(202, 241, 12, 0.4);
+  border: 1px solid rgba(192, 99, 255, 0.4);
   background:
-    radial-gradient(circle at 90% 6%, rgba(202, 241, 12, 0.16), transparent 52%),
-    #050600;
+    radial-gradient(circle at 90% 6%, rgba(192, 99, 255, 0.16), transparent 52%),
+    #06040f;
   overflow: hidden;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
 }
@@ -7110,7 +7110,7 @@ a.btn--submit {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: repeating-linear-gradient(135deg, rgba(202, 241, 12, 0.055) 0 1px, transparent 1px 14px);
+  background-image: repeating-linear-gradient(135deg, rgba(192, 99, 255, 0.055) 0 1px, transparent 1px 14px);
   pointer-events: none;
 }
 
@@ -7144,14 +7144,14 @@ a.btn--submit {
   margin: 1.35rem 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(202, 241, 12, 0.25);
+  border-top: 1px solid rgba(192, 99, 255, 0.25);
 }
 
 .signup-points li {
   display: flex;
   gap: 0.8rem;
   padding: 0.72rem 0;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.14);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.14);
 }
 
 .signup-points li > span {
@@ -7181,7 +7181,7 @@ a.btn--submit {
 .signup-privacy {
   margin-top: 1.25rem;
   padding: 0.85rem 0.95rem;
-  border: 1px solid rgba(202, 241, 12, 0.25);
+  border: 1px solid rgba(192, 99, 255, 0.25);
   background: rgba(0, 0, 0, 0.55);
   color: var(--muted);
   font-size: 0.74rem;
@@ -7238,8 +7238,8 @@ a.btn--submit {
   align-items: center;
   gap: 1rem;
   padding: 0.85rem;
-  border: 1px dashed rgba(202, 241, 12, 0.45);
-  background: rgba(202, 241, 12, 0.03);
+  border: 1px dashed rgba(192, 99, 255, 0.45);
+  background: rgba(192, 99, 255, 0.03);
   cursor: none;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
@@ -7247,7 +7247,7 @@ a.btn--submit {
 .avatar-drop:hover,
 .avatar-drop:focus-within {
   border-color: var(--acid);
-  background: rgba(202, 241, 12, 0.07);
+  background: rgba(192, 99, 255, 0.07);
 }
 
 .avatar-drop__preview {
@@ -7258,9 +7258,9 @@ a.btn--submit {
   height: 62px;
   flex-shrink: 0;
   overflow: hidden;
-  border: 1px solid rgba(202, 241, 12, 0.5);
+  border: 1px solid rgba(192, 99, 255, 0.5);
   border-radius: 50%;
-  background: #0a0d02;
+  background: #0b0714;
   color: var(--acid);
 }
 
@@ -7302,8 +7302,8 @@ a.btn--submit {
 .auth-note {
   margin-top: 0.9rem;
   padding: 0.8rem 0.9rem;
-  border-left: 2px solid rgba(202, 241, 12, 0.55);
-  background: rgba(202, 241, 12, 0.04);
+  border-left: 2px solid rgba(192, 99, 255, 0.55);
+  background: rgba(192, 99, 255, 0.04);
   color: rgba(255, 255, 255, 0.56);
   font-size: 0.7rem;
   line-height: 1.55;
@@ -7316,7 +7316,7 @@ a.btn--submit {
   gap: 1rem;
   margin-top: 1.4rem;
   padding-top: 1.3rem;
-  border-top: 1px solid rgba(202, 241, 12, 0.2);
+  border-top: 1px solid rgba(192, 99, 255, 0.2);
 }
 
 .signup-submit p {
@@ -7379,7 +7379,7 @@ a.btn--submit {
 
 .account-section {
   padding: clamp(2.6rem, 5vw, 4rem) 0 clamp(4rem, 7vw, 6.5rem);
-  border-bottom: 1px solid rgba(202, 241, 12, 0.22);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.22);
 }
 
 .account-loading {
@@ -7387,8 +7387,8 @@ a.btn--submit {
   align-items: center;
   gap: 0.75rem;
   padding: 1.3rem 1.5rem;
-  border: 1px solid rgba(202, 241, 12, 0.28);
-  background: #050600;
+  border: 1px solid rgba(192, 99, 255, 0.28);
+  background: #06040f;
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.66rem;
@@ -7418,10 +7418,10 @@ a.btn--submit {
   align-items: center;
   margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
   padding: clamp(1.25rem, 2.4vw, 2rem);
-  border: 1px solid rgba(202, 241, 12, 0.4);
+  border: 1px solid rgba(192, 99, 255, 0.4);
   background:
-    radial-gradient(circle at 6% 50%, rgba(202, 241, 12, 0.1), transparent 44%),
-    #050600;
+    radial-gradient(circle at 6% 50%, rgba(192, 99, 255, 0.1), transparent 44%),
+    #06040f;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
 }
 
@@ -7532,8 +7532,8 @@ a.btn--submit {
 
 .account-card {
   padding: clamp(1.2rem, 2.2vw, 1.7rem);
-  border: 1px solid rgba(202, 241, 12, 0.35);
-  background: #050600;
+  border: 1px solid rgba(192, 99, 255, 0.35);
+  background: #06040f;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
 }
 
@@ -7578,14 +7578,14 @@ a.btn--submit {
 }
 
 .account-card--info {
-  background: rgba(202, 241, 12, 0.04);
+  background: rgba(192, 99, 255, 0.04);
 }
 
 /* ---------- Admin dashboard ---------- */
 
 .admin-section {
   padding: clamp(2.6rem, 5vw, 4rem) 0 clamp(4rem, 7vw, 6.5rem);
-  border-bottom: 1px solid rgba(202, 241, 12, 0.22);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.22);
 }
 
 .admin-summary {
@@ -7597,8 +7597,8 @@ a.btn--submit {
 
 .admin-summary__group {
   padding: clamp(1.1rem, 2vw, 1.5rem);
-  border: 1px solid rgba(202, 241, 12, 0.32);
-  background: #050600;
+  border: 1px solid rgba(192, 99, 255, 0.32);
+  background: #06040f;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
 }
 
@@ -7637,8 +7637,8 @@ a.btn--submit {
 
 .summary-stat {
   padding: 0.8rem 0.85rem;
-  border: 1px solid rgba(202, 241, 12, 0.22);
-  background: rgba(202, 241, 12, 0.035);
+  border: 1px solid rgba(192, 99, 255, 0.22);
+  background: rgba(192, 99, 255, 0.035);
 }
 
 .summary-stat span {
@@ -7659,8 +7659,8 @@ a.btn--submit {
 .admin-panel {
   margin-bottom: 1.25rem;
   padding: clamp(1.2rem, 2.4vw, 1.8rem);
-  border: 1px solid rgba(202, 241, 12, 0.35);
-  background: #050600;
+  border: 1px solid rgba(192, 99, 255, 0.35);
+  background: #06040f;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
 }
 
@@ -7721,7 +7721,7 @@ a.btn--submit {
   gap: 0.6rem;
   margin-top: 1.1rem;
   padding-top: 1rem;
-  border-top: 1px solid rgba(202, 241, 12, 0.15);
+  border-top: 1px solid rgba(192, 99, 255, 0.15);
 }
 
 .admin-section .form-status {
@@ -7733,8 +7733,8 @@ a.btn--submit {
 .admin-section .form-status:not(:empty) {
   margin-bottom: 1rem;
   padding: 0.65rem 0.8rem;
-  border: 1px solid rgba(202, 241, 12, 0.32);
-  background: rgba(202, 241, 12, 0.05);
+  border: 1px solid rgba(192, 99, 255, 0.32);
+  background: rgba(192, 99, 255, 0.05);
   color: var(--acid);
 }
 
@@ -7752,7 +7752,7 @@ a.btn--submit {
   gap: 0.6rem;
   margin-bottom: 1.1rem;
   padding-bottom: 0.9rem;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.25);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.25);
 }
 
 .admin-roster-head .form-tag {
@@ -7784,16 +7784,16 @@ a.btn--submit {
   flex-direction: column;
   gap: 0.85rem;
   padding: 1.2rem;
-  border: 1px solid rgba(202, 241, 12, 0.28);
+  border: 1px solid rgba(192, 99, 255, 0.28);
   background:
-    linear-gradient(180deg, rgba(202, 241, 12, 0.045), transparent 28%),
-    #050600;
+    linear-gradient(180deg, rgba(192, 99, 255, 0.045), transparent 28%),
+    #06040f;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
   transition: border-color 0.25s ease;
 }
 
 .member-card:hover {
-  border-color: rgba(202, 241, 12, 0.62);
+  border-color: rgba(192, 99, 255, 0.62);
 }
 
 .member-card__head {
@@ -7843,7 +7843,7 @@ a.btn--submit {
 
 .badge {
   padding: 0.26rem 0.5rem;
-  border: 1px solid rgba(202, 241, 12, 0.35);
+  border: 1px solid rgba(192, 99, 255, 0.35);
   font-family: var(--font-mono);
   font-size: 0.54rem;
   letter-spacing: 0.1em;
@@ -7855,7 +7855,7 @@ a.btn--submit {
   gap: 0.65rem 0.75rem;
   margin: 0;
   padding: 0.75rem 0.85rem;
-  border: 1px solid rgba(202, 241, 12, 0.14);
+  border: 1px solid rgba(192, 99, 255, 0.14);
   background: rgba(0, 0, 0, 0.45);
 }
 
@@ -7883,8 +7883,8 @@ a.btn--submit {
 
 .chip {
   padding: 0.22rem 0.45rem;
-  border: 1px solid rgba(202, 241, 12, 0.25);
-  background: rgba(202, 241, 12, 0.04);
+  border: 1px solid rgba(192, 99, 255, 0.25);
+  background: rgba(192, 99, 255, 0.04);
   color: rgba(255, 255, 255, 0.8);
   font-size: 0.62rem;
   line-height: 1.2;
@@ -7904,7 +7904,7 @@ a.btn--submit {
   gap: 0.4rem;
   margin-top: auto;
   padding-top: 0.8rem;
-  border-top: 1px solid rgba(202, 241, 12, 0.16);
+  border-top: 1px solid rgba(192, 99, 255, 0.16);
 }
 
 .member-actions .btn {
@@ -7915,8 +7915,8 @@ a.btn--submit {
 
 .admin-empty {
   padding: 2.5rem 1.5rem;
-  border: 1px dashed rgba(202, 241, 12, 0.35);
-  background: rgba(202, 241, 12, 0.03);
+  border: 1px dashed rgba(192, 99, 255, 0.35);
+  background: rgba(192, 99, 255, 0.03);
   color: var(--muted);
   font-size: 0.84rem;
   text-align: center;
@@ -7934,8 +7934,8 @@ a.btn--submit {
 .modal-card {
   width: min(760px, 100%);
   padding: clamp(1.3rem, 2.6vw, 2.1rem);
-  border: 1px solid rgba(202, 241, 12, 0.5);
-  background: #050600;
+  border: 1px solid rgba(192, 99, 255, 0.5);
+  background: #06040f;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
 }
 
@@ -7947,7 +7947,7 @@ a.btn--submit {
   align-items: center;
   margin-bottom: 1.1rem;
   padding-bottom: 0.9rem;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.2);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.2);
 }
 
 .modal-head h2 {
@@ -7961,7 +7961,7 @@ a.btn--submit {
   place-items: center;
   width: 36px;
   height: 36px;
-  border: 1px solid rgba(202, 241, 12, 0.4);
+  border: 1px solid rgba(192, 99, 255, 0.4);
   color: var(--acid);
   font-size: 0.9rem;
   cursor: none;
@@ -8023,7 +8023,7 @@ a.btn--submit {
   gap: 0.5rem;
   margin: 0;
   padding: 0.6rem 0.65rem;
-  border: 1px solid rgba(202, 241, 12, 0.25);
+  border: 1px solid rgba(192, 99, 255, 0.25);
   background: rgba(0, 0, 0, 0.45);
   color: var(--paper);
   font-size: 0.78rem;
@@ -8067,7 +8067,7 @@ a.btn--submit {
   gap: 0.6rem;
   margin-top: 1.2rem;
   padding-top: 1rem;
-  border-top: 1px solid rgba(202, 241, 12, 0.16);
+  border-top: 1px solid rgba(192, 99, 255, 0.16);
 }
 
 .modal-actions .btn--submit {
@@ -8319,16 +8319,16 @@ html.modal-open body {
 .nav-auth__link {
   padding-left: 1.15rem;
   padding-right: 1.75rem;
-  border: 1px solid rgba(202, 241, 12, 0.55);
+  border: 1px solid rgba(192, 99, 255, 0.55);
   border-right: 0;
-  background: #050600;
+  background: #06040f;
   color: var(--paper);
   clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
 }
 
 .nav-auth__link:hover {
   border-color: var(--acid);
-  background: rgba(202, 241, 12, 0.12);
+  background: rgba(192, 99, 255, 0.12);
   color: var(--acid);
 }
 
@@ -8460,7 +8460,7 @@ html.modal-open body {
 /* Account page: danger zone + delete account modal. */
 .account-card--danger {
   border-color: rgba(255, 138, 138, 0.45);
-  background: linear-gradient(180deg, rgba(255, 107, 107, 0.07), transparent 55%), #050600;
+  background: linear-gradient(180deg, rgba(255, 107, 107, 0.07), transparent 55%), #06040f;
 }
 
 .account-card--danger .form-tag {
@@ -8483,9 +8483,9 @@ html.modal-open body {
   align-items: center;
   gap: 0.4rem 0.55rem;
   padding: 0.55rem 0.85rem 0.55rem 0.9rem;
-  border: 1px solid rgba(202, 241, 12, 0.45);
+  border: 1px solid rgba(192, 99, 255, 0.45);
   border-left: 3px solid var(--acid);
-  background: rgba(202, 241, 12, 0.06);
+  background: rgba(192, 99, 255, 0.06);
   color: var(--paper);
   font-family: var(--font-ui);
   font-size: 0.82rem;
@@ -8507,7 +8507,7 @@ html.modal-open body {
   font-size: 0.98rem;
   font-weight: 700;
   letter-spacing: 0.01em;
-  border-bottom: 1px solid rgba(202, 241, 12, 0.5);
+  border-bottom: 1px solid rgba(192, 99, 255, 0.5);
 }
 
 .footer-credit a:hover {
@@ -8518,8 +8518,8 @@ html.modal-open body {
 .footer-credit .footer-credit__role {
   display: inline-block;
   padding: 0.24rem 0.48rem;
-  border: 1px solid rgba(202, 241, 12, 0.45);
-  background: rgba(202, 241, 12, 0.12);
+  border: 1px solid rgba(192, 99, 255, 0.45);
+  background: rgba(192, 99, 255, 0.12);
   color: var(--acid);
   font-family: var(--font-mono);
   font-size: 0.56rem;
@@ -8535,22 +8535,22 @@ html.modal-open body {
 .footer-credit {
   gap: 0.3rem 0.45rem;
   padding: 0.3rem 0.55rem;
-  border: 1px solid rgba(202, 241, 12, 0.22);
+  border: 1px solid rgba(192, 99, 255, 0.22);
   border-left-width: 1px;
-  background: rgba(202, 241, 12, 0.03);
+  background: rgba(192, 99, 255, 0.03);
   font-size: 0.74rem;
 }
 
 .footer-credit span {
-  color: rgba(242, 245, 230, 0.5);
+  color: rgba(244, 239, 255, 0.5);
   font-size: 0.54rem;
   letter-spacing: 0.12em;
 }
 
 .footer-credit a {
-  color: rgba(202, 241, 12, 0.86);
+  color: rgba(192, 99, 255, 0.86);
   font-size: 0.84rem;
-  border-bottom-color: rgba(202, 241, 12, 0.3);
+  border-bottom-color: rgba(192, 99, 255, 0.3);
 }
 
 .footer-credit a:hover {
@@ -8560,9 +8560,9 @@ html.modal-open body {
 
 .footer-credit .footer-credit__role {
   padding: 0.14rem 0.35rem;
-  border-color: rgba(202, 241, 12, 0.28);
+  border-color: rgba(192, 99, 255, 0.28);
   background: transparent;
-  color: rgba(202, 241, 12, 0.75);
+  color: rgba(192, 99, 255, 0.75);
   font-size: 0.5rem;
   letter-spacing: 0.08em;
 }
@@ -8676,4 +8676,179 @@ html.modal-open body {
 
 .nav-dropdown:focus-within > .nav-dropdown-trigger .dropdown-chevron {
   transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   ACID PURPLE WAVE LAYER
+   OLED black + acid purple, fixed contour-wave field and halftone dot clusters.
+   ========================================================================== */
+
+body {
+  background-color: #040309;
+  background-image:
+    url("/bg-waves.svg"),
+    radial-gradient(ellipse 70% 60% at 0% 55%, rgba(109, 40, 217, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 60% at 100% 70%, rgba(124, 58, 237, 0.12), transparent 70%);
+  background-size: cover, 100% 100%, 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Let the fixed wave field show through the top-level sections. */
+.about-section,
+.explore-section,
+.gallery-preview-section,
+.disciplines-section,
+.footer,
+.manifesto-section,
+.moderator-section,
+.voices-section,
+.join-section,
+.events-section,
+.events-preview,
+.gallery-section,
+.ec-section,
+.exec-cta,
+.contact-section,
+.contact-map,
+.location-section,
+.auth-section,
+.account-section,
+.admin-section,
+.contact-main,
+.join-main,
+.hero.home-hero,
+.hero.subpage-hero {
+  background-color: transparent;
+}
+
+/* Halftone dot grain on the solid purple bands. */
+.is-acid {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.18) 1.2px, transparent 1.6px) !important;
+  background-size: 15px 15px !important;
+}
+
+.cta-band {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.16) 1.2px, transparent 1.6px);
+  background-size: 15px 15px;
+}
+
+/* Primary CTA: black text on solid acid purple, readable on the hero. */
+.btn--primary {
+  background: var(--acid);
+  color: #000;
+  border-color: var(--acid);
+}
+
+.btn--primary:hover {
+  background: #000;
+  color: var(--acid);
+  border-color: var(--acid);
+}
+
+/* ==========================================================================
+   FLAT PURPLE PASS
+   Strip decorative gradient washes, glow shadows, and frosted-glass blur.
+   Keep flat purple, flat black, and the wave/halftone line artwork.
+   ========================================================================== */
+
+body {
+  background-color: #040309;
+  background-image: url("/bg-waves.svg");
+  background-size: 100vw auto;
+  background-size: max(100vw, 1280px) auto;
+  background-position: center top;
+  background-repeat: repeat-y;
+  background-attachment: scroll;
+}
+
+/* Remove ambient gradient blobs and the manifesto glow. */
+.ambient-light,
+.ambient-light--2,
+.manifesto-glow {
+  display: none;
+}
+
+/* Flat nav without frosted glass. */
+.nav,
+.nav.scrolled {
+  background: #040309;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Flat loader, no glow. */
+.loader-emblem {
+  filter: none;
+}
+
+/* Flat decorative line under the hero scroll cue. */
+.hero-scroll span {
+  background: var(--acid);
+}
+
+/* Flat manifesto arch and rings. */
+.manifesto-arch {
+  background: #06040f;
+  box-shadow: none;
+}
+
+.manifesto-arch__ring {
+  box-shadow: none;
+}
+
+.manifesto-visual img,
+.about-mascot img {
+  filter: none;
+}
+
+/* Remove glass blur from overlays and menus. */
+.modal,
+.lightbox,
+.manifesto-badge,
+.nav-dropdown-menu,
+.ec-index {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Flat surfaces where soft gradient washes were used. */
+.hero-stats,
+.auth-side,
+.signup-aside,
+.account-hero-card,
+.member-card,
+.account-card--danger,
+.gallery-tile__skeleton {
+  background: #06040f;
+}
+
+/* Flat loading placeholders. */
+.event-image,
+.ec-image {
+  background: #0c0718;
+  animation: none;
+}
+
+/* Keep the dark scrim on explore mosaics, drop the purple radial glow. */
+.explore-card-gallery::after {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.97) 0%,
+    rgba(0, 0, 0, 0.9) 26%,
+    rgba(0, 0, 0, 0.42) 60%,
+    rgba(0, 0, 0, 0.06) 100%
+  );
+}
+
+/* Flat caption strip on gallery tiles. */
+.gallery-tile__label {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+/* No glow shadows on card hover. */
+.event-card:hover,
+.ec-card:hover {
+  box-shadow: none;
 }

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://iait-homepage.vercel.app/sitemap.xml
+Sitemap: https://iaitorg.info/sitemap.xml

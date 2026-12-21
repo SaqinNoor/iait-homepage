@@ -1,8 +1,8 @@
-# IAIT Homepage
+# IAIT Website (iaitorg.info)
 
 Website for the **Ideal Association of Informatics & Technology (IAIT)**, Ideal School & College, Dhaka.
 
-Static multi-page site built with Vite. Content is archived from the original IAIT site and baked into the pages from JSON data by `scripts/inject-content.mjs`.
+Production site: **https://iaitorg.info**, hosted on **SiteChai cPanel**. Static multi-page site built with Vite. Content is archived from the original IAIT site and baked into the pages from JSON data by `scripts/inject-content.mjs`.
 
 ## Development
 
@@ -14,7 +14,7 @@ npm run build     # production build to dist/
 npm run preview   # preview the build
 ```
 
-Copy `.env.example` to `.env.local` and add the Supabase values to run accounts locally. Copy the same variables into the Vercel project settings (Production and Preview). Never commit real keys, and never put a `service_role` key in frontend code or Vite env vars.
+Copy `.env.example` to `.env.local` and add the Supabase values to run accounts locally. For production, set the same variables in `.env.local` before you run `npm run build`; Vite bakes public `VITE_` values into `dist/`, which you upload to cPanel. Never commit real keys, and never put a `service_role` key in frontend code or Vite env vars.
 
 ## Accounts setup (Supabase)
 
@@ -24,7 +24,7 @@ The accounts system uses Supabase Auth, Postgres (with Row Level Security), and 
 
 1. Create a project at [supabase.com](https://supabase.com).
 2. Open **Project Settings → API** and copy the **Project URL** and the **anon / publishable key**.
-3. Add them to `.env.local` (local) and to the Vercel project env vars (deployed):
+3. Add them to `.env.local`. Use the same file when you build for production (the values are baked into `dist/`):
 
 ```bash
 VITE_SUPABASE_URL=https://<project-ref>.supabase.co
@@ -73,19 +73,18 @@ The guard trigger allows this because SQL editor calls have no `auth.uid()`. Do 
 
 In **Authentication → URL Configuration**:
 
-- **Site URL**: `http://localhost:5173` for local work (later change to the custom domain, e.g. `https://iaitorg.info` or whichever domain is chosen).
+- **Site URL**: `https://iaitorg.info`
 - **Redirect URLs**: add all of these:
+  - `https://iaitorg.info/**`
   - `http://localhost:5173/**`
-  - `https://iait-homepage.vercel.app/**`
-  - Later, when the custom domain is ready: `https://<custom-domain>/**`
 
-The site uses relative links and builds reset/confirmation redirects from the current origin, so moving to the custom domain needs only the Supabase redirect URL and Site URL update.
+The site uses relative links and builds reset/confirmation redirects from the current origin, so `www.iaitorg.info` and HTTP requests redirect to `https://iaitorg.info` and auth links stay on the production domain. Remove any old `*.vercel.app` redirect URLs.
 
 ### 5. Email confirmation and Turnstile
 
 - **Email confirmation** is recommended on at launch. While developing without email delivery, turn it off in **Authentication → Providers → Email → Confirm email**. The signup page handles both cases: with confirmation off it goes straight to `account.html`; with confirmation on it shows a "check your inbox" state.
 - **Password reset emails** need SMTP configured in **Authentication → SMTP Settings** (or Supabase's built-in email service under its rate limits). `forgot-password.html` shows a friendly error if the request fails.
-- **Cloudflare Turnstile** is optional during local development. Leave `VITE_TURNSTILE_SITE_KEY` empty to hide the widget. When set, the widget renders on `join.html`, `login.html`, `forgot-password.html`, and the delete-account confirmation on `account.html`. Its token is sent to Supabase `signUp`, `signInWithPassword` (login and delete confirmation), and `resetPasswordForEmail`. Supabase CAPTCHA protection applies to all of these endpoints, so set the site key in every deployed build before you enable it. Add the matching **Turnstile secret key** in **Authentication → Attack Protection → CAPTCHA** (Supabase Auth settings), and add your localhost and deployed domains in the Turnstile widget settings.
+- **Cloudflare Turnstile** is optional during local development. Leave `VITE_TURNSTILE_SITE_KEY` empty to hide the widget. When set, the widget renders on `join.html`, `login.html`, `forgot-password.html`, and the delete-account confirmation on `account.html`. Its token is sent to Supabase `signUp`, `signInWithPassword` (login and delete confirmation), and `resetPasswordForEmail`. Supabase CAPTCHA protection applies to all of these endpoints, so set the site key in every deployed build before you enable it. Add the matching **Turnstile secret key** in **Authentication → Attack Protection → CAPTCHA** (Supabase Auth settings), and add `localhost` and `iaitorg.info` in the Turnstile widget settings.
 - **Disable public signups?** Keep email signups enabled, because account creation is membership.
 
 ### 6. Verify the access rules
@@ -97,6 +96,43 @@ With two test accounts and the anon key (or the browser console on the deployed 
 - Member A cannot read Member B's avatar object; signed URLs work only for own avatar or admin.
 - Non-admin visiting `admin.html` gets the "No access" state and cannot read the roster.
 - `npm run build` succeeds.
+
+## Deployment (SiteChai cPanel)
+
+The site is static after `npm run build`; cPanel only needs the files in `dist/` inside `public_html`. No Node.js process or database runs on cPanel.
+
+### 1. Prepare the domain on SiteChai
+
+1. Point `iaitorg.info` to SiteChai: either use SiteChai's nameservers at your registrar, or set the A record to the SiteChai server IP from your welcome email.
+2. In cPanel, confirm the document root for `iaitorg.info` is `public_html` (the main domain). Keep cPanel system folders such as `.well-known`, `cgi-bin`, and `mail` if they exist.
+3. In **SSL/TLS Status**, run **AutoSSL** for `iaitorg.info` and `www.iaitorg.info` and wait until both show as active.
+
+### 2. Build locally
+
+1. Put the production values in `.env.local` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, optional `VITE_TURNSTILE_SITE_KEY`).
+2. Run `npm install` and `npm run build`.
+3. The output is in `dist/`. It includes `.htaccess`, `robots.txt`, and `sitemap.xml`, all pointing at `https://iaitorg.info`.
+
+### 3. Upload to cPanel
+
+1. Zip the **contents** of `dist/` (not the `dist` folder itself).
+2. Open cPanel **File Manager** → `public_html` (or upload over SFTP/FTP). Back up or clear the old site files first, but keep `.well-known`.
+3. Upload and extract the zip so `index.html` sits directly in `public_html`. Make sure the hidden `.htaccess` file is uploaded (enable **Settings → Show Hidden Files**).
+4. Delete the zip after extraction.
+
+### 4. Check after upload
+
+- `https://iaitorg.info` loads the site; `http://` and `https://www.iaitorg.info` redirect to `https://iaitorg.info`.
+- `https://iaitorg.info/404.html` and a missing URL show the purple 404 page.
+- `https://iaitorg.info/sitemap.xml` and `https://iaitorg.info/robots.txt` show `https://iaitorg.info`.
+- Signup, login, password reset, account, and admin work on the new domain (Supabase Auth URLs updated in section 4 above).
+- In Google Search Console, add `https://iaitorg.info` as a property and submit `/sitemap.xml`.
+
+The `.htaccess` file sets HTTPS, `www` to bare-domain redirects, the 404 page, compression, MIME types, and cache headers. `vercel.json` is kept only for reference; it is not used by cPanel.
+
+## Backend (Supabase)
+
+The accounts backend is Supabase cloud, not cPanel. Moving the frontend to SiteChai does not move the backend. Keep the existing Supabase project to keep all users, profiles, and avatars; only update the production `.env.local`, Auth Site URL/redirects, and Turnstile domains. To move to a new Supabase project, run `supabase/migrations/0001`–`0003`, copy data, and recreate auth users. See the Accounts setup section above.
 
 ## Structure
 
@@ -116,7 +152,8 @@ With two test accounts and the anon key (or the browser console on the deployed 
 - `scripts/prepare_assets.py`: rebuilds optimized images and data from source assets
 - `scripts/measure_gallery.py`: records gallery photo sizes for stable layout
 - `scripts/make_thumbs.py`: generates thumbnails for the homepage mosaics
-- `public/`: images, fonts, favicons, and generated thumbnails
+- `public/`: images, fonts, favicons, generated thumbnails, `robots.txt`, and `.htaccess` (copied into `dist/`)
+- `vercel.json`: old Vercel config, kept for reference only
 
 ## Notes
 

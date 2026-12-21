@@ -78,7 +78,7 @@ export async function buildMosaic(opts) {
 
   const composites = [];
   const overlay = [];
-  const accent = '#d6ff45';
+  const accent = '#dba6ff';
   const pillFill = statusTone === 'warn' ? '#ffc857' : accent;
 
   // Dark gradient background.
@@ -86,9 +86,9 @@ export async function buildMosaic(opts) {
     `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
       <defs>
         <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#0c110a"/>
-          <stop offset="0.55" stop-color="#11180e"/>
-          <stop offset="1" stop-color="#1a2414"/>
+          <stop offset="0" stop-color="#0b0714"/>
+          <stop offset="0.55" stop-color="#120c20"/>
+          <stop offset="1" stop-color="#1e1233"/>
         </linearGradient>
       </defs>
       <rect width="${W}" height="${H}" fill="url(#bg)"/>
@@ -99,15 +99,15 @@ export async function buildMosaic(opts) {
   // Header.
   overlay.push(
     `<rect x="${side}" y="34" width="7" height="48" rx="3.5" fill="${accent}"/>`,
-    `<text x="${side + 22}" y="60" fill="#f7faef" font-family="${FONT}" font-size="34" font-weight="700" letter-spacing="-0.3">${esc(title)}</text>`,
-    `<text x="${side + 22}" y="88" fill="#b9c5aa" font-family="${FONT}" font-size="15.5">${esc(subtitle)}</text>`
+    `<text x="${side + 22}" y="60" fill="#f4efff" font-family="${FONT}" font-size="34" font-weight="700" letter-spacing="-0.3">${esc(title)}</text>`,
+    `<text x="${side + 22}" y="88" fill="#b6a8cc" font-family="${FONT}" font-size="15.5">${esc(subtitle)}</text>`
   );
 
   const statusW = Math.round(statusText.length * 8.6 + 38);
   const statusX = W - side - statusW;
   overlay.push(
     `<rect x="${statusX}" y="32" width="${statusW}" height="38" rx="19" fill="${pillFill}"/>`,
-    `<text x="${statusX + statusW / 2}" y="56.5" text-anchor="middle" fill="#11150c" font-family="${FONT}" font-size="14" font-weight="700" letter-spacing="0.4">${esc(statusText)}</text>`,
+    `<text x="${statusX + statusW / 2}" y="56.5" text-anchor="middle" fill="#120c20" font-family="${FONT}" font-size="14" font-weight="700" letter-spacing="0.4">${esc(statusText)}</text>`,
     `<line x1="${side}" y1="108" x2="${W - side}" y2="108" stroke="#ffffff" stroke-opacity="0.13" stroke-width="1"/>`
   );
 
@@ -142,13 +142,13 @@ export async function buildMosaic(opts) {
     const maxNameChars = Math.max(8, Math.floor((cardWidth - bw - 10) / 9.2));
     overlay.push(
       `<rect x="${x}" y="${y + 4}" width="${bw}" height="26" rx="13" fill="${accent}"/>`,
-      `<text x="${x + bw / 2}" y="${y + 21.5}" text-anchor="middle" fill="#11150c" font-family="${FONT}" font-size="12.5" font-weight="700" letter-spacing="0.4">${esc(item.badge)}</text>`,
-      `<text x="${x + bw + 10}" y="${y + 23}" fill="#f7faef" font-family="${FONT}" font-size="17" font-weight="700">${esc(truncate(item.name, maxNameChars))}</text>`
+      `<text x="${x + bw / 2}" y="${y + 21.5}" text-anchor="middle" fill="#120c20" font-family="${FONT}" font-size="12.5" font-weight="700" letter-spacing="0.4">${esc(item.badge)}</text>`,
+      `<text x="${x + bw + 10}" y="${y + 23}" fill="#f4efff" font-family="${FONT}" font-size="17" font-weight="700">${esc(truncate(item.name, maxNameChars))}</text>`
     );
     if (item.meta) {
       const maxMetaChars = Math.floor(cardWidth / 6.7);
       overlay.push(
-        `<text x="${x}" y="${y + 47}" fill="#9eab90" font-family="${FONT}" font-size="12.5">${esc(truncate(item.meta, maxMetaChars))}</text>`
+        `<text x="${x}" y="${y + 47}" fill="#9b8fb0" font-family="${FONT}" font-size="12.5">${esc(truncate(item.meta, maxMetaChars))}</text>`
       );
     }
     overlay.push(
@@ -159,7 +159,7 @@ export async function buildMosaic(opts) {
   // Footer.
   overlay.push(
     `<line x1="${side}" y1="${lastCardBottom + 26}" x2="${W - side}" y2="${lastCardBottom + 26}" stroke="#ffffff" stroke-opacity="0.13" stroke-width="1"/>`,
-    `<text x="${side}" y="${lastCardBottom + 50}" fill="#b9c5aa" font-family="${FONT}" font-size="13.5">${esc(footer)}</text>`,
+    `<text x="${side}" y="${lastCardBottom + 50}" fill="#b6a8cc" font-family="${FONT}" font-size="13.5">${esc(footer)}</text>`,
     `<text x="${W - side}" y="${lastCardBottom + 50}" text-anchor="end" fill="#7f8c72" font-family="${FONT}" font-size="13.5">IAIT · 8th Executive Committee</text>`
   );
 
@@ -168,7 +168,7 @@ export async function buildMosaic(opts) {
   );
   composites.push({ input: overlaySvg, left: 0, top: 0 });
 
-  await sharp({ create: { width: W, height: H, channels: 3, background: '#0c110a' } })
+  await sharp({ create: { width: W, height: H, channels: 3, background: '#0b0714' } })
     .composite(composites)
     .jpeg({ quality: 90, mozjpeg: true })
     .toFile(outPath);

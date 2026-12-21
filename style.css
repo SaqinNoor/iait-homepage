@@ -67,11 +67,11 @@
 /* CSS Reset & Variables */
 :root {
   --color-black: #000000;
-  --color-white: #f2f5e6;
-  --color-red: #caf10c;
-  --color-gray: #0d0f06;
-  --acid: #caf10c;
-  --acid-dim: #97b408;
+  --color-white: #f4efff;
+  --color-red: #c063ff;
+  --color-gray: #100b1c;
+  --acid: #c063ff;
+  --acid-dim: #8a3fe0;
   --oled: #000000;
   --font-main: 'Chakra Petch', sans-serif;
   --font-display: 'Orbitron', 'Archivo', 'Arial Black', sans-serif;
@@ -181,7 +181,7 @@ img {
 .cursor-follower.active {
   width: 80px;
   height: 80px;
-  background-color: rgba(202, 241, 12, 0.2);
+  background-color: rgba(192, 99, 255, 0.2);
   border-color: var(--color-red);
 }
 
@@ -192,7 +192,7 @@ img {
   left: -10%;
   width: 50vw;
   height: 50vw;
-  background: radial-gradient(circle, rgba(202, 241, 12, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+  background: radial-gradient(circle, rgba(192, 99, 255, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
   border-radius: 50%;
   pointer-events: none;
   z-index: 1;
@@ -780,9 +780,9 @@ footer {
 @media (hover: hover) {
   .hero-stats:hover {
     transform: scale(1.02);
-    border-color: rgba(202, 241, 12, 0.4);
-    background: rgba(202, 241, 12, 0.05);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(202, 241, 12, 0.2);
+    border-color: rgba(192, 99, 255, 0.4);
+    background: rgba(192, 99, 255, 0.05);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(192, 99, 255, 0.2);
   }
 }
 
@@ -1549,7 +1549,7 @@ footer {
 .event-card:hover {
   transform: translateY(-10px);
   border-color: var(--color-red);
-  box-shadow: 0 10px 30px rgba(202, 241, 12, 0.1);
+  box-shadow: 0 10px 30px rgba(192, 99, 255, 0.1);
 }
 
 /* Mobile Enhancements */
@@ -1695,7 +1695,7 @@ footer {
 }
 
 .event-card:hover .event-year {
-  color: rgba(202, 241, 12, 0.2);
+  color: rgba(192, 99, 255, 0.2);
 }
 
 .event-title {

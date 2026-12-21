@@ -168,7 +168,7 @@ def download_former_cards() -> list[dict]:
         for card in group["members"]:
             if not card.get("img"):
                 continue
-            url = "https://www.iaitorg.info" + card["img"]
+            url = "https://iaitorg.info" + card["img"]
             filename = urllib.parse.unquote(card["img"].rsplit("/", 1)[-1])
             safe = re.sub(r"[^A-Za-z0-9._-]+", "-", filename)
             jobs.append((committee, card, url, TMP / f"{committee}-{safe}"))

@@ -56,15 +56,17 @@
         "index": "06",
         "name": "Maisha Khan",
         "title": "Joint Secretary of Administration",
-        "image": null,
+        "image": "/exec/8th/06-maisha-khan.webp",
         "links": []
       },
       {
         "index": "07",
         "name": "Ishtekar Ahamed Tawhid",
         "title": "Joint Secretary of Administration",
-        "image": null,
-        "links": []
+        "image": "/exec/8th/07-ishtekar-ahamed-tawhid.webp",
+        "links": [
+          "mailto:tawhidahmed7929@gmail.com"
+        ]
       },
       {
         "index": "08",
@@ -181,7 +183,7 @@
         "index": "19",
         "name": "Zarin Anjum",
         "title": "Secretary of Research and Relation",
-        "image": null,
+        "image": "/exec/8th/19-zarin-anjum.webp",
         "links": []
       },
       {
@@ -196,29 +198,38 @@
       },
       {
         "index": "21",
+        "name": "Asbah Mahbub",
+        "title": "Joint Secretary of Research and Relation",
+        "image": "/exec/8th/21-asbah-mahbub.webp",
+        "links": [
+          "mailto:asbahmahbub2010@gmail.com"
+        ]
+      },
+      {
+        "index": "22",
         "name": "Md. Adib Ahsan Digonto",
         "title": "Vice President of Marketing and Organizing",
-        "image": null,
+        "image": "/exec/8th/22-md-adib-ahsan-digonto.webp",
         "links": [
           "https://www.facebook.com/md.adibahsan.digonto",
           "mailto:digontoahsan0@gmail.com"
         ]
       },
       {
-        "index": "22",
+        "index": "23",
         "name": "Tahsin Sharif",
         "title": "Vice President of Marketing and Organizing",
-        "image": null,
+        "image": "/exec/8th/23-tahsin-sharif.webp",
         "links": [
           "https://www.facebook.com/share/1KBUNc5Vgb/",
-          "mailto:tahsinsharif@gmail.com"
+          "mailto:tahsinsharif003@gmail.com"
         ]
       },
       {
-        "index": "23",
+        "index": "24",
         "name": "Masud Hasan",
         "title": "Joint Secretary of Marketing and Organizing",
-        "image": "/exec/8th/23-masud-hasan-mahmud.webp",
+        "image": "/exec/8th/24-masud-hasan-mahmud.webp",
         "links": [
           "https://www.facebook.com/md.masudhasan.456028",
           "mailto:marufurrohoman2010@gmail.com"

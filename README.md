@@ -121,6 +121,6 @@ With two test accounts and the anon key (or the browser console on the deployed 
 ## Notes
 
 - Gallery has 202 photos across 8 albums.
-- Executives data covers all 8 IAIT committees: the current 8th EC (23 members, 18 photos plus silhouette placeholders) and the seven former committees in the archive (198 members, 1st through 7th).
+- Executives data covers all 8 IAIT committees: the current 8th EC (24 members, all with photos) and the seven former committees in the archive (198 members, 1st through 7th).
 - Profile and avatar data are private: there is no public member directory. Avatars are 512×512 WebP (under 100 KB) uploaded to the private `avatars` bucket and displayed through short-lived signed URLs, with initials as fallback.
 - Branches are exactly `Motijheel`, `Banasree`, and `Mugda`. Class levels are `3` to `10`. Interests use the 8 discipline titles from `data/disciplines.json`.

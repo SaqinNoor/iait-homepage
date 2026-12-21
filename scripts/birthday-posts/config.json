@@ -4,18 +4,5 @@
     "Isteaker Ahmed Tawhid": "07",
     "Zakaria Rouf Alvi": "02"
   },
-  "members": {
-    "Asbah Mahbub": {
-      "note": "Not listed in data/executives.json and no photo in public/exec/8th; no photo found in Google Drive."
-    },
-    "Ishtekar Ahamed Tawhid": {
-      "note": "No photo in public/exec/8th (executives.json image is null)."
-    },
-    "Md. Adib Ahsan Digonto": {
-      "note": "No photo in public/exec/8th (executives.json image is null); the Excel Drive link is a blank screenshot."
-    },
-    "Tahsin Sharif": {
-      "note": "No photo in public/exec/8th (executives.json image is null); the Excel Drive link is a blank screenshot."
-    }
-  }
+  "members": {}
 }

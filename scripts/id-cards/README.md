@@ -1,8 +1,8 @@
 # IAIT EC ID card generator
 
 Generates print-ready ID cards for the current (**8th**) executive committee from
-`8th EC ID v2.psd`, `data/executives.json`, the photos in `public/exec/8th/`, the
-Excel responses file and `scripts/id-cards/member-overrides.json`.
+`8th EC ID v2.psd`, `data/executives.json`, the photos in `public/exec/8th/`, a
+response workbook and `scripts/id-cards/member-overrides.json`.
 
 Each generated member gets the same two files as the existing Saqin export:
 
@@ -31,10 +31,11 @@ Requirements:
 - Windows with Adobe Photoshop installed (Photoshop 2026 was used; COM automation
   via `Photoshop.Application`).
 - Node 18+ (built/tested with Node 26).
-- Dependencies are already installed in `scripts/id-cards/node_modules`. To
-  reinstall: `npm install --prefix scripts/id-cards`.
+- Install dependencies once after cloning/pulling:
+  `npm install --prefix scripts/id-cards` (or run `npm install` inside this
+  folder). `node_modules` is ignored by git.
 
-The run takes roughly 5–7 minutes because Photoshop exports 18 full-resolution
+The run takes roughly 6–8 minutes because Photoshop exports 24 full-resolution
 PNG files. Photoshop can be open or closed beforehand. A throw-away copy of the
 PSD is opened and edited; the original PSD is never saved or modified.
 
@@ -42,7 +43,7 @@ PSD is opened and edited; the original PSD is never saved or modified.
 
 ```text
 --psd <path>       PSD template
---xlsx <path>      Excel responses
+--xlsx <path>      Excel/CSV responses (default: bundled Batch-27 workbook)
 --json <path>      executives.json
 --out <dir>        output folder
 --overrides <path> member overrides (default: member-overrides.json in this folder)
@@ -55,11 +56,27 @@ Defaults are defined at the top of `generate-id-cards.mjs`:
 | Input | Default |
 | --- | --- |
 | PSD | `D:/Desktop/DMG Assets/8th EC ID/8th EC ID v2.psd` |
-| Excel | `D:/Downloads/8th EC Information (Responses).xlsx` |
+| Excel | `<this folder>/data/IAIT Panel Handover II Batch-27 (Responses).xlsx` |
 | JSON | `<repo>/data/executives.json` |
 | Photos | `<repo>/public/exec/8th` (resolved from each member's `image` path) |
 | Overrides | `<this folder>/member-overrides.json` |
 | Output | `D:/Desktop/DMG Assets/Exports/8th EC ID Cards` |
+
+Two response workbooks are bundled in `scripts/id-cards/data/` so the script runs
+without downloading anything:
+
+- `IAIT Panel Handover II Batch-27 (Responses).xlsx` (default) — newer sheet with
+  headers `Name`, `Your Mobile`, `E-Mail`; normalised to the standard fields.
+  It has no Facebook column, so Facebook details come from
+  `member-overrides.json`.
+- `8th EC Information.csv` — older responses sheet with `Full Name`,
+  `Your Phone Number?`, `E-Mail` and `Facebook ID link`. Pass it explicitly with
+  `--xlsx "scripts/id-cards/data/8th EC Information.csv"` to use it instead.
+
+Both workbooks leave 06 Maisha Khan and 19 Zarin Anjum without contact rows, so
+their `member-overrides.json` entries fill phone/email with `N/A`. The generator
+does not require a matching Excel row when a member's `phone` and `email` are
+supplied in `member-overrides.json`.
 
 ## What gets put on the card
 
@@ -69,7 +86,7 @@ Defaults are defined at the top of `generate-id-cards.mjs`:
 | Department (`PROGRAMMING & ROBOTICS`, …) | Part after `of` in the JSON `title`; `and` is rendered as `&` |
 | Department line for President / General Secretary | Hidden — these titles have no department |
 | Large name | JSON `name`, with any parenthetical nickname removed, uppercased |
-| Phone | Excel `Your Phone Number?`, normalised to `+880 1XXX-XXXXXX` |
+| Phone | Excel `Your Phone Number?` / `Your Mobile`, normalised to `+880 1XXX-XXXXXX`, unless overridden in `member-overrides.json` |
 | Facebook row | Facebook profile name recorded in `member-overrides.json` (resolved from the Excel/JSON Facebook link, parenthetical nicknames removed), uppercased; `N/A` if no Facebook link exists |
 | Email | Excel `E-Mail`, lowercased, unless overridden in `member-overrides.json` |
 | Photo | JSON `image` → `public/exec/8th/<file>`, cropped to the octagon window |
@@ -87,15 +104,26 @@ The card template has no date-of-birth field, so DOB from the sheet is not print
   on their profile, with any `(NICKNAME)` part omitted) and resolved profile URL.
   The names were resolved from each Excel `Facebook ID link` (share links were
   opened in a logged-in browser); Md. Mikdad Jawad uses the link supplied by the
-  user. All 20 members with a Facebook link, including 21 and 22, are recorded.
-- `email` - card email override. Rokibul Mahin (05) uses
-  `rokibul.mahin979@gmail.com` instead of the older Excel address.
+  user. All 20 members with a Facebook link, including 22 and 23, are recorded.
+- `phone` / `email` - card contact overrides. Rokibul Mahin (05) uses
+  `rokibul.mahin979@gmail.com` instead of the older Excel address. The Batch-27
+  handover responses supply 07 Ishtekar (`01973233398`,
+  `tawhidahmed7929@gmail.com`), 22 Digonto (`01540116133`), 23 Tahsin
+  (`01829920785`, updated to `tahsinsharif003@gmail.com`) and new member 21
+  Asbah Mahbub (`01710594031`, `asbahmahbub2010@gmail.com`). They are stored as
+  overrides so cards still generate if the older responses workbook is used.
+  Maisha Khan (06) and Zarin Anjum (19) have no response row in either workbook,
+  so their overrides set phone and email to `N/A` for their cards.
 - `excelName` - only needed when the canonical JSON name differs from the name in
-  the Excel response. Zunaid (08) is `Zunaid Hoque` in JSON but `Zunaid` in Excel.
+  the Excel response. Zunaid (08) is `Zunaid Hoque` in JSON but `Zunaid` in the
+  older sheet; the Batch-27 sheet spells 14 as `Md. Jawad Bin Kamal` and 24 as
+  `Md Masud Hasan`, so those aliases are recorded too.
 
-`data/executives.json` already reflects the name fixes (`Zunaid Hoque`, `Masud
-Hasan`), Rokibul's new email and Mikdad's Facebook link. The generator still
-strips any parenthetical nickname from names as a safety net.
+`data/executives.json` reflects the resolved names, sequential numbering and
+photos for the current committee, including added member 21 Asbah Mahbub
+(`Joint Secretary of Research and Relation`) and the replacement portrait for
+08 Zunaid. The generator still strips any parenthetical nickname from names as a
+safety net.
 
 ## Output layout
 
@@ -111,27 +139,19 @@ Exports/8th EC ID Cards/
   README.md          short note listing members still missing and why
 ```
 
-## Skipped members (current 8th data)
+## Complete card set (current 8th data)
 
-The generator only creates a card when a member has **both** an Excel response
-and a local photo in `public/exec/8th/`, because it will not invent missing data
-or use a placeholder portrait.
+The generator creates a card when a member has a local photo and contact details
+(from a response workbook or `member-overrides.json`); it never invents missing
+data or uses a placeholder portrait.
 
-Currently **18 of 23** members are generated. Five are skipped:
-
-| # | Name | Missing |
-| --- | --- | --- |
-| 06 | Maisha Khan | no Excel row, no photo in `executives.json` (a photo exists in the Drive `Formal Photo (File responses)` folder) |
-| 07 | Ishtekar Ahamed Tawhid | no Excel row, no photo |
-| 19 | Zarin Anjum | no Excel row, no photo in `executives.json` (a photo exists in the Drive `Formal Photo (File responses)` folder) |
-| 21 | Md. Adib Ahsan Digonto | Excel row exists, `image` is `null` / no local photo. The Excel Drive link points to a trashed blank 2 KB screenshot |
-| 22 | Tahsin Sharif | Excel row exists, `image` is `null` / no local photo. The Excel Drive link points to a blank 2 KB screenshot |
-
-To generate them later: save the real photo(s) under `public/exec/8th/`, point the
-member's `image` in `data/executives.json` at the file(s), make sure they have an
-Excel row (matched by name, ignoring case/punctuation/parenthetical nicknames),
-then rerun the command. Photos must stay in `public/exec/8th/` only; never copy
-phone/email data into `public/`.
+All **24 of 24** members are generated. Maisha Khan (06) and Zarin Anjum (19)
+have photos but no response row in either the 8th EC responses sheet or the
+Batch-27 handover sheet, so their cards print `N/A` for phone and email (their
+Facebook row is also `N/A`). If real contact details turn up later, replace the
+`N/A` entries for 06 and 19 in `member-overrides.json` and rerun the command.
+Photos must stay in `public/exec/8th/` only; never copy phone/email data into
+`public/`.
 
 ## Photo framing
 

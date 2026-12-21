@@ -58,20 +58,23 @@ for Excel spelling differences:
 - `Isteaker Ahmed Tawhid` → 07 `Ishtekar Ahamed Tawhid`
 - `Zakaria Rouf Alvi` → 02 `Zakariar Rouf Alvi`
 
-`config.json` also holds notes for members whose post cannot be generated yet.
+`config.json` also holds optional notes for members whose post cannot be
+generated. All four previous notes were removed once the photos and Asbah's
+`executives.json` entry were added.
 
 ## Current state
 
-**18 of 22** Excel rows are generated. Four rows are skipped:
+**22 of 22** Excel rows are generated. Every row now has a matching member in
+`data/executives.json` and a local photo in `public/exec/8th/`:
 
-| Date | Name | Missing |
-| --- | --- | --- |
-| 23 February | Asbah Mahbub | Not in `executives.json` and no photo in `public/exec/8th` or Drive |
-| 7 April | Ishtekar Ahamed Tawhid | `image` is `null` in `executives.json` (no photo) |
-| 22 September | Md. Adib Ahsan Digonto | `image` is `null` in `executives.json` (the Excel Drive link is a blank screenshot) |
-| 21 October | Tahsin Sharif | `image` is `null` in `executives.json` (the Excel Drive link is a blank screenshot) |
+- Asbah Mahbub was added as member 21 (`Joint Secretary of Research and
+  Relation`) with photo `21-asbah-mahbub.webp`.
+- Ishtekar Ahamed Tawhid (07), Md. Adib Ahsan Digonto (22) and Tahsin Sharif (23)
+  now have real photos (`07-ishtekar-ahamed-tawhid.webp`,
+  `22-md-adib-ahsan-digonto.webp`, `23-tahsin-sharif.webp`).
+- Zunaid Hoque (08) uses the refreshed portrait `08-zunaid.webp` and its updated
+  crop in `../id-cards/crops.mjs`.
 
-To generate a missing post later: save the real photo under `public/exec/8th/`,
-set the member's `image` in `data/executives.json` (or add the member if absent),
-then rerun the generator. The `README.md` inside the exports folder is rewritten
-automatically from the manifest and `config.json` notes.
+No rows are skipped. If a new row is added later without a member or photo,
+add the member under `data/executives.json` (or a note in `config.json`) and
+rerun the generator.

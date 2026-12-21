@@ -4,21 +4,24 @@
  *
  * Data sources
  *   - data/executives.json                names, canonical titles, photo paths
- *   - 8th EC Information (Responses).xlsx phone, email, Facebook link
+ *   - scripts/id-cards/data/*.xlsx|csv     phone, email, Facebook link
+ *     (bundled Batch-27 handover workbook by default; the older responses CSV
+ *     and any other workbook with compatible headers can be passed via --xlsx)
  *   - public/exec/8th/*.webp              member photos
  *   - 8th EC ID v2.psd                    front/back template (edited via Photoshop)
- *   - member-overrides.json               Facebook profile names, email/name fixes
+ *   - member-overrides.json               Facebook profile names, phone/email/name fixes
  *
- * For every member that has BOTH an Excel response and a local photo, this
- * writes <out>/<index-slug>/Front.png and Back.png (3713 x 5333 px, 300 dpi),
- * plus a _preview.jpg contact sheet and _manifest.json in <out>.
+ * For every member with a local photo and contact details (from the Excel
+ * responses or member-overrides.json), this writes <out>/<index-slug>/Front.png
+ * and Back.png (3713 x 5333 px, 300 dpi), plus a _preview.jpg contact sheet and
+ * _manifest.json in <out>.
  *
  * Run:
  *   node scripts/id-cards/generate-id-cards.mjs
  *
  * Options:
  *   --psd <path>       PSD template   (default: D:/Desktop/DMG Assets/8th EC ID/8th EC ID v2.psd)
- *   --xlsx <path>      Excel responses (default: D:/Downloads/8th EC Information (Responses).xlsx)
+ *   --xlsx <path>      Excel/CSV responses (default: bundled Batch-27 workbook)
  *   --json <path>      executives.json (default: <site>/data/executives.json)
  *   --out <dir>        output folder  (default: D:/Desktop/DMG Assets/Exports/8th EC ID Cards)
  *   --overrides <path> member overrides (default: <this folder>/member-overrides.json)
@@ -43,7 +46,7 @@ const PS_SCRIPT = path.join(__dirname, 'photoshop-process.jsx');
 
 const DEFAULTS = {
   psd: 'D:/Desktop/DMG Assets/8th EC ID/8th EC ID v2.psd',
-  xlsx: 'D:/Downloads/8th EC Information (Responses).xlsx',
+  xlsx: path.join(__dirname, 'data', 'IAIT Panel Handover II Batch-27 (Responses).xlsx'),
   json: path.join(SITE_ROOT, 'data', 'executives.json'),
   out: 'D:/Desktop/DMG Assets/Exports/8th EC ID Cards',
   overrides: path.join(__dirname, 'member-overrides.json'),
@@ -115,6 +118,13 @@ function xmlEscape(s) {
     .replace(/"/g, '&quot;');
 }
 
+const RESPONSE_COLUMNS = {
+  'Full Name': ['Full Name', 'Name'],
+  'E-Mail': ['E-Mail', 'Email'],
+  'Your Phone Number?': ['Your Phone Number?', 'Your Mobile', 'Mobile Number', 'Phone Number'],
+  'Facebook ID link': ['Facebook ID link', 'Facebook Link'],
+};
+
 function loadExcelResponses(xlsxPath) {
   const wb = XLSX.readFile(xlsxPath);
   const sheet = wb.Sheets[wb.SheetNames[0]];
@@ -123,10 +133,32 @@ function loadExcelResponses(xlsxPath) {
   const rows = rawRows.map((r) => {
     const cleaned = {};
     for (const [k, v] of Object.entries(r)) cleaned[String(k).trim()] = typeof v === 'string' ? v.trim() : v;
-    return cleaned;
+    // Accept both the original 8th EC responses sheet ("Full Name", "Your Phone
+    // Number?") and the Batch-27 handover sheet ("Name", "Your Mobile").
+    const normalized = { ...cleaned };
+    for (const [canonical, aliases] of Object.entries(RESPONSE_COLUMNS)) {
+      let value;
+      for (const key of aliases) {
+        if (cleaned[key] !== undefined && cleaned[key] !== '') {
+          value = cleaned[key];
+          break;
+        }
+      }
+      if (value === undefined) {
+        for (const key of aliases) {
+          if (key in cleaned) {
+            value = cleaned[key];
+            break;
+          }
+        }
+      }
+      if (value !== undefined) normalized[canonical] = typeof value === 'string' ? value.trim() : value;
+    }
+    if (normalized['Facebook ID link'] === undefined) normalized['Facebook ID link'] = '';
+    return normalized;
   });
   const first = rows[0] ?? {};
-  for (const col of ['Full Name', 'E-Mail', 'Facebook ID link', 'Your Phone Number?']) {
+  for (const col of ['Full Name', 'E-Mail', 'Your Phone Number?']) {
     if (!(col in first)) throw new Error(`Excel sheet is missing the expected column "${col}".`);
   }
   return rows;
@@ -255,10 +287,13 @@ async function main() {
     const override = memberOverrides[index] ?? {};
     const displayName = stripParenthetical(m.name);
     const lookupNames = [m.name, displayName, override.excelName].filter(Boolean);
-    const row = lookupNames.map((n) => rowByName.get(normName(n))).find(Boolean);
+    const row = lookupNames.map((n) => rowByName.get(normName(n))).find(Boolean) ?? null;
     const imagePath = m.image ? path.join(PUBLIC_ROOT, m.image.replace(/^\/+/, '')) : null;
+    const phoneRaw = override.phone ?? row?.['Your Phone Number?'] ?? '';
+    const emailRaw = override.email ?? row?.['E-Mail'] ?? '';
     const reasons = [];
-    if (!row) reasons.push('no matching row in Excel responses');
+    if (!String(phoneRaw).trim()) reasons.push('no phone number (Excel responses row or member-overrides.json)');
+    if (!String(emailRaw).trim()) reasons.push('no email (Excel responses row or member-overrides.json)');
     if (!imagePath) reasons.push('no photo listed in executives.json');
     else if (!fs.existsSync(imagePath)) reasons.push(`photo file missing (${imagePath})`);
     if (reasons.length) {
@@ -278,7 +313,7 @@ async function main() {
     // member-overrides.json, resolved from the Excel/JSON Facebook link),
     // without any parenthetical nickname. Fall back to the card name only if
     // a link exists but no Facebook name has been recorded yet.
-    const fbCell = String(row['Facebook ID link'] ?? '').trim();
+    const fbCell = String(row?.['Facebook ID link'] ?? '').trim();
     const jsonFb = Array.isArray(m.links)
       ? m.links.find((l) => /facebook\.com/i.test(String(l)))
       : null;
@@ -289,10 +324,9 @@ async function main() {
     const fbNameSource = fbName ? 'member-overrides.json' : fbUrl ? 'fallback:member-name' : null;
 
     const dir = path.join(paths.out, slug);
-    const phone = formatPhone(row['Your Phone Number?']);
-    const email = String(override.email ?? row['E-Mail'] ?? '')
-      .trim()
-      .toLowerCase();
+    const phone = formatPhone(phoneRaw);
+    const rawEmail = String(emailRaw).trim();
+    const email = /^n\/a$/i.test(rawEmail) ? 'N/A' : rawEmail.toLowerCase();
     const job = {
       id: `${index} ${displayName}`,
       dir: toPosix(dir),
@@ -324,7 +358,7 @@ async function main() {
   }
 
   if (!jobs.length) {
-    console.log('No members have both an Excel response and a local photo. Nothing to generate.');
+    console.log('No members have both a local photo and contact details. Nothing to generate.');
     for (const s of skipped) console.log(`  skip ${s.index} ${s.name}: ${s.reasons.join('; ')}`);
     return;
   }
@@ -422,7 +456,7 @@ async function main() {
     }
     readmeLines.push(
       '',
-      'To finish them: save the real photos under `public/exec/8th/`, set each member\'s `image` in `data/executives.json`, add any missing Excel response rows, then rerun `node scripts/id-cards/generate-id-cards.mjs`.'
+      'To finish them: save the real photos under `public/exec/8th/`, set each member\'s `image` in `data/executives.json`, add their phone/email to the Excel responses or `member-overrides.json`, then rerun `node scripts/id-cards/generate-id-cards.mjs`.'
     );
   }
   fs.writeFileSync(path.join(paths.out, 'README.md'), readmeLines.join('\n') + '\n');

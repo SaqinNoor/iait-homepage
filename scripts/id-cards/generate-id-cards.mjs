@@ -26,6 +26,8 @@
  *   --out <dir>        output folder  (default: D:/Desktop/DMG Assets/Exports/8th EC ID Cards)
  *   --overrides <path> member overrides (default: <this folder>/member-overrides.json)
  *   --dry-run          resolve inputs and print the card fields without running Photoshop
+ *   --only <indices>   regenerate only these card indices, e.g. --only 17,21,23
+ *   --preview-only     rebuild _preview.jpg from existing Front.png files (no Photoshop)
  *   --keep-work        keep the temporary Photoshop working folder for debugging
  *
  * Requirements: Windows, Adobe Photoshop (COM automation), Node 18+.
@@ -38,6 +40,7 @@ import { spawnSync } from 'node:child_process';
 import XLSX from 'xlsx';
 import sharp from 'sharp';
 import { CROPS, PHOTO_WINDOW, cropBox } from './crops.mjs';
+import { buildMosaic } from '../lib/preview-mosaic.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_ROOT = path.resolve(__dirname, '..', '..');
@@ -61,7 +64,7 @@ function parseArgs(argv) {
     const a = argv[i];
     if (!a.startsWith('--')) continue;
     const key = a.slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-    if (key === 'help' || key === 'keepWork' || key === 'dryRun') {
+    if (key === 'help' || key === 'keepWork' || key === 'dryRun' || key === 'previewOnly') {
       out[key] = true;
     } else {
       const next = argv[i + 1];
@@ -177,34 +180,32 @@ async function preparePhoto(src, dest, cfg) {
   return box;
 }
 
-async function buildPreviewSheet(jobs, previewPath) {
+async function buildPreviewSheet(jobs, previewPath, meta = {}) {
   if (!jobs.length) return;
-  const cols = 6;
-  const tw = 300;
-  const th = Math.round((tw * FRONT_SIZE.height) / FRONT_SIZE.width);
-  const gap = 14;
-  const header = 28;
-  const rows = Math.ceil(jobs.length / cols);
-  const W = gap + cols * (tw + gap);
-  const H = header + rows * (th + gap);
-  const composites = [];
-  const labels = [];
-  for (let i = 0; i < jobs.length; i++) {
-    const x = gap + (i % cols) * (tw + gap);
-    const y = header + Math.floor(i / cols) * (th + gap);
-    const img = await sharp(jobs[i].frontOut).resize(tw, th).png().toBuffer();
-    composites.push({ input: img, left: x, top: y });
-    labels.push(
-      `<text x="${x + 2}" y="${y - 8}" fill="#ffffff" font-size="15" font-family="Arial, sans-serif">${xmlEscape(
-        jobs[i].meta.folder
-      )}</text>`
-    );
-  }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${labels.join('')}</svg>`;
-  await sharp({ create: { width: W, height: H, channels: 3, background: '#181818' } })
-    .composite([...composites, { input: Buffer.from(svg), left: 0, top: 0 }])
-    .jpeg({ quality: 88, mozjpeg: true })
-    .toFile(previewPath);
+  const items = jobs.map((j) => ({
+    badge: j.meta.index,
+    name: j.meta.name,
+    meta: j.meta.title,
+    imagePath: j.frontOut,
+  }));
+  const total = meta.totalMembers ?? jobs.length;
+  const skipped = meta.skipped ?? 0;
+  const statusText = skipped ? `${jobs.length} / ${total} · ${skipped} SKIPPED` : `${jobs.length} / ${total} READY`;
+  return buildMosaic({
+    outPath: previewPath,
+    title: `${meta.committee ?? '8th'} EC ID Cards`,
+    subtitle: `${jobs.length} of ${total} members · front-side preview · 3713 × 5333 PNG @ 300 dpi`,
+    statusText,
+    statusTone: skipped ? 'warn' : 'ok',
+    footer: `Source: 8th EC ID v2.psd · generated ${new Date().toISOString().slice(0, 10)}`,
+    columns: 6,
+    cardWidth: 300,
+    cardHeight: Math.round((300 * FRONT_SIZE.height) / FRONT_SIZE.width),
+    gap: 20,
+    labelHeight: 62,
+    radius: 14,
+    items,
+  });
 }
 
 function runPhotoshop(runJsxPath, logPath) {
@@ -375,6 +376,41 @@ async function main() {
     return;
   }
 
+  if (args.previewOnly) {
+    const previewPath = path.join(paths.out, '_preview.jpg');
+    for (const j of jobs) {
+      const st = fs.statSync(j.frontOut, { throwIfNoEntry: false });
+      if (!st || st.size < 1000) throw new Error(`Front.png missing or empty for ${j.id}: ${j.frontOut}`);
+    }
+    await buildPreviewSheet(jobs, previewPath, {
+      committee: execData?.current?.committee ?? '8th',
+      totalMembers: members.length,
+      skipped: skipped.length,
+    });
+    console.log(`Preview rebuilt: ${previewPath} (${jobs.length} card(s))`);
+    if (!args.keepWork) fs.rmSync(workDir, { recursive: true, force: true });
+    return;
+  }
+
+  // --only <indices>: re-export just the selected cards (manifest/preview still
+  // cover every resolved member).
+  let runJobs = jobs;
+  if (args.only) {
+    const wanted = new Set(
+      String(args.only)
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .map((s) => s.padStart(2, '0'))
+    );
+    for (const idx of wanted) {
+      if (!jobs.some((j) => j.meta.index === idx)) {
+        throw new Error(`--only ${idx} does not match a resolved card.`);
+      }
+    }
+    runJobs = jobs.filter((j) => wanted.has(j.meta.index));
+  }
+
   // Work on a copy of the PSD so the original template can never be overwritten.
   const templateCopy = path.join(workDir, 'template.psd');
   fs.copyFileSync(paths.psd, templateCopy);
@@ -383,7 +419,7 @@ async function main() {
   const logPath = path.join(workDir, 'photoshop.log');
   fs.writeFileSync(
     manifestPath,
-    JSON.stringify({ templatePsd: toPosix(templateCopy), backOut: toPosix(backOut), jobs }, null, 2)
+    JSON.stringify({ templatePsd: toPosix(templateCopy), backOut: toPosix(backOut), jobs: runJobs }, null, 2)
   );
   const runJsxPath = path.join(workDir, 'run.jsx');
   fs.writeFileSync(
@@ -397,12 +433,12 @@ async function main() {
     ].join('\n')
   );
 
-  console.log(`Generating ${jobs.length} ID card set(s) with Photoshop...`);
+  console.log(`Generating ${runJobs.length} ID card set(s) with Photoshop...`);
   const started = Date.now();
   runPhotoshop(runJsxPath, logPath);
 
   // Verify all front exports arrived, then place the same static Back.png beside each.
-  for (const job of jobs) {
+  for (const job of runJobs) {
     if (!fs.existsSync(job.dir)) throw new Error(`Photoshop did not create ${job.dir}`);
     const st = fs.statSync(job.frontOut, { throwIfNoEntry: false });
     if (!st || st.size < 1000) throw new Error(`Front.png missing or empty for ${job.id}: ${job.frontOut}`);
@@ -410,13 +446,17 @@ async function main() {
   }
 
   // Confirm dimensions of the first output (all photos go through the same export path).
-  const firstMeta = await sharp(jobs[0].frontOut).metadata();
+  const firstMeta = await sharp(runJobs[0].frontOut).metadata();
   if (firstMeta.width !== FRONT_SIZE.width || firstMeta.height !== FRONT_SIZE.height) {
     throw new Error(`Unexpected export size ${firstMeta.width}x${firstMeta.height}; expected 3713x5333.`);
   }
 
   const previewPath = path.join(paths.out, '_preview.jpg');
-  await buildPreviewSheet(jobs, previewPath);
+  await buildPreviewSheet(jobs, previewPath, {
+    committee: execData?.current?.committee ?? '8th',
+    totalMembers: members.length,
+    skipped: skipped.length,
+  });
 
   const manifestOut = {
     generatedAt: new Date().toISOString(),

@@ -48,6 +48,7 @@ PSD is opened and edited; the original PSD is never saved or modified.
 --out <dir>        output folder
 --overrides <path> member overrides (default: member-overrides.json in this folder)
 --dry-run          resolve inputs and print card fields without running Photoshop
+--preview-only     rebuild _preview.jpg from existing Front.png files (no Photoshop)
 --keep-work        keep the temporary working folder (manifest, crops, Photoshop log)
 ```
 
@@ -134,7 +135,7 @@ Exports/8th EC ID Cards/
     Back.png
   02-zakariar-rouf-alvi/
     ...
-  _preview.jpg       contact sheet of all generated fronts
+  _preview.jpg       shareable dark mosaic preview of all generated fronts
   _manifest.json     generated/skipped members, roles, crop boxes, reasons
   README.md          short note listing members still missing and why
 ```

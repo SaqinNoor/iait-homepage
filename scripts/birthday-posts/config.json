@@ -4,5 +4,15 @@
     "Isteaker Ahmed Tawhid": "07",
     "Zakaria Rouf Alvi": "02"
   },
+  "extras": [
+    {
+      "index": "06",
+      "note": "No birth date in the birthday sheet; post generated without a date."
+    },
+    {
+      "index": "19",
+      "note": "No birth date in the birthday sheet; post generated without a date."
+    }
+  ],
   "members": {}
 }

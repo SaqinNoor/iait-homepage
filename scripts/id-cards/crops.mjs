@@ -26,13 +26,13 @@ export const CROPS = {
   '14-jawad-bin-kamal.webp': { focus: [0.53, 0.55], zoom: 1.45 },
   '15-sadman-ahsan.webp': { focus: [0.5, 0.5], zoom: 1.0 },
   '16-alif-khan.webp': { focus: [0.5, 0.47], zoom: 1.04 },
-  '17-md-sahariar-sahadath.webp': { focus: [0.5, 0.5], zoom: 1.0 },
+  '17-md-sahariar-sahadath.webp': { focus: [0.62, 0.41], zoom: 2.2 },
   '18-ainoon-jaria.webp': { focus: [0.3, 0.48], zoom: 1.25 },
   '19-zarin-anjum.webp': { focus: [0.5, 0.35], zoom: 1.25 },
   '20-tahib-sakhawat.webp': { focus: [0.58, 0.48], zoom: 1.15 },
-  '21-asbah-mahbub.webp': { focus: [0.5, 0.42], zoom: 1.08 },
+  '21-asbah-mahbub.webp': { focus: [0.3, 0.4], zoom: 1.0 },
   '22-md-adib-ahsan-digonto.webp': { focus: [0.5, 0.35], zoom: 1.75 },
-  '23-tahsin-sharif.webp': { focus: [0.44, 0.31], zoom: 2.5 },
+  '23-tahsin-sharif.webp': { focus: [0.53, 0.4], zoom: 2.3 },
   '24-masud-hasan-mahmud.webp': { focus: [0.5, 0.46], zoom: 1.2 },
 };
 

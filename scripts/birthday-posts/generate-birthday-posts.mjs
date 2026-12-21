@@ -35,7 +35,8 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import XLSX from 'xlsx';
 import sharp from 'sharp';
-import { CROPS } from '../id-cards/crops.mjs';
+import { BIRTHDAY_CROPS, BIRTHDAY_PHOTO, birthdayCropBox } from './crops.mjs';
+import { buildMosaic } from '../lib/preview-mosaic.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_ROOT = path.resolve(__dirname, '..', '..');
@@ -52,7 +53,7 @@ const DEFAULTS = {
 
 const POST_SIZE = { width: 1000, height: 1000 };
 // The photo window in the PSD is 420 x 446 px. Prepare at 2x for crisp edges.
-const PHOTO_TARGET = { width: 840, height: 892 };
+const PHOTO_TARGET = BIRTHDAY_PHOTO;
 
 const MONTH_NAMES = [
   'January',
@@ -110,6 +111,18 @@ const normName = (s) =>
     .trim();
 
 const slugify = (s) => normName(s).replace(/\s+/g, '-');
+
+/** Split "Joint Secretary of Administration" into role + department. */
+function splitTitle(title) {
+  const m = String(title ?? '').trim().match(/^(.*?)\s+of\s+(.*)$/i);
+  const role = (m ? m[1] : title).trim().toUpperCase();
+  const dept = (m ? m[2] : '')
+    .replace(/\band\b/gi, '&')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toUpperCase();
+  return { role, dept };
+}
 
 function xmlEscape(s) {
   return String(s)
@@ -194,75 +207,56 @@ function loadBirthdayRows(xlsxPath) {
   return rows;
 }
 
-/** Work out the source-pixel crop rectangle for the birthday photo window. */
-function cropBox(meta, cfg = {}) {
-  const { width: W, height: H } = meta;
-  if (!W || !H) throw new Error('Could not read source image dimensions.');
-  const TW = PHOTO_TARGET.width;
-  const TH = PHOTO_TARGET.height;
-  const base = Math.max(TW / W, TH / H);
-  const scale = base * (cfg.zoom ?? 1);
-  const cw = Math.min(W, TW / scale);
-  const ch = Math.min(H, TH / scale);
-  const fx = cfg.focus?.[0] ?? 0.5;
-  const fy = cfg.focus?.[1] ?? 0.5;
-  const left = Math.min(Math.max(0, fx * W - cw / 2), W - cw);
-  const top = Math.min(Math.max(0, fy * H - ch / 2), H - ch);
-  let width = Math.min(W, Math.round(cw));
-  let height = Math.min(H, Math.round(ch));
-  if (Math.abs(width / height - TW / TH) > 0.004) {
-    height = Math.min(H, Math.round(width * (TH / TW)));
-    width = Math.min(W, Math.round(height * (TW / TH)));
-  }
-  const l = Math.round(Math.min(Math.max(0, left), W - width));
-  const t = Math.round(Math.min(Math.max(0, top), H - height));
-  if (width < 1 || height < 1 || l + width > W || t + height > H) {
-    throw new Error(`Invalid crop ${l},${t} ${width}x${height} for ${W}x${H} image.`);
-  }
-  return { left: l, top: t, width, height };
-}
-
 async function preparePhoto(src, dest, cfg) {
   const meta = await sharp(src).metadata();
-  const box = cropBox(meta, cfg);
+  const box = birthdayCropBox(meta, cfg);
   await sharp(src)
     .rotate()
     .extract(box)
-    .resize(PHOTO_TARGET.width, PHOTO_TARGET.height, { fit: 'fill', kernel: 'lanczos3' })
+    // Square source crop -> window size; the 6% vertical difference between
+    // 1:1 and 420x446 is negligible and avoids trimming anyone at the edges.
+    .resize(PHOTO_TARGET.width, PHOTO_TARGET.height, {
+      fit: 'fill',
+      kernel: 'lanczos3',
+    })
     .sharpen({ sigma: 0.6 })
     .png({ compressionLevel: 6 })
     .toFile(dest);
   return box;
 }
 
-async function buildPreviewSheet(posts, previewPath) {
+async function buildPreviewSheet(posts, previewPath, meta) {
   if (!posts.length) return;
-  const cols = 6;
-  const tw = 300;
-  const th = 300;
-  const gap = 14;
-  const header = 28;
-  const rows = Math.ceil(posts.length / cols);
-  const W = gap + cols * (tw + gap);
-  const H = header + rows * (th + gap);
-  const composites = [];
-  const labels = [];
-  for (let i = 0; i < posts.length; i++) {
-    const x = gap + (i % cols) * (tw + gap);
-    const y = header + Math.floor(i / cols) * (th + gap);
-    const img = await sharp(posts[i].out).resize(tw, th).png().toBuffer();
-    composites.push({ input: img, left: x, top: y });
-    labels.push(
-      `<text x="${x + 2}" y="${y - 8}" fill="#ffffff" font-size="14" font-family="Arial, sans-serif">${xmlEscape(
-        `${posts[i].date} - ${posts[i].name}`
-      )}</text>`
-    );
-  }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${labels.join('')}</svg>`;
-  await sharp({ create: { width: W, height: H, channels: 3, background: '#181818' } })
-    .composite([...composites, { input: Buffer.from(svg), left: 0, top: 0 }])
-    .jpeg({ quality: 88, mozjpeg: true })
-    .toFile(previewPath);
+  const items = posts.map((p) => ({
+    badge: p.undated
+      ? 'NO DATE'
+      : `${p.day} ${p.monthName.slice(0, 3).toUpperCase()}`,
+    name: p.nameUpper,
+    meta: p.role + (p.department ? ` · ${p.department}` : ''),
+    imagePath: p.out,
+  }));
+  const undated = posts.filter((p) => p.undated).length;
+  const notes = [];
+  if (meta.skipped) notes.push(`${meta.skipped} skipped`);
+  if (undated) notes.push(`${undated} without a date`);
+  const statusText = notes.length
+    ? `${posts.length} POSTS · ${notes.join(' · ').toUpperCase()}`
+    : `${posts.length} / ${meta.totalMembers} READY`;
+  return buildMosaic({
+    outPath: previewPath,
+    title: `${meta.committee} EC Birthday Posts`,
+    subtitle: `${posts.length} of ${meta.totalMembers} EC members · 1000 × 1000 PNG · role, department & photo preview`,
+    statusText,
+    statusTone: notes.length ? 'warn' : 'ok',
+    footer: `Source: 8th EC Birthday Template.psd · generated ${new Date().toISOString().slice(0, 10)}`,
+    columns: 6,
+    cardWidth: 300,
+    cardHeight: 300,
+    gap: 20,
+    labelHeight: 62,
+    radius: 14,
+    items,
+  });
 }
 
 function runPhotoshop(runJsxPath, logPath) {
@@ -413,7 +407,7 @@ async function main() {
     const filename = `${datePrefix}-${slug}-birthday.png`;
     const outPath = path.join(paths.out, filename);
     const preparedPhoto = path.join(workPhotos, `${slug}.png`);
-    const cfg = CROPS[path.basename(imagePath)] ?? { focus: [0.5, 0.5], zoom: 1.0 };
+    const cfg = BIRTHDAY_CROPS[path.basename(imagePath)] ?? { focus: [0.5, 0.5], zoom: 1.0 };
     const box = await preparePhoto(imagePath, preparedPhoto, cfg);
 
     posts.push({
@@ -430,6 +424,8 @@ async function main() {
       date: row.birth.label,
       month: row.birth.month,
       day: row.birth.day,
+      monthName: row.birth.monthName,
+      undated: false,
       filename,
       out: toPosix(outPath),
       dir: toPosix(paths.out),
@@ -440,13 +436,91 @@ async function main() {
     });
   }
 
+  // Extra members without a row in the birthday sheet. Their role/department
+  // come from data/executives.json, and the post is exported without a date.
+  for (const rawExtra of config?.extras ?? []) {
+    const extra = typeof rawExtra === 'string' ? { index: rawExtra } : rawExtra ?? {};
+    const index = String(extra.index ?? '').padStart(2, '0');
+    const member = members.find((m) => String(m.index).padStart(2, '0') === index);
+    if (!member) throw new Error(`config.json extras entry ${index} is not in data/executives.json.`);
+    const name = stripParenthetical(member.name);
+    const { role, dept } = splitTitle(member.title);
+    const hideDepartment = role === 'PRESIDENT' || role === 'GENERAL SECRETARY';
+    const department = hideDepartment ? '' : dept;
+    const reasons = [];
+    let imagePath = null;
+    if (!member.image) {
+      reasons.push('no photo listed in executives.json');
+    } else {
+      imagePath = path.join(PUBLIC_ROOT, member.image.replace(/^\/+/, ''));
+      if (!fs.existsSync(imagePath)) {
+        reasons.push(`photo file missing (${imagePath})`);
+        imagePath = null;
+      }
+    }
+    const note = extra.note ?? 'No birth date in the birthday sheet; post generated without a date.';
+    if (reasons.length) {
+      skipped.push({
+        excelRow: null,
+        date: 'No date',
+        month: null,
+        day: null,
+        excelName: null,
+        name,
+        role,
+        department,
+        excelDepartment: department,
+        reasons,
+        note,
+      });
+      continue;
+    }
+    const slug = slugify(name);
+    const filename = `${slug}-birthday.png`;
+    const outPath = path.join(paths.out, filename);
+    const preparedPhoto = path.join(workPhotos, `${slug}.png`);
+    const cfg = BIRTHDAY_CROPS[path.basename(imagePath)] ?? { focus: [0.5, 0.5], zoom: 1.0 };
+    const box = await preparePhoto(imagePath, preparedPhoto, cfg);
+    posts.push({
+      id: `No date - ${name}`,
+      excelRow: null,
+      excelName: null,
+      memberIndex: member.index ?? index,
+      matchedBy: 'extra',
+      name,
+      nameUpper: name.toUpperCase(),
+      role,
+      department,
+      excelDepartment: department,
+      date: 'No date',
+      month: null,
+      day: null,
+      monthName: '',
+      undated: true,
+      filename,
+      out: toPosix(outPath),
+      dir: toPosix(paths.out),
+      photo: toPosix(preparedPhoto),
+      image: member.image,
+      sourcePhoto: path.basename(imagePath),
+      cropBox: box,
+      note,
+    });
+  }
+
   posts.sort(
     (a, b) =>
-      a.month - b.month || a.day - b.day || a.name.localeCompare(b.name) || a.excelRow - b.excelRow
+      (a.month ?? 99) - (b.month ?? 99) ||
+      (a.day ?? 99) - (b.day ?? 99) ||
+      a.name.localeCompare(b.name) ||
+      (a.excelRow ?? 999) - (b.excelRow ?? 999)
   );
   skipped.sort(
     (a, b) =>
-      a.month - b.month || a.day - b.day || a.name.localeCompare(b.name) || a.excelRow - b.excelRow
+      (a.month ?? 99) - (b.month ?? 99) ||
+      (a.day ?? 99) - (b.day ?? 99) ||
+      a.name.localeCompare(b.name) ||
+      (a.excelRow ?? 999) - (b.excelRow ?? 999)
   );
 
   if (!posts.length) {
@@ -522,7 +596,11 @@ async function main() {
   }
 
   const previewPath = path.join(paths.out, '_preview.jpg');
-  await buildPreviewSheet(posts, previewPath);
+  await buildPreviewSheet(posts, previewPath, {
+    committee: execData?.current?.committee ?? '8th',
+    totalMembers: members.length,
+    skipped: skipped.length,
+  });
 
   const manifestOut = {
     generatedAt: new Date().toISOString(),
@@ -538,11 +616,19 @@ async function main() {
       size: `${POST_SIZE.width}x${POST_SIZE.height} PNG`,
       photoWindow: '420x446 px at (97,267) on the 1000x1000 canvas',
     },
-    counts: { excelRows: rows.length, generated: posts.length, skipped: skipped.length },
+    counts: {
+      totalMembers: members.length,
+      excelRows: rows.length,
+      extras: (config?.extras ?? []).length,
+      generated: posts.length,
+      undated: posts.filter((p) => p.undated).length,
+      skipped: skipped.length,
+    },
     posts: posts.map((p) => ({
       date: p.date,
       month: p.month,
       day: p.day,
+      undated: p.undated,
       name: p.name,
       role: p.role,
       department: p.department,
@@ -560,18 +646,27 @@ async function main() {
   fs.writeFileSync(path.join(paths.out, '_manifest.json'), JSON.stringify(manifestOut, null, 2));
 
   // Human-readable schedule + missing list beside the exports.
+  const undatedCount = posts.filter((p) => p.undated).length;
+  const extraCount = posts.filter((p) => p.matchedBy === 'extra').length;
   const readme = [
     `# ${manifestOut.committee} EC Birthday Posts`,
     '',
-    `Generated: ${posts.length} of ${rows.length} rows from \`${path.basename(paths.xlsx)}\`.`,
+    `Generated: ${posts.length} of ${members.length} EC members (${rows.length} birthday-sheet rows + ${extraCount} extra without a date).`,
     '',
     '| Date | Name | Post | Department | File |',
     '| --- | --- | --- | --- | --- |',
     ...posts.map(
-      (p) => `| ${p.date} | ${p.name} | ${p.role} | ${p.department || '—'} | \`${p.filename}\` |`
+      (p) =>
+        `| ${p.undated ? '—' : p.date} | ${p.name} | ${p.role} | ${p.department || '-'} | \`${p.filename}\` |`
     ),
     '',
   ];
+  if (undatedCount) {
+    readme.push(
+      `> ${undatedCount} member(s) have no birth date in the sheet; their posts were generated without a date and named \`<name>-birthday.png\`.`,
+      ''
+    );
+  }
   if (skipped.length) {
     readme.push(
       `## Missing (${skipped.length})`,
@@ -586,7 +681,7 @@ async function main() {
       'To finish them: save the real photos under `public/exec/8th/`, set each member\'s `image` in `data/executives.json` (or add the missing member), then rerun `node scripts/birthday-posts/generate-birthday-posts.mjs`.'
     );
   } else {
-    readme.push('All rows have birthday posts.');
+    readme.push(`All ${members.length} EC members have birthday posts.`);
   }
   fs.writeFileSync(path.join(paths.out, 'README.md'), readme.join('\n') + '\n');
 

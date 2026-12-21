@@ -46,8 +46,8 @@ README.md                          birthday schedule + missing members
 | Role (`VICE PRESIDENT`, …) | Excel `Post`, uppercased |
 | Department (`HUMAN RESOURCE`, …) | Excel `Department`, uppercased; `and` becomes `&`; omitted for President / General Secretary (the design shows only their role) |
 | Name on the white strip | Canonical `executives.json` name when matched, otherwise the Excel name; parenthetical nicknames removed; uppercased |
-| Photo | `executives.json` `image` → `public/exec/8th/<file>`, cropped with the same focus/zoom settings as the ID cards (`../id-cards/crops.mjs`) |
-| Birthday / filename | Excel `Birth Date`, e.g. `18july` → 18 July → `07-18-...-birthday.png` |
+| Photo | `executives.json` `image` → `public/exec/8th/<file>`, cropped as a 1:1 square centred on the face with `scripts/birthday-posts/crops.mjs` (separate from the ID card crops) |
+| Birthday / filename | Excel `Birth Date`, e.g. `18july` → 18 July → `07-18-...-birthday.png`; members listed under `config.json` `extras` (no date) get `<name>-birthday.png` |
 | Overlong role/department or name | Automatically shrunk to fit the template's safe widths |
 
 Excel names are matched to `executives.json` by normalised name (ignoring case,
@@ -58,23 +58,16 @@ for Excel spelling differences:
 - `Isteaker Ahmed Tawhid` → 07 `Ishtekar Ahamed Tawhid`
 - `Zakaria Rouf Alvi` → 02 `Zakariar Rouf Alvi`
 
-`config.json` also holds optional notes for members whose post cannot be
-generated. All four previous notes were removed once the photos and Asbah's
-`executives.json` entry were added.
+`config.json` also holds `extras`: members without a row in the birthday sheet
+whose role/department come from `data/executives.json` and whose post is
+generated without a date. Currently 06 Maisha Khan and 19 Zarin Anjum are
+listed there.
 
 ## Current state
 
-**22 of 22** Excel rows are generated. Every row now has a matching member in
-`data/executives.json` and a local photo in `public/exec/8th/`:
+**24 of 24** EC members are generated: the 22 birthday-sheet rows plus the 2
+undated extras. The `_preview.jpg` is a shareable dark mosaic with each
+member's date badge, name, role and photo.
 
-- Asbah Mahbub was added as member 21 (`Joint Secretary of Research and
-  Relation`) with photo `21-asbah-mahbub.webp`.
-- Ishtekar Ahamed Tawhid (07), Md. Adib Ahsan Digonto (22) and Tahsin Sharif (23)
-  now have real photos (`07-ishtekar-ahamed-tawhid.webp`,
-  `22-md-adib-ahsan-digonto.webp`, `23-tahsin-sharif.webp`).
-- Zunaid Hoque (08) uses the refreshed portrait `08-zunaid.webp` and its updated
-  crop in `../id-cards/crops.mjs`.
-
-No rows are skipped. If a new row is added later without a member or photo,
-add the member under `data/executives.json` (or a note in `config.json`) and
-rerun the generator.
+If a new row is added later without a member or photo, add the member under
+`data/executives.json` (or a note in `config.json`) and rerun the generator.

@@ -24,6 +24,7 @@
  *   --out <dir>      output folder (default: D:/Desktop/DMG Assets/Exports/8th EC Birthday Posts)
  *   --config <path>  aliases/notes config (default: <this folder>/config.json)
  *   --dry-run        resolve inputs and print fields without running Photoshop
+ *   --only <indices> regenerate only these members, e.g. --only 11,12
  *   --keep-work      keep the temporary Photoshop working folder for debugging
  *
  * Requirements: Windows, Adobe Photoshop (COM automation), Node 18+.
@@ -544,6 +545,25 @@ async function main() {
     return;
   }
 
+  // --only <indices>: re-export just the selected members (manifest/preview
+  // still cover every resolved post).
+  let runPosts = posts;
+  if (args.only) {
+    const wanted = new Set(
+      String(args.only)
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .map((s) => s.padStart(2, '0'))
+    );
+    for (const idx of wanted) {
+      if (!posts.some((p) => String(p.memberIndex).padStart(2, '0') === idx)) {
+        throw new Error(`--only ${idx} does not match a resolved birthday post.`);
+      }
+    }
+    runPosts = posts.filter((p) => wanted.has(String(p.memberIndex).padStart(2, '0')));
+  }
+
   // Work on a copy of the PSD so the original template can never be overwritten.
   const templateCopy = path.join(workDir, 'template.psd');
   fs.copyFileSync(paths.psd, templateCopy);
@@ -554,7 +574,7 @@ async function main() {
     JSON.stringify(
       {
         templatePsd: toPosix(templateCopy),
-        jobs: posts.map((p) => ({
+        jobs: runPosts.map((p) => ({
           id: p.id,
           out: p.out,
           dir: p.dir,
@@ -580,15 +600,15 @@ async function main() {
     ].join('\n')
   );
 
-  console.log(`Generating ${posts.length} birthday post(s) with Photoshop...`);
+  console.log(`Generating ${runPosts.length} birthday post(s) with Photoshop...`);
   const started = Date.now();
   runPhotoshop(runJsxPath, logPath);
 
-  for (const p of posts) {
+  for (const p of runPosts) {
     const st = fs.statSync(p.out, { throwIfNoEntry: false });
     if (!st || st.size < 1000) throw new Error(`Output missing or empty for ${p.id}: ${p.out}`);
   }
-  const firstMeta = await sharp(posts[0].out).metadata();
+  const firstMeta = await sharp(runPosts[0].out).metadata();
   if (firstMeta.width !== POST_SIZE.width || firstMeta.height !== POST_SIZE.height) {
     throw new Error(
       `Unexpected export size ${firstMeta.width}x${firstMeta.height}; expected ${POST_SIZE.width}x${POST_SIZE.height}.`

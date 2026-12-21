@@ -22,6 +22,7 @@ Options:
 --out <dir>      output folder (default: D:/Desktop/DMG Assets/Exports/8th EC Birthday Posts)
 --config <path>  aliases/notes config (default: config.json in this folder)
 --dry-run        resolve inputs and print fields without running Photoshop
+--only <indices> regenerate only these members, e.g. --only 11,12
 --keep-work      keep the temporary Photoshop working folder for debugging
 ```
 

@@ -57,7 +57,9 @@
         "name": "Maisha Khan",
         "title": "Joint Secretary of Administration",
         "image": "/exec/8th/06-maisha-khan.webp",
-        "links": []
+        "links": [
+          "mailto:maishakhanhere@gmail.com"
+        ]
       },
       {
         "index": "07",
@@ -182,9 +184,12 @@
       {
         "index": "19",
         "name": "Zarin Anjum",
-        "title": "Secretary of Research and Relation",
+        "title": "Joint Secretary of Research and Relation",
         "image": "/exec/8th/19-zarin-anjum.webp",
-        "links": []
+        "links": [
+          "https://www.facebook.com/share/1GTY9F3H7c/",
+          "mailto:zarin7918@gmail.com"
+        ]
       },
       {
         "index": "20",

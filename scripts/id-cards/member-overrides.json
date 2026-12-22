@@ -1,5 +1,5 @@
 {
-  "_note": "Per-member overrides for the ID card generator, keyed by executives.json index. facebookName is the profile name shown on Facebook (resolved from the member's Excel Facebook link, or the link supplied by the user); parenthetical nicknames are stripped by the generator. excelName is only needed when the canonical name in executives.json differs from the name in the Excel response (aliases for both the 8th EC responses and the Batch-27 handover sheet are recorded). phone/email fill contact details from the Batch-27 handover sheet when the older responses sheet has no row for the member, or when the handover sheet has an updated value. Members 06 and 19 have no response row in either workbook, so their cards use N/A for phone; their emails were supplied directly by the user.",
+  "_note": "Per-member overrides for the ID card generator, keyed by executives.json index. facebookName is the profile name shown on Facebook (resolved from the member's Excel Facebook link, or the link supplied by the user); parenthetical nicknames are stripped by the generator. excelName is only needed when the canonical name in executives.json differs from the name in the Excel response (aliases for both the 8th EC responses and the Batch-27 handover sheet are recorded). phone/email fill contact details from the Batch-27 handover sheet when the older responses sheet has no row for the member, or when the handover sheet has an updated value. Members 06 and 19 have no response row in either workbook, so their phone, email and Facebook details were supplied directly by the user.",
   "members": {
     "01": {
       "facebookName": "Borno Saha",
@@ -23,7 +23,7 @@
       "facebookUrl": "https://www.facebook.com/rokibul.hasan.mahin.2025"
     },
     "06": {
-      "phone": "N/A",
+      "phone": "01991287269",
       "email": "maishakhanhere@gmail.com"
     },
     "07": {
@@ -77,8 +77,10 @@
       "facebookUrl": "https://www.facebook.com/omar.faruk.5621149"
     },
     "19": {
-      "phone": "N/A",
-      "email": "zarin7918@gmail.com"
+      "phone": "01818764197",
+      "email": "zarin7918@gmail.com",
+      "facebookName": "Zarin Anjum",
+      "facebookUrl": "https://www.facebook.com/share/1GTY9F3H7c/"
     },
     "20": {
       "facebookName": "Tahib Sakhawat",

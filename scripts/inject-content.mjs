@@ -248,7 +248,6 @@ const execCard = (member, { compact = false } = {}) => {
   const links = (member.links || []).map((link) => socialLink(link, `${member.name} profile`)).join('');
   return `            <article class="ec-card${compact ? ' ec-card--compact' : ''} magnetic">
               <div class="ec-image">
-                <span class="ec-index">${esc(member.index)}</span>
                 ${image}
               </div>
               <div class="ec-content">

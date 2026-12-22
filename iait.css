@@ -1350,20 +1350,6 @@
   aspect-ratio: 3/4;
 }
 
-.ec-index {
-  position: absolute;
-  top: 0.8rem;
-  left: 0.8rem;
-  z-index: 2;
-  padding: 0.28rem 0.5rem;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.5);
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  backdrop-filter: blur(8px);
-}
-
 .ec-content {
   padding: 1.25rem 1.3rem 1.4rem;
 }
@@ -3633,14 +3619,6 @@ img.ec-image,
 
 .ec-card:hover {
   border-color: var(--acid);
-}
-
-.ec-index {
-  border-radius: 0;
-  border: 1px solid var(--acid);
-  background: #000;
-  color: var(--acid);
-  font-family: var(--font-mono);
 }
 
 .ec-position {
@@ -8834,8 +8812,7 @@ body {
 .modal,
 .lightbox,
 .manifesto-badge,
-.nav-dropdown-menu,
-.ec-index {
+.nav-dropdown-menu {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }

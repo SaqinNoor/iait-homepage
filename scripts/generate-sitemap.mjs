@@ -14,7 +14,7 @@ const pages = [
     images: [
       '/iait-logo.png',
       '/events/3rd-national-it-festival-2026.webp',
-      '/voices/fida-hossain.webp',
+      '/voices/mohammad-goljer-hossain.webp',
       '/gallery/2nd-inif/fest-1.webp',
     ],
   },

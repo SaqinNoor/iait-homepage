@@ -131,7 +131,7 @@ def prepare_static() -> None:
     voices = {
         "principal": ("principal-BNDYGAvd.jpg", "dr-shahan-ara-begum"),
         "head-teacher": ("hmaster-CwIF-dJd.jpg", "md-a-salam-khan"),
-        "moderator": ("moderator-D0AR9OUu.jpg", "fida-hossain"),
+        "moderator": ("goljer-sir.jpg", "mohammad-goljer-hossain"),
     }
     for label, (filename, slug) in voices.items():
         src = SOURCE / "assets-download" / "assets" / filename

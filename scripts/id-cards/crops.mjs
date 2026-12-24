@@ -12,7 +12,7 @@
 export const CROPS = {
   '01-borno-saha.webp': { focus: [0.46, 0.48], zoom: 1.08 },
   '02-zakariar-rouf-alvi.webp': { focus: [0.5, 0.5], zoom: 1.0 },
-  '03-labib-saleh.webp': { focus: [0.5, 0.585], zoom: 1.5 },
+  '03-labib-saleh.webp': { focus: [0.48, 0.56], zoom: 1.5 },
   '04-afrin-rahnuma.webp': { focus: [0.63, 0.48], zoom: 1.35 },
   '05-rokibul-mahin.webp': { focus: [0.5, 0.5], zoom: 1.0 },
   '06-maisha-khan.webp': { focus: [0.55, 0.37], zoom: 1.3 },

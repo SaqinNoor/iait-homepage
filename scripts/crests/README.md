@@ -1,12 +1,13 @@
 # 7th EC crests
 
-Generates the 7th Executive Committee crest PNGs from
-`D:/Desktop/DMG Assets/7th EC Crest/Crest.ai` and `members.json`.
+Generates the 7th Executive Committee crests as Adobe Illustrator `.ai` files
+from `D:/Desktop/DMG Assets/7th EC Crest/Crest.ai` and `members.json`.
 
 The Illustrator template is never edited: the generator copies it to a
 temporary folder, fills the editable name / role / department lines, resizes
-the red highlight bar behind each name, exports each artboard, and writes one
-transparent PNG per member to
+the red highlight bar behind each name, converts every text frame in the
+document (including the static lines) to outlines, embeds linked artwork, and
+saves one native, PDF-compatible `.ai` per member to
 `D:/Desktop/DMG Assets/Exports/7th EC Crests`.
 
 ## Run
@@ -40,14 +41,15 @@ installed in `scripts/id-cards` (`npm install` there, used for the preview).
 | Role | Title before any parenthetical, uppercased (e.g. `VICE PRESIDENT`) |
 | Department | Text inside the parentheses, uppercased, `AND` -> `&` (e.g. `DIGITAL MEDIA & GRAPHICS`); blank for `PRESIDENT` / `GENERAL SECRETARY` |
 
-Overlong lines shrink automatically to stay inside the crest frame. The
-reference export size is matched exactly: 2897 x 4096 px, transparent
-background, 350 dpi.
+Overlong lines shrink automatically to stay inside the crest frame. All text
+is converted to outlines before saving, so the `.ai` files have no live text
+or font dependencies. The artboard is A4 (595.3 x 841.9 pt); when rasterized
+it matches the reference export size of 2897 x 4096 px at 350 dpi.
 
 Output folder:
 
 ```
-01-asaduzzaman-proyash.png ... 22-nahzat-mazneen-tanisha.png
+01-asaduzzaman-proyash.ai ... 22-nahzat-mazneen-tanisha.ai
 _preview.jpg       contact sheet of all generated crests
 _manifest.json     resolved names, roles, departments and file names
 ```

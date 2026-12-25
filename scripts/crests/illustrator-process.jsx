@@ -2,29 +2,19 @@
 /**
  * Illustrator side of the 7th EC crest generator.
  *
- * Driven by generate-crests.mjs. Opens a throw-away copy of Crest.ai,
- * replaces the editable name / role / department lines for each member,
- * resizes the red highlight bar behind the name to match, and exports a PNG
- * of the artboard. The source .ai is never saved or overwritten.
+ * Driven by generate-crests.mjs. For each member it opens a throw-away copy
+ * of Crest.ai, replaces the editable name / role / department lines, resizes
+ * the red highlight bar behind the name, converts ALL text in the document to
+ * outlines, saves a native Illustrator (.ai) file, and exports a small PNG
+ * thumbnail of the outlined artboard for the preview sheet. The source .ai is
+ * never edited or saved.
  */
 (function () {
   var log = [];
   function L(s) { log.push(s); }
   var oldUI = app.userInteractionLevel;
 
-  try {
-    app.userInteractionLevel = UserInteractionLevel.DONTDISPLAYALERTS;
-
-    var mf = new File(CREST_MANIFEST_PATH);
-    mf.encoding = 'UTF-8';
-    mf.open('r');
-    var cfg = eval('(' + mf.read() + ')');
-    mf.close();
-
-    var doc = app.open(new File(cfg.templateAi));
-    L('Opened ' + doc.name + ' ' + doc.width + 'x' + doc.height + ' textFrames=' + doc.textFrames.length);
-
-    // Locate the editable template lines by their sample content.
+  function prepare(doc) {
     var nameTF = null, roleTF = null, deptTF = null;
     for (var i = 0; i < doc.textFrames.length; i++) {
       var tf = doc.textFrames[i];
@@ -36,11 +26,6 @@
     if (!nameTF || !roleTF || !deptTF) {
       throw new Error('Expected name / role / department text frames were not found in the template.');
     }
-
-    var baseNameSize = nameTF.textRange.characterAttributes.size;
-    var baseRoleSize = roleTF.textRange.characterAttributes.size;
-    var baseDeptSize = deptTF.textRange.characterAttributes.size;
-    var templateNameBounds = nameTF.geometricBounds;
 
     // Locate the red highlight bar behind the name (4-corner filled path).
     var bar = null, barBounds = null;
@@ -57,35 +42,70 @@
     }
     if (!bar) throw new Error('Name highlight bar was not found in the template.');
 
-    var barTop = barBounds[1];
-    var barBottom = barBounds[3];
-    var barMidY = (barTop + barBottom) / 2;
-    var barMidX = (barBounds[0] + barBounds[2]) / 2;
-    // Keep the template's relationship between the text ink and the bar.
-    var padLeft = templateNameBounds[0] - barBounds[0];
-    var padRight = barBounds[2] - templateNameBounds[2];
+    var templateNameBounds = nameTF.geometricBounds;
+    return {
+      nameTF: nameTF,
+      roleTF: roleTF,
+      deptTF: deptTF,
+      baseNameSize: nameTF.textRange.characterAttributes.size,
+      baseRoleSize: roleTF.textRange.characterAttributes.size,
+      baseDeptSize: deptTF.textRange.characterAttributes.size,
+      bar: bar,
+      barTop: barBounds[1],
+      barBottom: barBounds[3],
+      barMidX: (barBounds[0] + barBounds[2]) / 2,
+      barMidY: (barBounds[1] + barBounds[3]) / 2,
+      // Keep the template's relationship between the text ink and the bar.
+      padLeft: templateNameBounds[0] - barBounds[0],
+      padRight: barBounds[2] - templateNameBounds[2],
+    };
+  }
 
-    var png = new ExportOptionsPNG24();
-    png.antiAliasing = true;
-    png.transparency = true;
-    png.artBoardClipping = true;
-    png.horizontalScale = cfg.exportScaleH;
-    png.verticalScale = cfg.exportScaleV;
+  try {
+    app.userInteractionLevel = UserInteractionLevel.DONTDISPLAYALERTS;
 
+    var mf = new File(CREST_MANIFEST_PATH);
+    mf.encoding = 'UTF-8';
+    mf.open('r');
+    var cfg = eval('(' + mf.read() + ')');
+    mf.close();
+
+    var templateFile = new File(cfg.templateAi);
+    L('Template ' + cfg.templateAi);
+
+    var aiOpts = new IllustratorSaveOptions();
+    aiOpts.pdfCompatible = true;
+    aiOpts.compressed = true;
+    aiOpts.embedICCProfile = true;
+    aiOpts.embedLinkedFiles = true;
+
+    var thumbPng = new ExportOptionsPNG24();
+    thumbPng.antiAliasing = true;
+    thumbPng.transparency = true;
+    thumbPng.artBoardClipping = true;
+    thumbPng.horizontalScale = cfg.thumbScale;
+    thumbPng.verticalScale = cfg.thumbScale;
+
+    var doc = null;
     for (var j = 0; j < cfg.jobs.length; j++) {
       var job = cfg.jobs[j];
       L('JOB ' + (j + 1) + '/' + cfg.jobs.length + ' ' + job.index + ' ' + job.name);
 
-      nameTF.contents = job.name;
-      roleTF.contents = job.role;
-      deptTF.contents = job.department || '';
-      nameTF.textRange.characterAttributes.size = baseNameSize;
-      roleTF.textRange.characterAttributes.size = baseRoleSize;
-      if (job.department) deptTF.textRange.characterAttributes.size = baseDeptSize;
+      // Fresh copy of the template for every crest so the text stays live
+      // until the final outline step.
+      doc = app.open(templateFile);
+      var t = prepare(doc);
+
+      t.nameTF.contents = job.name;
+      t.roleTF.contents = job.role;
+      t.deptTF.contents = job.department || '';
+      t.nameTF.textRange.characterAttributes.size = t.baseNameSize;
+      t.roleTF.textRange.characterAttributes.size = t.baseRoleSize;
+      if (job.department) t.deptTF.textRange.characterAttributes.size = t.baseDeptSize;
 
       function fitLine(frame, baseSize, maxWidth) {
-        // Empty point-text (e.g. department line for President/General
-        // Secretary) throws if characterAttributes are read, so short-circuit.
+        // Empty point-text (department line for President / General Secretary)
+        // throws if characterAttributes are read, so short-circuit.
         if (String(frame.contents).length === 0) {
           return { bounds: [0, 0, 0, 0], width: 0, size: 0 };
         }
@@ -99,18 +119,18 @@
         return { bounds: bb, width: ww, size: frame.textRange.characterAttributes.size };
       }
 
-      var nf = fitLine(nameTF, baseNameSize, cfg.maxNameWidth);
-      var rf = fitLine(roleTF, baseRoleSize, cfg.maxRoleWidth);
-      var df = fitLine(deptTF, baseDeptSize, cfg.maxDeptWidth);
+      var nf = fitLine(t.nameTF, t.baseNameSize, cfg.maxNameWidth);
+      var rf = fitLine(t.roleTF, t.baseRoleSize, cfg.maxRoleWidth);
+      var df = fitLine(t.deptTF, t.baseDeptSize, cfg.maxDeptWidth);
 
       // Match the highlight bar to the new name width.
-      var left = nf.bounds[0] - padLeft;
-      var right = nf.bounds[2] + padRight;
-      for (var q = 0; q < bar.pathPoints.length; q++) {
-        var pt = bar.pathPoints[q];
+      var left = nf.bounds[0] - t.padLeft;
+      var right = nf.bounds[2] + t.padRight;
+      for (var q = 0; q < t.bar.pathPoints.length; q++) {
+        var pt = t.bar.pathPoints[q];
         var a = pt.anchor;
-        var nx = a[0] > barMidX ? right : left;
-        var ny = a[1] > barMidY ? barTop : barBottom;
+        var nx = a[0] > t.barMidX ? right : left;
+        var ny = a[1] > t.barMidY ? t.barTop : t.barBottom;
         pt.anchor = [nx, ny];
         pt.leftDirection = [nx, ny];
         pt.rightDirection = [nx, ny];
@@ -120,11 +140,29 @@
       L('  role="' + job.role + '" width=' + rf.width.toFixed(2) + ' size=' + rf.size.toFixed(3));
       L('  dept="' + (job.department || '') + '" width=' + df.width.toFixed(2) + ' size=' + df.size.toFixed(3));
 
-      doc.exportFile(new File(job.rawOut), ExportType.PNG24, png);
-      L('  exported ' + job.rawOut);
+      // Convert every text frame (name, role, department and all static lines)
+      // to outlines before saving the deliverable.
+      for (var x = doc.textFrames.length - 1; x >= 0; x--) {
+        doc.textFrames[x].createOutline();
+      }
+      if (doc.textFrames.length !== 0) {
+        throw new Error('Text-to-outline conversion failed for ' + job.index + ' ' + job.name + ' (' + doc.textFrames.length + ' text frame(s) left).');
+      }
+      L('  outlined: textFrames=0');
+
+      // Native AI, PDF-compatible, with linked artwork embedded so the file
+      // is self-contained.
+      doc.saveAs(new File(job.outPath), aiOpts);
+      L('  saved ' + job.outPath);
+
+      // Small transparent PNG only for the preview contact sheet; not delivered.
+      doc.exportFile(new File(job.thumbOut), ExportType.PNG24, thumbPng);
+      L('  thumb ' + job.thumbOut);
+
+      doc.close(SaveOptions.DONOTSAVECHANGES);
+      doc = null;
     }
 
-    doc.close(SaveOptions.DONOTSAVECHANGES);
     L('DONE');
   } catch (e) {
     L('ERROR ' + e + ' line=' + e.line);

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Generate 7th EC crests from `Crest.ai`.
+ * Generate 7th EC crests as Adobe Illustrator (.ai) files from `Crest.ai`.
  *
- * Reads the member list from members.json, copies Crest.ai to a temporary
- * folder, fills the editable name / role / department lines (and resizes the
- * red highlight bar behind the name) in Adobe Illustrator, and exports one
- * transparent PNG per member (2897 x 4096 px, 350 dpi). The source .ai is
- * never edited or saved.
+ * Reads the member list from members.json. For each member it copies Crest.ai
+ * to a temporary folder, fills the editable name / role / department lines
+ * (and resizes the red highlight bar behind the name), converts every text
+ * frame to outlines, and saves a native, PDF-compatible `.ai` file with
+ * linked artwork embedded. The source .ai is never edited or saved.
  *
  * Run:
  *   node scripts/crests/generate-crests.mjs
@@ -38,13 +38,11 @@ const DEFAULTS = {
   out: 'D:/Desktop/DMG Assets/Exports/7th EC Crests',
 };
 
-// Match the existing reference export (Exports/Crest.png): 2897 x 4096 px,
-// transparent background, 350 dpi. Illustrator's PNG exporter hits those exact
-// pixel dimensions with these (slightly anisotropic) scales.
-const OUTPUT = { width: 2897, height: 4096, density: 350 };
-const EXPORT_H_SCALE = 486.9;
-const EXPORT_V_SCALE = 486.5;
-const PNG_PIXELS_PER_METER = 13791;
+// Reference dimensions of the existing raster export, used only for preview
+// thumbnail sizing (the AI artboard itself is A4: 595.3 x 841.9 pt).
+const PREVIEW_ASPECT = { width: 2897, height: 4096 };
+// Small PNG exported by Illustrator solely to build the preview contact sheet.
+const THUMB_SCALE = 47.0;
 
 // Safe widths (pt) on the 595.3 x 841.9 pt artboard; longer text shrinks to fit.
 const MAX_WIDTH = { name: 300, role: 320, dept: 320 };
@@ -90,69 +88,6 @@ function slugify(name) {
     .replace(/^-+|-+$/g, '');
 }
 
-function crc32(buf) {
-  let crc = 0xffffffff;
-  for (let n = 0; n < buf.length; n++) {
-    let c = (crc ^ buf[n]) & 0xff;
-    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
-    crc = (crc >>> 8) ^ c;
-  }
-  return (crc ^ 0xffffffff) >>> 0;
-}
-
-function pngChunk(type, data) {
-  const head = Buffer.alloc(8);
-  head.writeUInt32BE(data.length, 0);
-  head.write(type, 4, 'ascii');
-  const crc = Buffer.alloc(4);
-  crc.writeUInt32BE(crc32(Buffer.concat([head.subarray(4), data])), 0);
-  return Buffer.concat([head, data, crc]);
-}
-
-/**
- * Add a pHYs resolution chunk (350 dpi) and strip Illustrator's tEXt chunk,
- * leaving the exported pixels untouched.
- */
-function setPngDensity(filePath, pixelsPerMeter) {
-  const buf = fs.readFileSync(filePath);
-  const sig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-  if (!buf.subarray(0, 8).equals(sig)) throw new Error(`Not a PNG: ${filePath}`);
-  const keep = new Set(['IHDR', 'PLTE', 'tRNS', 'gAMA', 'cHRM', 'sRGB', 'iCCP', 'IDAT', 'IEND']);
-  const chunks = [];
-  let p = 8;
-  while (p + 12 <= buf.length) {
-    const len = buf.readUInt32BE(p);
-    const type = buf.toString('ascii', p + 4, p + 8);
-    const data = buf.subarray(p + 8, p + 8 + len);
-    if (keep.has(type)) chunks.push({ type, data });
-    p += 12 + len;
-    if (type === 'IEND') break;
-  }
-  const parts = [sig];
-  for (const c of chunks) {
-    parts.push(pngChunk(c.type, c.data));
-    if (c.type === 'IHDR') {
-      const phys = Buffer.alloc(9);
-      phys.writeUInt32BE(pixelsPerMeter, 0);
-      phys.writeUInt32BE(pixelsPerMeter, 4);
-      phys[8] = 1; // metres
-      parts.push(pngChunk('pHYs', phys));
-    }
-  }
-  fs.writeFileSync(filePath, Buffer.concat(parts));
-}
-
-function pngSize(filePath) {
-  const fd = fs.openSync(filePath, 'r');
-  try {
-    const b = Buffer.alloc(24);
-    fs.readSync(fd, b, 0, 24, 0);
-    return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
-  } finally {
-    fs.closeSync(fd);
-  }
-}
-
 function runIllustrator(runJsxPath, logPath) {
   const jsx = toPosix(runJsxPath).replace(/'/g, "''");
   const cmd = [
@@ -187,7 +122,7 @@ async function buildPreview(jobs, outPath) {
   }
   const cols = 5;
   const cardW = 280;
-  const cardH = Math.round((cardW * OUTPUT.height) / OUTPUT.width);
+  const cardH = Math.round((cardW * PREVIEW_ASPECT.height) / PREVIEW_ASPECT.width);
   const gap = 22;
   const side = 40;
   const labelH = 58;
@@ -224,14 +159,16 @@ async function buildPreview(jobs, outPath) {
       `<text x="${x}" y="${y + 45}" fill="#5d5470" font-family="Arial, sans-serif" font-size="11.5">${esc(j.role + (j.department ? ` · ${j.department}` : ''))}</text>`
     );
   }
-  // Use plain characters in SVG footer to avoid font/encoding surprises.
   const header = `<text x="${side}" y="52" fill="#221633" font-family="Arial, sans-serif" font-size="32" font-weight="700">7th Executive Committee Crests</text>
-    <text x="${side}" y="80" fill="#5d5470" font-family="Arial, sans-serif" font-size="15">${jobs.length} crests · ${OUTPUT.width} x ${OUTPUT.height} px transparent PNG · 350 dpi</text>
+    <text x="${side}" y="80" fill="#5d5470" font-family="Arial, sans-serif" font-size="15">${jobs.length} outlined .ai crests · text converted to outlines · A4 (595.3 x 841.9 pt)</text>
     <text x="${side}" y="${H - 16}" fill="#5d5470" font-family="Arial, sans-serif" font-size="13">IAIT · 7th Executive Committee · Source: Crest.ai</text>`;
 
   const svgShapes = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${shapes.join('')}</svg>`);
   const overlay = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${header}${labels.join('')}</svg>`);
-  const composites = [{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#efedf4"/></svg>`), left: 0, top: 0 }, { input: svgShapes, left: 0, top: 0 }];
+  const composites = [
+    { input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#efedf4"/></svg>`), left: 0, top: 0 },
+    { input: svgShapes, left: 0, top: 0 },
+  ];
   for (let i = 0; i < jobs.length; i++) {
     const j = jobs[i];
     const row = Math.floor(i / cols);
@@ -240,7 +177,10 @@ async function buildPreview(jobs, outPath) {
     const rowOffset = (gridW - (inRow * cardW + (inRow - 1) * gap)) / 2;
     const x = side + rowOffset + col * (cardW + gap);
     const y = top + row * (labelH + cardH + gap) + labelH;
-    const buf = await sharp(j.outPath).resize(cardW - 14, cardH - 14, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 0 } }).png().toBuffer();
+    const buf = await sharp(j.thumbPath)
+      .resize(cardW - 14, cardH - 14, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 0 } })
+      .png()
+      .toBuffer();
     composites.push({ input: buf, left: Math.round(x + 7), top: Math.round(y + 7) });
   }
   composites.push({ input: overlay, left: 0, top: 0 });
@@ -272,7 +212,7 @@ async function main() {
     const { role, department } = splitTitle(m.title);
     const index = String(m.index ?? '').padStart(2, '0');
     const name = String(m.name ?? '').trim().replace(/\s+/g, ' ').toUpperCase();
-    const file = `${index}-${slugify(name)}.png`;
+    const file = `${index}-${slugify(name)}.ai`;
     return {
       index,
       alias: m.alias ?? '',
@@ -309,27 +249,29 @@ async function main() {
 
   fs.mkdirSync(paths.out, { recursive: true });
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'iait-crests-'));
-  const rawDir = path.join(workDir, 'raw');
-  fs.mkdirSync(rawDir, { recursive: true });
+  const thumbDir = path.join(workDir, 'thumbs');
+  fs.mkdirSync(thumbDir, { recursive: true });
   const templateCopy = path.join(workDir, 'template.ai');
   fs.copyFileSync(paths.ai, templateCopy);
   const manifestPath = path.join(workDir, 'manifest.json');
   const logPath = path.join(workDir, 'illustrator.log');
+
+  for (const j of allJobs) j.thumbPath = path.join(thumbDir, `${j.index}.png`);
+
   const jsxJobs = runJobs.map((j) => ({
     index: j.index,
     name: j.name,
     role: j.role,
     department: j.department,
-    rawOut: toPosix(path.join(rawDir, `${j.index}.png`)),
+    outPath: toPosix(j.outPath),
+    thumbOut: toPosix(path.join(thumbDir, `${j.index}.png`)),
   }));
   fs.writeFileSync(
     manifestPath,
     JSON.stringify(
       {
         templateAi: toPosix(templateCopy),
-        exportScale: EXPORT_H_SCALE,
-        exportScaleH: EXPORT_H_SCALE,
-        exportScaleV: EXPORT_V_SCALE,
+        thumbScale: THUMB_SCALE,
         maxNameWidth: MAX_WIDTH.name,
         maxRoleWidth: MAX_WIDTH.role,
         maxDeptWidth: MAX_WIDTH.dept,
@@ -351,52 +293,45 @@ async function main() {
     ].join('\n')
   );
 
-  console.log(`Generating ${runJobs.length} crest(s) with Illustrator...`);
+  // Clear only the requested outputs so Illustrator's saveAs cannot hit an
+  // existing-file confirmation, while --only leaves other crests untouched.
+  for (const j of runJobs) fs.rmSync(j.outPath, { force: true });
+
+  console.log(`Generating ${runJobs.length} outlined .ai crest(s) with Illustrator...`);
   const started = Date.now();
   runIllustrator(runJsxPath, logPath);
 
-  for (let i = 0; i < runJobs.length; i++) {
-    const j = runJobs[i];
-    // Use the exact path passed to Illustrator (posix style works on Windows).
-    const rawPath = path.join(rawDir, `${j.index}.png`);
-    if (!fs.existsSync(rawPath)) throw new Error(`Illustrator did not export ${j.index} ${j.name}: ${rawPath}`);
-    const size = pngSize(rawPath);
-    if (size.width !== OUTPUT.width || size.height !== OUTPUT.height) {
-      throw new Error(`Unexpected export size for ${j.index} ${j.name}: ${size.width}x${size.height}`);
-    }
-    setPngDensity(rawPath, PNG_PIXELS_PER_METER);
-    // Copy across drives (temp is typically on C:, output on D:), then remove raw.
-    fs.copyFileSync(rawPath, j.outPath);
-  }
-
-  // Verify the cards written in this run, then rebuild the preview from all
-  // members whose cards are present.
   for (const j of runJobs) {
     const st = fs.statSync(j.outPath, { throwIfNoEntry: false });
-    if (!st || st.size < 1000) throw new Error(`Crest.png missing or empty for ${j.index} ${j.name}: ${j.outPath}`);
-    const size = pngSize(j.outPath);
-    if (size.width !== OUTPUT.width || size.height !== OUTPUT.height) {
-      throw new Error(`Unexpected size for ${j.outPath}: ${size.width}x${size.height}`);
+    if (!st || st.size < 1000) throw new Error(`Crest .ai missing or empty for ${j.index} ${j.name}: ${j.outPath}`);
+    const fd = fs.openSync(j.outPath, 'r');
+    const head = Buffer.alloc(5);
+    fs.readSync(fd, head, 0, 5, 0);
+    fs.closeSync(fd);
+    if (head.toString('ascii') !== '%PDF-') {
+      throw new Error(`Output is not a PDF-compatible Illustrator file for ${j.index} ${j.name}: ${j.outPath}`);
     }
   }
 
   const allExist = allJobs.every((j) => fs.existsSync(j.outPath));
+  const canPreview = allExist && allJobs.every((j) => fs.existsSync(j.thumbPath));
   let previewBuilt = false;
-  if (allExist) {
+  if (canPreview) {
     previewBuilt = await buildPreview(allJobs, path.join(paths.out, '_preview.jpg'));
   }
 
+  const present = allJobs.filter((j) => fs.existsSync(j.outPath)).length;
   const manifestOut = {
     generatedAt: new Date().toISOString(),
     template: toPosix(paths.ai),
     membersSource: toPosix(paths.members),
     output: {
-      format: 'PNG RGBA (transparent background)',
-      width: OUTPUT.width,
-      height: OUTPUT.height,
-      density: OUTPUT.density,
+      format: 'Adobe Illustrator (.ai), native, PDF-compatible, linked artwork embedded',
+      text: 'All text converted to outlines (no live text or font dependencies)',
+      artboard: 'A4 595.3 x 841.9 pt',
+      size: '2897 x 4096 px at 350 dpi when rasterized',
     },
-    counts: { total: allJobs.length, generated: allJobs.length },
+    counts: { total: allJobs.length, generated: present },
     cards: allJobs.map(({ index, alias, name, title, role, department, file }) => ({
       index,
       alias,
@@ -410,7 +345,7 @@ async function main() {
   fs.writeFileSync(path.join(paths.out, '_manifest.json'), JSON.stringify(manifestOut, null, 2) + '\n');
 
   console.log(`Done in ${((Date.now() - started) / 1000).toFixed(1)}s -> ${paths.out}`);
-  console.log(`  ${runJobs.length} crest(s) generated, ${allJobs.length} total${previewBuilt ? ', preview: _preview.jpg' : ''}, manifest: _manifest.json`);
+  console.log(`  ${runJobs.length} outlined .ai crest(s) generated, ${present}/${allJobs.length} present${previewBuilt ? ', preview: _preview.jpg' : ''}, manifest: _manifest.json`);
   if (!args.keepWork) fs.rmSync(workDir, { recursive: true, force: true });
   else console.log(`  Work folder kept at ${workDir}`);
 }

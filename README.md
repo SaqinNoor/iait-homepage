@@ -155,14 +155,13 @@ The accounts backend is Supabase cloud. Vercel only serves the static frontend, 
 
 ### Keep-alive (prevents free-plan pausing)
 
-Supabase Free projects pause after about a week without database activity. `.github/workflows/supabase-keepalive.yml` runs a real PostgREST query against `public.profiles` every 6 hours (and on manual dispatch). `profiles` has RLS enabled with no anonymous policy, so the anon query returns `[]` without exposing data while still exercising Postgres. A paused project responds with HTTP 540, which fails the workflow so GitHub notifies you. No `service_role` key is used.
+Supabase Free projects pause after about a week without database activity. The site keeps its project active without depending on repository commits (GitHub disables scheduled workflows after 60 days with no activity):
 
-Add these repository secrets under **Settings -> Secrets and variables -> Actions**:
+- **`api/keepalive.js` (`GET https://iaitorg.info/api/keepalive`)** runs a real PostgREST query against `public.profiles` using the Supabase URL and anon key already configured in the Vercel project (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`). `profiles` has RLS enabled with no anonymous policy, so the anon query returns `[]` (HTTP 200) without exposing data while still exercising Postgres. It replies `200` with `{ "ok": true, ... }` on success, `503` when Supabase returns HTTP 540 (project paused), and `502` on other upstream failures. No `service_role` key is used.
+- **Vercel Cron** calls `/api/keepalive` four times a day. The `crons` entries in `vercel.json` schedule one run in each of the 00:xx, 06:xx, 12:xx and 18:xx UTC hours. On the Hobby plan each cron job runs at most once per day, within its scheduled UTC hour.
+- **UptimeRobot** externally monitors `https://iaitorg.info/api/keepalive` (keyword `"ok":true`, 30-minute interval) and emails the account owner when the check fails, such as when Supabase returns HTTP 540. UptimeRobot is independent of Vercel and GitHub, so it catches a paused project even if Vercel Cron is not running.
 
-- `SUPABASE_URL` - the project URL, `https://<project-ref>.supabase.co`
-- `SUPABASE_ANON_KEY` - the public anon / publishable key
-
-GitHub disables scheduled workflows after 60 days without repository activity; any push to the repository or manual run of the workflow re-enables it. The schedule runs four times a day, so normal cron drift does not matter.
+If the project is paused anyway, open the Supabase dashboard and restore it, or upgrade to Pro for a club that must stay up.
 
 ## Structure
 
@@ -183,7 +182,8 @@ GitHub disables scheduled workflows after 60 days without repository activity; a
 - `scripts/measure_gallery.py`: records gallery photo sizes for stable layout
 - `scripts/make_thumbs.py`: generates thumbnails for the homepage mosaics
 - `public/`: images, fonts, favicons, generated thumbnails, `robots.txt`, and `.htaccess` (a cPanel fallback; Vercel ignores it)
-- `vercel.json`: Vercel build command, output directory and cache headers
+- `api/keepalive.js`: Supabase keep-alive endpoint called by Vercel Cron and UptimeRobot
+- `vercel.json`: Vercel build command, output directory, cache headers and keep-alive cron schedule
 
 ## Notes
 

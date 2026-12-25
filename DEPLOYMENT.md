@@ -366,10 +366,12 @@ failures. Keep the ImprovMX SPF include while you use it.
 
 **Vercel Hobby is for non-commercial use.** A club site with no ads and no payments is
 normally fine. If Vercel ever flags the account, you need Pro (about $20 a month).
-Supabase's free project pauses after about one week of no traffic. The
-`.github/workflows/supabase-keepalive.yml` workflow queries the RLS-protected
-`profiles` table every 6 hours to keep it active (add `SUPABASE_URL` and
-`SUPABASE_ANON_KEY` repository secrets). If it still gets paused, open the
+Supabase's free project pauses after about one week of no traffic. The site keeps it
+active with `api/keepalive.js` (`https://iaitorg.info/api/keepalive`), which runs a real
+PostgREST query against the RLS-protected `profiles` table with the anon key. `vercel.json`
+schedules it four times a day with Vercel Cron (no repository commits needed), and a free
+UptimeRobot keyword monitor checks the endpoint every 30 minutes and emails you if it fails
+(`503` when Supabase reports paused-project code `540`). If it still gets paused, open the
 dashboard and restore it, or upgrade to Pro for a club that must stay up.
 
 ---

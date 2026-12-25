@@ -1,0 +1,74 @@
+name: Supabase keep-alive
+
+# Supabase Free projects pause after ~7 days without database activity.
+# This runs a real PostgREST query against the RLS-protected `profiles`
+# table four times a day. The anonymous role has no SELECT policy on
+# `profiles`, so the query returns [] (HTTP 200) without exposing data
+# while still exercising Postgres.
+on:
+  schedule:
+    # Every 6 hours, off the top of the hour to avoid scheduler congestion.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-keep-alive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    name: Query Supabase database
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Run keep-alive query
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ -z "${SUPABASE_URL}" || -z "${SUPABASE_ANON_KEY}" ]]; then
+            echo "::error::Missing SUPABASE_URL or SUPABASE_ANON_KEY repository secret."
+            exit 1
+          fi
+
+          url="${SUPABASE_URL%/}/rest/v1/profiles?select=id&limit=1"
+          body="$(mktemp)"
+
+          set +e
+          status="$(curl --silent --show-error --retry 3 --retry-delay 5 \
+            --output "$body" --write-out '%{http_code}' \
+            --header "apikey: ${SUPABASE_ANON_KEY}" \
+            --header "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+            --header "Accept: application/json" \
+            "$url")"
+          rc=$?
+          set -e
+
+          if [[ $rc -ne 0 ]]; then
+            echo "::error::Supabase request failed before receiving an HTTP response (curl exit $rc)."
+            exit 1
+          fi
+
+          if [[ "$status" == "540" ]]; then
+            echo "::error::Supabase project is paused (HTTP 540). Restore it in the Supabase dashboard; this job will keep failing until the database is active again."
+            exit 1
+          fi
+
+          if [[ ! "$status" =~ ^2[0-9][0-9]$ ]]; then
+            echo "::error::Supabase keep-alive query returned HTTP $status."
+            exit 1
+          fi
+
+          if ! jq -e 'type == "array"' "$body" >/dev/null 2>&1; then
+            echo "::error::Supabase keep-alive query returned an unexpected non-JSON-array response."
+            exit 1
+          fi
+
+          rows="$(jq 'length' "$body")"
+          echo "Supabase keep-alive query OK (HTTP $status, rows returned: $rows)."

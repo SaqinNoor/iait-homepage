@@ -151,7 +151,18 @@ The site shows these addresses on `contact.html` (the department inbox list unde
 
 ## Backend (Supabase)
 
-The accounts backend is Supabase cloud. Vercel only serves the static frontend, so changing the host does not move the backend. Keep the existing Supabase project to keep all users, profiles, and avatars; only update the production env vars in Vercel, the Auth Site URL/redirects, and the Turnstile domains. To move to a new Supabase project, run `supabase/migrations/0001`–`0003`, copy data, and recreate auth users. See the Accounts setup section above.
+The accounts backend is Supabase cloud. Vercel only serves the static frontend, so changing the host does not move the backend. Keep the existing Supabase project to keep all users, profiles, and avatars; only update the production env vars in Vercel, the Auth Site URL/redirects, and the Turnstile domains. To move to a new Supabase project, run `supabase/migrations/0001`-`0003`, copy data, and recreate auth users. See the Accounts setup section above.
+
+### Keep-alive (prevents free-plan pausing)
+
+Supabase Free projects pause after about a week without database activity. `.github/workflows/supabase-keepalive.yml` runs a real PostgREST query against `public.profiles` every 6 hours (and on manual dispatch). `profiles` has RLS enabled with no anonymous policy, so the anon query returns `[]` without exposing data while still exercising Postgres. A paused project responds with HTTP 540, which fails the workflow so GitHub notifies you. No `service_role` key is used.
+
+Add these repository secrets under **Settings -> Secrets and variables -> Actions**:
+
+- `SUPABASE_URL` - the project URL, `https://<project-ref>.supabase.co`
+- `SUPABASE_ANON_KEY` - the public anon / publishable key
+
+GitHub disables scheduled workflows after 60 days without repository activity; any push to the repository or manual run of the workflow re-enables it. The schedule runs four times a day, so normal cron drift does not matter.
 
 ## Structure
 

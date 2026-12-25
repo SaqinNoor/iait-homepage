@@ -101,7 +101,7 @@ With two test accounts and the anon key (or the browser console on the deployed 
 
 ## Deployment (Vercel)
 
-Vercel builds the site from GitHub and serves it at **https://iaitorg.info**. The output is static. No Node.js process or database runs on the host, and nothing is uploaded by hand.
+Vercel builds the site from GitHub and serves it at **https://iaitorg.info**. Every page is static and nothing is uploaded by hand; the only server-side code is the small keep-alive function in `api/keepalive.js`, and no persistent Node.js process or database runs on the host.
 
 ### 1. Project settings
 
@@ -151,7 +151,7 @@ The site shows these addresses on `contact.html` (the department inbox list unde
 
 ## Backend (Supabase)
 
-The accounts backend is Supabase cloud. Vercel only serves the static frontend, so changing the host does not move the backend. Keep the existing Supabase project to keep all users, profiles, and avatars; only update the production env vars in Vercel, the Auth Site URL/redirects, and the Turnstile domains. To move to a new Supabase project, run `supabase/migrations/0001`-`0003`, copy data, and recreate auth users. See the Accounts setup section above.
+The accounts backend is Supabase cloud. Vercel serves the static frontend and the keep-alive endpoint only, so changing the host does not move the backend. Keep the existing Supabase project to keep all users, profiles, and avatars; only update the production env vars in Vercel, the Auth Site URL/redirects, and the Turnstile domains. To move to a new Supabase project, run `supabase/migrations/0001`-`0003`, copy data, and recreate auth users. See the Accounts setup section above.
 
 ### Keep-alive (prevents free-plan pausing)
 

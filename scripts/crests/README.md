@@ -49,7 +49,7 @@ it matches the reference export size of 2897 x 4096 px at 350 dpi.
 Output folder:
 
 ```
-01-asaduzzaman-proyash.ai ... 22-nahzat-mazneen-tanisha.ai
+01-asaduzzaman-proyash.ai ... 22-nahzat-mazneen.ai
 _preview.jpg       contact sheet of all generated crests
 _manifest.json     resolved names, roles, departments and file names
 ```
